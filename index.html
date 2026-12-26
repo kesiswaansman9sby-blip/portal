@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Kesiswaan SMAN 9 Surabaya — Portal SSO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       CSS MANDIRI LENGKAP (PREVIEW TETAP MUNCUL MESKI CDN EKSTERNAL DIBLOKIR)
+       ===================================================================== */
+    :root {
+      --font-main: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-script: 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;
+      --bg-page: #f0f6fc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #5b6d88;
+      --text-navy: #0a2a6b;
+      --border: #dce6f2;
+      --primary: #0057b8;
+      --primary-dark: #003e85;
+      --navy-deep: #062a6f;
+      --magenta: #e11d64;
+      --magenta-dark: #be1250;
+      --gold: #f5b921;
+      --gold-soft: #fde073;
+      --emerald: #059669;
+      --emerald-bg: #d1fae5;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --rose: #e11d48;
+      --rose-bg: #ffe4e6;
+      --shadow-sm: 0 2px 10px rgba(10, 42, 107, 0.06);
+      --shadow-md: 0 14px 36px -10px rgba(10, 42, 107, 0.16);
+      --shadow-orbit: 0 14px 34px -8px rgba(8, 42, 107, 0.22), 0 3px 10px rgba(8, 42, 107, 0.08);
+    }
+
+    html.dark {
+      --bg-page: #071120;
+      --bg-card: #101e36;
+      --bg-subtle: #152542;
+      --bg-input: #162847;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-navy: #e0f2fe;
+      --border: #233759;
+      --emerald-bg: rgba(5, 150, 105, 0.22);
+      --amber-bg: rgba(217, 119, 6, 0.22);
+      --rose-bg: rgba(225, 29, 72, 0.22);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+      --shadow-orbit: 0 18px 40px -10px rgba(0, 0, 0, 0.62);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; overflow-x: clip; font-family: var(--font-main); color: var(--text-main); background: var(--bg-page); -webkit-font-smoothing: antialiased; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* =====================================================================
+       KANVAS PORTAL SSO — TEMA LANGIT CERAH, GELOMBANG BIRU-EMAS & ORBITAL
+       Adaptif Landscape (Laptop/Desktop) & Portrait (HP/Tablet Tegak)
+       ===================================================================== */
+    .portal-hero-canvas {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 46% at 50% 8%, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.42) 55%, transparent 80%),
+        radial-gradient(circle at 12% 24%, rgba(255, 255, 255, 0.72), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(125, 211, 252, 0.56), transparent 42%),
+        linear-gradient(180deg, #9ad3fb 0%, #c8e7fd 36%, #edf6fe 68%, #f8fbff 100%);
+    }
+    html.dark .portal-hero-canvas {
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 8%, rgba(14, 165, 233, 0.24), transparent 72%),
+        radial-gradient(circle at 86% 22%, rgba(225, 29, 100, 0.14), transparent 40%),
+        linear-gradient(180deg, #0b2447 0%, #0d2e5c 42%, #091b38 76%, #071327 100%);
+    }
+
+    /* Siluet Gedung Sekolah & Dedaunan Latar Atas */
+    .hero-scenery {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+    html.dark .hero-scenery { opacity: 0.26; }
+
+    /* Gelombang Bawah (Putih, Biru Tua, Emas) */
+    .hero-waves {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: clamp(120px, 26vh, 235px);
+      pointer-events: none;
+      z-index: 2;
+    }
+    html.dark .wave-white-crest { fill: #0e1e38; }
+    html.dark .wave-tint-soft { fill: rgba(56, 189, 248, 0.1); }
+    html.dark .wave-navy-main { fill: #061c47; }
+    html.dark .wave-blue-accent { fill: #0b4a9c; }
+
+    /* Aksen Dot Grid 4x4 */
+    .dot-matrix {
+      position: absolute;
+      display: grid;
+      grid-template-columns: repeat(4, 6px);
+      gap: 7px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.5;
+    }
+    .dot-matrix span {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #3b82f6;
+      display: block;
+    }
+    html.dark .dot-matrix span { background: #60a5fa; }
+    .dot-matrix.tr { top: 104px; right: 26px; }
+    .dot-matrix.bl { bottom: 138px; left: 22px; }
+    .dot-matrix.br { bottom: 68px; right: 44px; opacity: 0.65; }
+    @media (max-width: 899px) {
+      .dot-matrix.tr { top: 76px; right: 10px; opacity: 0.34; }
+      .dot-matrix.bl { bottom: 90px; left: 10px; opacity: 0.3; }
+      .dot-matrix.br { display: none; }
+    }
+
+    /* Shell Utama Landing */
+    .landing-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header Atas Putih Melengkung (Gaya Mockup) */
+    .sso-topbar {
+      position: relative;
+      z-index: 25;
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 12px 0 0;
+    }
+    .sso-brand-swoosh {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px 12px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 0 0 38px 0;
+      box-shadow: 0 10px 26px -6px rgba(10, 42, 107, 0.14);
+      max-width: calc(100% - 108px);
+    }
+    html.dark .sso-brand-swoosh {
+      background: rgba(16, 30, 54, 0.94);
+      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.55);
+      border-right: 1px solid rgba(96, 165, 250, 0.2);
+      border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+    }
+    .brand-logo-box {
+      width: 40px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-box img,
+    .brand-logo-box svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-wordmark-main { font-size: 16px; font-weight: 800; color: var(--text-navy); letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-wordmark-main span { color: var(--magenta); }
+    .brand-wordmark-sub { font-size: 9px; font-weight: 700; color: var(--primary); letter-spacing: 0.16em; text-transform: uppercase; }
+    .brand-divider { width: 1.5px; height: 30px; background: #cbd5e1; margin: 0 2px; flex-shrink: 0; }
+    html.dark .brand-divider { background: #334155; }
+    .brand-sso-tag { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-sso-tag strong { font-size: 14.5px; font-weight: 800; color: var(--text-navy); }
+    .brand-sso-tag small { font-size: 9.5px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+
+    .sso-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-top: 12px;
+      padding-right: 4px;
+      flex-shrink: 0;
+    }
+    .login-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 6px 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy-deep);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(10, 42, 107, 0.24);
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    html.dark .login-pill-btn {
+      background: rgba(16, 30, 54, 0.95);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: #f8fafc;
+    }
+    .login-pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(10, 42, 107, 0.32);
+    }
+    .login-pill-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0b3c8a, #041d52);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .login-pill-label-mobile { display: none; }
+    .sky-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--navy-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 16px -4px rgba(10, 42, 107, 0.16);
+      transition: background 0.2s, transform 0.2s;
+    }
+    html.dark .sky-icon-btn {
+      background: rgba(16, 30, 54, 0.82);
+      border-color: rgba(96, 165, 250, 0.3);
+      color: #e2e8f0;
+    }
+    .sky-icon-btn:hover { background: #ffffff; transform: translateY(-1px); }
+    html.dark .sky-icon-btn:hover { background: #1e3257; }
+
+    /* Hero Heading (Script + Judul + Tagline Bergaris Emas) */
+    .hero-main-content {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .hero-heading {
+      text-align: center;
+      margin-bottom: 6px;
+      max-width: 900px;
+    }
+    .hero-greeting {
+      font-family: var(--font-script);
+      font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      color: var(--text-navy);
+      line-height: 1.1;
+      margin: 0;
+      display: inline-block;
+      position: relative;
+    }
+    .hero-greeting::after {
+      content: '';
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: -2px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(245, 185, 33, 0.85), transparent);
+    }
+    .hero-title {
+      margin: 4px 0 6px;
+      font-size: clamp(1.28rem, 3vw, 2.38rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--text-navy);
+    }
+    .hero-title .accent-school { color: var(--magenta); }
+    .hero-tagline-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #1e3a6e;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(0.75rem, 1.3vw, 0.96rem);
+    }
+    html.dark .hero-tagline-row { color: #bae6fd; }
+    .hero-tagline-line {
+      height: 1.5px;
+      flex: 1;
+      max-width: 110px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-tagline-line.left { background: linear-gradient(90deg, transparent, var(--gold)); }
+    .hero-tagline-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    /* Stage Lingkaran Orbital (Default = Portrait / Mobile 2x2) */
+    .orbit-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .orbit-rings-svg { display: none; }
+
+    /* Lingkaran Tengah: Logo Resmi SMAN 9 Surabaya + SSO */
+    .orbit-center-wrap {
+      order: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-center-ring-mobile {
+      position: absolute;
+      width: 196px;
+      height: 196px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(0, 87, 184, 0.35);
+      pointer-events: none;
+    }
+    .orbit-center-node {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f6fd 100%);
+      box-shadow:
+        0 18px 42px -12px rgba(8, 42, 107, 0.28),
+        0 0 0 7px rgba(255, 255, 255, 0.72),
+        0 0 0 11px rgba(0, 87, 184, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      z-index: 4;
+    }
+    html.dark .orbit-center-node {
+      background: linear-gradient(180deg, #132544 0%, #0e1c36 100%);
+      box-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.72),
+        0 0 0 7px rgba(16, 30, 54, 0.8),
+        0 0 0 11px rgba(56, 189, 248, 0.28);
+    }
+    /* Aksen Busur Biru & Emas di Sekitar Lingkaran Tengah */
+    .orbit-center-node::before {
+      content: '';
+      position: absolute;
+      inset: -11px;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from -22deg,
+        transparent 0deg 58deg,
+        #f5b921 58deg 108deg,
+        transparent 108deg 132deg,
+        #0066d6 132deg 185deg,
+        transparent 185deg 236deg,
+        #f5b921 236deg 282deg,
+        transparent 282deg 308deg,
+        #0066d6 308deg 355deg,
+        transparent 355deg 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
+      pointer-events: none;
+    }
+    .center-logo-imgbox {
+      width: 66px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+    .center-logo-imgbox img,
+    .center-logo-imgbox svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .school-brand { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-navy); line-height: 1.05; margin: 1px 0 0; }
+    .school-brand span { color: var(--magenta); }
+    .school-city { font-size: 8.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--primary); margin: 1px 0 0; }
+    .school-sso-divider { width: 46px; height: 1px; background: #cbd5e1; margin: 5px 0 3px; }
+    html.dark .school-sso-divider { background: #334155; }
+    .school-sso-label { font-size: 12px; font-weight: 800; color: var(--text-navy); line-height: 1; margin: 0; }
+    .school-sub { font-size: 8.5px; font-weight: 500; color: var(--text-muted); margin: 2px 0 0; line-height: 1.2; max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Grid 2x2 untuk Portrait HP */
+    .orbit-apps-grid {
+      order: 2;
+      width: 100%;
+      max-width: 392px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Lingkaran Aplikasi dengan Cincin Luar Berwarna & Lencana Ikon Gradien */
+    .orbit-circle {
+      --ring-color: #0057b8;
+      --badge-c1: #0043a8;
+      --badge-c2: #2580f5;
+      --badge-shadow: rgba(0, 87, 184, 0.36);
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f7fd 100%);
+      border: 2px solid var(--ring-color);
+      box-shadow: var(--shadow-orbit), inset 0 0 0 5px #ffffff, inset 0 0 0 6px rgba(10, 42, 107, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    html.dark .orbit-circle {
+      background: linear-gradient(180deg, #132544 0%, #0e1c36 100%);
+      box-shadow: var(--shadow-orbit), inset 0 0 0 4px rgba(16, 30, 54, 0.9);
+    }
+    button.orbit-circle:hover, a.orbit-circle:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 22px 42px -10px var(--badge-shadow), 0 0 0 6px rgba(255, 255, 255, 0.65);
+    }
+    .orbit-circle.theme-blue   { --ring-color: #1d64cf; --badge-c1: #003e9c; --badge-c2: #1f76eb; --badge-shadow: rgba(0, 87, 184, 0.4); }
+    .orbit-circle.theme-indigo { --ring-color: #5b50d6; --badge-c1: #3b2fb5; --badge-c2: #7666ec; --badge-shadow: rgba(79, 70, 229, 0.4); }
+    .orbit-circle.theme-pink   { --ring-color: #de2876; --badge-c1: #c20b5d; --badge-c2: #f43f8e; --badge-shadow: rgba(219, 14, 104, 0.4); }
+    .orbit-circle.theme-teal   { --ring-color: #11998e; --badge-c1: #0b7a75; --badge-c2: #18b89f; --badge-shadow: rgba(13, 148, 136, 0.4); }
+    .orbit-circle.is-locked { opacity: 0.62; filter: grayscale(0.85); cursor: not-allowed; }
+    .orbit-circle.is-locked:hover { transform: none; box-shadow: var(--shadow-orbit); }
+
+    .orbit-badge-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, var(--badge-c1), var(--badge-c2));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+      box-shadow: 0 8px 18px -5px var(--badge-shadow), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .orbit-badge-circle svg { width: 25px; height: 25px; }
+    .orbit-title { font-size: 12px; font-weight: 800; color: var(--text-navy); line-height: 1.15; }
+    .orbit-desc { font-size: 9.5px; color: var(--text-muted); line-height: 1.25; margin-top: 3px; max-width: 118px; }
+    .orbit-role-pill {
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 700;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      max-width: 116px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .orbit-role-pill.locked { background: var(--border); color: var(--text-muted); }
+
+    /* Pill Aksi Pusat Data / Akun Saya di Launcher Setelah Login */
+    .launcher-action-wrap {
+      order: 3;
+      position: relative;
+      z-index: 12;
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .launcher-center-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(90deg, #003e9c, #0057b8);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(0, 62, 156, 0.55);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .launcher-center-pill:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -8px rgba(0, 62, 156, 0.65); }
+
+    /* Mode Portrait HP Kecil (< 640px) */
+    @media (max-width: 639px) {
+      .sso-brand-swoosh { padding: 8px 18px 9px 10px; gap: 7px; border-radius: 0 0 28px 0; }
+      .brand-logo-box { width: 32px; height: 35px; }
+      .brand-wordmark-main { font-size: 13.5px; }
+      .brand-wordmark-sub { font-size: 7.5px; }
+      .brand-divider { height: 24px; }
+      .brand-sso-tag strong { font-size: 12.5px; }
+      .brand-sso-tag small { font-size: 8px; }
+      .login-pill-label-desktop { display: none; }
+      .login-pill-label-mobile { display: inline; }
+      .login-pill-btn { padding: 5px 5px 5px 11px; gap: 6px; font-size: 11px; }
+      .login-pill-arrow { width: 24px; height: 24px; }
+      .sky-icon-btn { width: 32px; height: 32px; }
+      .sso-top-actions { gap: 5px; padding-top: 9px; }
+      .hero-tagline-line { max-width: 28px; }
+      .orbit-badge-circle { width: 44px; height: 44px; margin-bottom: 5px; }
+      .orbit-badge-circle svg { width: 22px; height: 22px; }
+      .orbit-title { font-size: 11.2px; }
+      .orbit-desc { font-size: 9px; }
+    }
+
+    /* Mode Landscape Laptop / Desktop (>= 900px) — Persis Mockup Referensi */
+    @media (min-width: 900px) {
+      .sso-topbar { padding: 0 28px 0 0; }
+      .sso-brand-swoosh { padding: 12px 42px 14px 28px; gap: 14px; border-radius: 0 0 56px 0; }
+      .brand-logo-box { width: 48px; height: 52px; }
+      .brand-wordmark-main { font-size: 20px; }
+      .brand-wordmark-sub { font-size: 10px; }
+      .brand-divider { height: 36px; margin: 0 4px; }
+      .brand-sso-tag strong { font-size: 18px; }
+      .brand-sso-tag small { font-size: 10.5px; }
+      .sso-top-actions { padding-top: 18px; gap: 10px; }
+      .login-pill-btn { padding: 7px 7px 7px 18px; font-size: 13px; gap: 12px; }
+      .login-pill-arrow { width: 34px; height: 34px; }
+
+      .hero-main-content { padding: 0 24px 36px; }
+      .hero-heading { margin-bottom: 12px; }
+      .orbit-stage { display: block; height: 378px; max-width: 920px; }
+      .orbit-rings-svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+      .orbit-center-ring-mobile { display: none; }
+      .orbit-apps-grid { display: contents; }
+
+      .orbit-center-wrap {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+      }
+      .orbit-center-node { width: 222px; height: 222px; padding: 18px; }
+      .center-logo-imgbox { width: 82px; height: 88px; margin-bottom: 4px; }
+      .school-brand { font-size: 21px; }
+      .school-city { font-size: 10px; }
+      .school-sso-divider { width: 62px; margin: 6px 0 4px; }
+      .school-sso-label { font-size: 14.5px; }
+      .school-sub { font-size: 9.5px; max-width: 175px; }
+
+      .orbit-app-node {
+        position: absolute;
+        width: 158px;
+        height: 158px;
+        transform: translate(-50%, -50%);
+        z-index: 6;
+      }
+      .orbit-pos-tl { left: 22%; top: 25%; }
+      .orbit-pos-tr { left: 78%; top: 25%; }
+      .orbit-pos-bl { left: 20%; top: 76%; }
+      .orbit-pos-br { left: 80%; top: 76%; }
+
+      .orbit-badge-circle { width: 58px; height: 58px; margin-bottom: 8px; }
+      .orbit-badge-circle svg { width: 28px; height: 28px; }
+      .orbit-title { font-size: 12.8px; }
+      .orbit-desc { font-size: 10px; max-width: 122px; }
+
+      button.orbit-circle:hover, a.orbit-circle:hover {
+        transform: translate(-50%, calc(-50% - 5px)) scale(1.05);
+      }
+      .launcher-action-wrap { margin-top: 12px; }
+    }
+
+    /* Penyesuaian Layar Laptop Pendek (mis. 1366x768) */
+    @media (min-width: 900px) and (max-height: 760px) {
+      .sso-brand-swoosh { padding: 8px 34px 10px 22px; }
+      .hero-greeting { font-size: 2rem; }
+      .hero-title { font-size: 2rem; margin: 2px 0 4px; }
+      .orbit-stage { height: 342px; }
+      .orbit-center-node { width: 200px; height: 200px; }
+      .center-logo-imgbox { width: 72px; height: 76px; }
+      .orbit-app-node { width: 146px; height: 146px; }
+      .orbit-badge-circle { width: 52px; height: 52px; margin-bottom: 6px; }
+      .hero-waves { height: 150px; }
+    }
+
+    /* Penyesuaian HP Mode Landscape Pendek */
+    @media (orientation: landscape) and (max-height: 540px) and (max-width: 899px) {
+      .hero-heading { margin-bottom: 2px; }
+      .orbit-stage { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 18px; }
+      .orbit-center-node { width: 142px; height: 142px; }
+      .center-logo-imgbox { width: 50px; height: 54px; }
+      .orbit-apps-grid { max-width: 340px; gap: 10px; }
+      .orbit-badge-circle { width: 40px; height: 40px; }
+      .hero-waves { height: 95px; }
+    }
+
+    .landing-footer {
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 11px;
+      line-height: 1.45;
+      padding: 8px 14px 14px;
+      text-shadow: 0 1px 4px rgba(0, 20, 60, 0.45);
+    }
+    .landing-footer code {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+    }
+
+    /* Banner Peringatan */
+    .banner {
+      max-width: 680px;
+      width: calc(100% - 24px);
+      margin: 10px auto 0;
+      position: relative;
+      z-index: 22;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    html.dark .banner { background: rgba(120, 53, 15, 0.45); border-color: #b45309; color: #fef3c7; }
+
+    /* =====================================================================
+       KOMPONEN UMUM DASHBOARD & PUSAT DATA MASTER
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    html.dark .app-header { background: rgba(17, 28, 48, 0.92); }
+    .app-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 10px; }
+    .brand-mini-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--magenta), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .nav-tabs {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .tab-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28); }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--text-main); }
+    .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin: 0; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--text-main); margin: 4px 0 2px; line-height: 1.1; }
+    .stat-hint { font-size: 11px; color: var(--primary); margin: 0; font-weight: 500; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 11.5px; border-radius: 10px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-gradient { background: linear-gradient(90deg, var(--magenta), var(--primary)); color: #fff; box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45); }
+    .btn-gradient:hover:not(:disabled) { opacity: 0.94; }
+    .btn-outline { background: var(--bg-card); border-color: var(--border); color: var(--text-main); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn-success { background: var(--emerald); color: #fff; }
+    .btn-success:hover:not(:disabled) { opacity: 0.92; }
+    .btn-danger { background: var(--rose-bg); color: var(--rose); border-color: rgba(225, 29, 72, 0.25); }
+    .btn-danger:hover:not(:disabled) { background: var(--rose); color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-ghost-white { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3); color: #fff; }
+    .btn-ghost-white:hover { background: rgba(255,255,255,0.28); }
+
+    /* Inputs & Forms */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--text-main); }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+    .textarea { resize: vertical; min-height: 78px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) {
+      .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .toolbar .grow { flex: 1 1 220px; }
+
+    /* Table */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    thead { background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
+    th { padding: 10px 12px; font-weight: 600; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-subtle); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-blue { background: rgba(2, 132, 199, 0.14); color: var(--primary); }
+    .pill-green { background: var(--emerald-bg); color: var(--emerald); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--rose-bg); color: var(--rose); }
+    .pill-gray { background: var(--border); color: var(--text-muted); }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Code box */
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .modal-card.wide { max-width: 780px; }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sub-tabs */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .subtab-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .subtab-btn.active { background: var(--text-navy); color: #fff; border-color: var(--text-navy); }
+    html.dark .subtab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Toast */
+    #toastContainer {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 36px));
+    }
+    .toast {
+      padding: 11px 15px;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toast.success { background: #059669; }
+    .toast.error { background: #dc2626; }
+    .toast.info { background: #0284c7; }
+    .toast.warn { background: #d97706; }
+
+    .error-box {
+      background: var(--rose-bg);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      color: var(--rose);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(10, 42, 107, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+    /* Pulihkan CSS dasar, utilitas .hidden, dan aturan cetak yang terpotong */
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    a.orbit-circle { text-decoration: none; color: inherit; }
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .profile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .profile-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .profile-item .lbl { margin: 0; font-size: 10.5px; color: var(--text-muted); font-weight: 500; }
+    .profile-item .val { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--text-main); word-break: break-word; }
+    #printArea { display: none; }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      #printArea { display: block !important; padding: 16px; }
+      #printArea table { width: 100%; border-collapse: collapse; font-size: 11px; }
+      #printArea th, #printArea td { border: 1px solid #000000; padding: 5px 7px; text-align: left; }
+      #printArea th { background: #f1f5f9 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====================================================================== -->
+  <!-- VIEW 1: LANDING PORTAL SSO (TEMA LANGIT BIRU, GELOMBANG EMAS & ORBITAL)-->
+  <!-- ====================================================================== -->
+  <section id="loginView" class="portal-hero-canvas landing-shell no-print">
+    <!-- Latar Belakang Gedung Sekolah & Dedaunan Halus -->
+    <svg class="hero-scenery" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="bldgWall" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.58" />
+        </linearGradient>
+        <linearGradient id="leafGradL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4d9a54" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#1e6091" stop-opacity="0.32" />
+        </linearGradient>
+        <linearGradient id="leafGradR" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b82b6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#2e7d5b" stop-opacity="0.38" />
+        </linearGradient>
+      </defs>
+      <!-- Awan Lembut -->
+      <ellipse cx="420" cy="120" rx="220" ry="60" fill="#ffffff" fill-opacity="0.45" />
+      <ellipse cx="940" cy="110" rx="260" ry="65" fill="#ffffff" fill-opacity="0.4" />
+      <ellipse cx="700" cy="180" rx="340" ry="70" fill="#ffffff" fill-opacity="0.36" />
+      <!-- Siluet Gedung SMAN 9 Surabaya (Perspektif Kiri Atas) -->
+      <g transform="translate(0, 120) skewY(13)">
+        <rect x="-10" y="30" width="460" height="290" rx="4" fill="url(#bldgWall)" />
+        <rect x="-10" y="24" width="468" height="16" fill="#e2e8f0" fill-opacity="0.82" />
+        <g fill="#476c9e" fill-opacity="0.34">
+          <rect x="64" y="68" width="46" height="58" rx="3" />
+          <rect x="122" y="68" width="46" height="58" rx="3" />
+          <rect x="180" y="68" width="46" height="58" rx="3" />
+          <rect x="238" y="68" width="46" height="58" rx="3" />
+          <rect x="296" y="68" width="46" height="58" rx="3" />
+          <rect x="354" y="68" width="46" height="58" rx="3" />
+          <rect x="64" y="185" width="46" height="62" rx="3" />
+          <rect x="122" y="185" width="46" height="62" rx="3" />
+          <rect x="180" y="185" width="46" height="62" rx="3" />
+          <rect x="238" y="185" width="46" height="62" rx="3" />
+          <rect x="296" y="185" width="46" height="62" rx="3" />
+          <rect x="354" y="185" width="46" height="62" rx="3" />
+        </g>
+        <text x="155" y="164" font-family="Poppins, sans-serif" font-weight="800" font-size="22" fill="#0f3f7a" fill-opacity="0.45" letter-spacing="1.2">SMAN 9 SURABAYA</text>
+      </g>
+      <!-- Rimbunan Daun Kiri & Kanan -->
+      <path d="M-20 430 Q60 290 120 350 Q160 390 180 490 L-20 520 Z" fill="url(#leafGradL)" />
+      <circle cx="48" cy="360" r="68" fill="#5da964" fill-opacity="0.28" />
+      <circle cx="110" cy="420" r="62" fill="#3a8659" fill-opacity="0.24" />
+      <path d="M1460 440 Q1350 220 1240 310 Q1170 365 1130 490 L1460 540 Z" fill="url(#leafGradR)" />
+      <circle cx="1360" cy="340" r="95" fill="#469666" fill-opacity="0.24" />
+      <circle cx="1270" cy="400" r="78" fill="#2c7da0" fill-opacity="0.2" />
+    </svg>
+
+    <!-- Dot Matrix Dekoratif -->
+    <div class="dot-matrix tr" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="dot-matrix bl" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="dot-matrix br" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <!-- Header Atas -->
+    <header class="sso-topbar">
+      <div class="sso-brand-swoosh">
+        <div class="brand-logo-box js-school-logo"></div>
+        <div class="brand-wordmark">
+          <span class="brand-wordmark-main">SMAN <span>9</span></span>
+          <span class="brand-wordmark-sub">Surabaya</span>
+        </div>
+        <span class="brand-divider"></span>
+        <div class="brand-sso-tag">
+          <strong>SSO</strong>
+          <small>Single Sign-On</small>
+        </div>
+      </div>
+
+      <div class="sso-top-actions">
+        <button type="button" class="login-pill-btn" onclick="openLoginModal('')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2.25c-4.42 0-8 2.24-8 5v.75h16v-.75c0-2.76-3.58-5-8-5z"/></svg>
+          <span class="login-pill-label-desktop">Masuk dengan Akun Sekolah</span>
+          <span class="login-pill-label-mobile">Masuk</span>
+          <span class="login-pill-arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </button>
+        <button type="button" class="sky-icon-btn" onclick="toggleDarkMode()" title="Ganti Tema Gelap/Terang" aria-label="Ganti Tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        </button>
+        <button type="button" class="sky-icon-btn" onclick="openConfigModal()" title="Pengaturan Koneksi Supabase & Logo" aria-label="Pengaturan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Banner bila Supabase belum dikonfigurasi -->
+    <div id="configWarningBanner" class="banner hidden">
+      <div>
+        <strong style="display:block;margin-bottom:2px;">Koneksi Supabase Belum Diatur</strong>
+        <span>Isi Project URL &amp; Anon Key Supabase terlebih dahulu sebelum login.</span>
+      </div>
+      <button type="button" class="btn btn-amber btn-sm" onclick="openConfigModal()">Atur Sekarang</button>
+    </div>
+
+    <!-- Konten Hero & Hub Lingkaran Orbital -->
+    <main class="hero-main-content">
+      <div class="hero-heading">
+        <p class="hero-greeting">Selamat Datang di</p>
+        <h1 class="hero-title">Manajemen Kesiswaan <span class="accent-school">SMAN 9</span> Surabaya</h1>
+        <div class="hero-tagline-row">
+          <span class="hero-tagline-line left" aria-hidden="true"></span>
+          <span>“Satu Akun, Akses Lebih Mudah untuk Berbagai Layanan”</span>
+          <span class="hero-tagline-line right" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="orbit-stage">
+        <!-- Cincin Orbital Dekoratif (Mode Landscape Laptop) -->
+        <svg class="orbit-rings-svg" viewBox="0 0 920 378" aria-hidden="true">
+          <circle cx="460" cy="189" r="144" fill="none" stroke="rgba(0, 87, 184, 0.24)" stroke-width="1.3" stroke-dasharray="4 6" />
+          <circle cx="460" cy="189" r="168" fill="none" stroke="rgba(0, 128, 224, 0.14)" stroke-width="1.2" />
+          <circle cx="460" cy="45" r="4.5" fill="#2580f5" />
+          <circle cx="460" cy="333" r="4.5" fill="#2580f5" />
+          <circle cx="332" cy="112" r="3" fill="#f5b921" />
+          <circle cx="588" cy="112" r="3" fill="#f5b921" />
+          <circle cx="332" cy="266" r="3" fill="#60a5fa" />
+          <circle cx="588" cy="266" r="3" fill="#60a5fa" />
+        </svg>
+
+        <!-- Lingkaran Tengah: Logo Resmi SMAN 9 Surabaya -->
+        <div class="orbit-center-wrap">
+          <div class="orbit-center-ring-mobile" aria-hidden="true"></div>
+          <div class="orbit-center-node">
+            <div class="center-logo-imgbox js-school-logo"></div>
+            <p class="school-brand">SMAN <span>9</span></p>
+            <p class="school-city">Surabaya</p>
+            <span class="school-sso-divider"></span>
+            <p class="school-sso-label">SSO</p>
+            <p class="school-sub">Single Sign-On</p>
+          </div>
+        </div>
+
+        <!-- 4 Lingkaran Aplikasi (Sudah Terisi Statis agar Preview Langsung Muncul) -->
+        <div id="publicAppOrbitGrid" class="orbit-apps-grid">
+          <button type="button" class="orbit-circle orbit-app-node orbit-pos-tl theme-blue" onclick="openLoginModal('e-Kesiswaan')">
+            <span class="orbit-badge-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="12 7 13.5 10.2 17 10.7 14.5 13.1 15.1 16.5 12 14.9 8.9 16.5 9.5 13.1 7 10.7 10.5 10.2 12 7"/></svg>
+            </span>
+            <span class="orbit-title">e-Kesiswaan</span>
+            <span class="orbit-desc">Prestasi, Tatib &amp; Ekskul</span>
+          </button>
+
+          <button type="button" class="orbit-circle orbit-app-node orbit-pos-tr theme-indigo" onclick="openLoginModal('SIPENA9')">
+            <span class="orbit-badge-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="orbit-title">SIPENA9</span>
+            <span class="orbit-desc">Presensi GPS &amp; WA</span>
+          </button>
+
+          <button type="button" class="orbit-circle orbit-app-node orbit-pos-bl theme-pink" onclick="openLoginModal('Smart School Card')">
+            <span class="orbit-badge-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 15.5c.8-1.4 4.2-1.4 5 0"/><line x1="13.5" y1="10" x2="18.5" y2="10"/><line x1="13.5" y1="13.5" x2="18.5" y2="13.5"/></svg>
+            </span>
+            <span class="orbit-title">Smart School Card</span>
+            <span class="orbit-desc">Perpus, UKS &amp; Ibadah</span>
+          </button>
+
+          <button type="button" class="orbit-circle orbit-app-node orbit-pos-br theme-teal" onclick="openLoginModal('ActivityLog')">
+            <span class="orbit-badge-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </span>
+            <span class="orbit-title">ActivityLog</span>
+            <span class="orbit-desc">Proker, Jurnal &amp; Drive</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Gelombang Bawah (Putih, Biru Navy, Emas) -->
+    <svg class="hero-waves" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wave-white-crest" fill="#ffffff" d="M0,78 C170,175 340,12 560,72 C760,126 930,192 1170,118 C1295,80 1380,44 1440,34 L1440,240 L0,240 Z" />
+      <path class="wave-tint-soft" fill="rgba(186, 230, 253, 0.36)" d="M0,122 C240,210 470,96 760,148 C1020,195 1230,104 1440,78 L1440,240 L0,240 Z" />
+      <!-- Pita Emas Kiri -->
+      <path fill="#f5b921" d="M0,128 C120,172 260,212 430,226 L430,240 L0,240 Z" />
+      <path fill="#fde073" d="M0,142 C110,182 230,216 385,234 L385,240 L0,240 Z" />
+      <!-- Pita Emas Kanan -->
+      <path fill="#f5b921" d="M1010,238 C1190,222 1320,158 1440,94 L1440,146 C1330,204 1200,236 1055,240 Z" />
+      <!-- Gelombang Biru Royal & Navy Utama -->
+      <path class="wave-blue-accent" fill="#0052b4" d="M0,152 C190,214 390,152 640,204 C890,254 1140,194 1440,112 L1440,240 L0,240 Z" />
+      <path class="wave-navy-main" fill="#032b75" d="M0,176 C220,232 450,184 720,220 C990,256 1210,212 1440,146 L1440,240 L0,240 Z" />
+      <!-- Garis Emas Tipis Mengalir -->
+      <path fill="none" stroke="#f5b921" stroke-width="4" stroke-opacity="0.9" d="M-10,132 C125,180 280,220 460,236" />
+      <path fill="none" stroke="#fde073" stroke-width="3.5" stroke-opacity="0.95" d="M1050,238 C1220,220 1345,164 1450,104" />
+    </svg>
+
+    <footer class="landing-footer">
+      <div>Klik <strong>Masuk dengan Akun Sekolah</strong> atau salah satu lingkaran aplikasi untuk masuk 1 kali ke seluruh layanan.</div>
+      <div style="opacity:0.86;margin-top:2px;">Kunci Sesi Bersama: <code>sman9_sso_auth_token</code></div>
+    </footer>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 2: DASHBOARD SSO & PUSAT DATA MASTER (SETELAH LOGIN)              -->
+  <!-- ====================================================================== -->
+  <section id="appView" class="hidden no-print" style="min-height:100vh;">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="brand-mini">
+          <div class="brand-logo-box js-school-logo" style="width:36px;height:40px;"></div>
+          <div>
+            <div style="font-size:13.5px;font-weight:800;line-height:1.15;color:var(--text-navy);">Manajemen Kesiswaan SMAN 9</div>
+            <div style="font-size:10.5px;color:var(--text-muted);">Portal SSO 1 Pintu • Master Data Terpusat</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <div style="text-align:right;margin-right:4px;">
+            <div id="headerUserName" style="font-size:12.5px;font-weight:700;line-height:1.15;">-</div>
+            <div id="headerUserSub" style="font-size:10.5px;color:var(--text-muted);">-</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleDarkMode()" title="Tema">Tema</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openChangePasswordModal()">Password</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="handleLogout()">Keluar</button>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Menu Utama Portal">
+        <button type="button" class="tab-btn active" data-tab="launcher" onclick="switchTab('launcher')">Beranda SSO</button>
+        <button type="button" class="tab-btn admin-only hidden" data-tab="siswa" onclick="switchTab('siswa')">Master Siswa</button>
+        <button type="button" class="tab-btn admin-only hidden" data-tab="kelas" onclick="switchTab('kelas')">Master Kelas</button>
+        <button type="button" class="tab-btn admin-only hidden" data-tab="akun" onclick="switchTab('akun')">Akun &amp; Role</button>
+        <button type="button" class="tab-btn admin-only hidden" data-tab="referensi" onclick="switchTab('referensi')">Ekskul, TA &amp; Sekbid</button>
+        <button type="button" class="tab-btn admin-only hidden" data-tab="integrasi" onclick="switchTab('integrasi')">Integrasi &amp; Secrets</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- ==================== TAB 1: LAUNCHER ORBITAL ==================== -->
+      <div id="tab-launcher" class="tab-panel stack">
+        <div class="portal-hero-canvas" style="border-radius:28px;padding:18px 16px 36px;box-shadow:var(--shadow-md);border:1px solid var(--border);">
+          <div class="dot-matrix tr" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="dot-matrix bl" style="bottom:86px;" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+          <div style="position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <span class="role-chip" style="background:rgba(255,255,255,0.88);color:var(--navy-deep);border-color:rgba(10,42,107,0.14);">
+              <span style="width:8px;height:8px;border-radius:999px;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+              Sesi SSO Aktif • Same-Origin
+            </span>
+            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.9);color:var(--navy-deep);" onclick="refreshAllSessionData()">Muat Ulang</button>
+          </div>
+
+          <div class="hero-heading" style="position:relative;z-index:10;margin:0 auto 10px;">
+            <p class="hero-greeting" style="font-size:clamp(1.3rem,2.4vw,1.8rem);">Selamat Datang,</p>
+            <h2 id="welcomeName" class="hero-title" style="font-size:clamp(1.2rem,2.2vw,1.7rem);margin:2px 0;">-</h2>
+            <div id="welcomeMeta" style="font-size:11.5px;color:var(--text-muted);font-weight:500;">-</div>
+          </div>
+
+          <div class="orbit-stage" style="position:relative;z-index:10;">
+            <svg class="orbit-rings-svg" viewBox="0 0 920 378" aria-hidden="true">
+              <circle cx="460" cy="189" r="144" fill="none" stroke="rgba(0, 87, 184, 0.24)" stroke-width="1.3" stroke-dasharray="4 6" />
+              <circle cx="460" cy="189" r="168" fill="none" stroke="rgba(0, 128, 224, 0.14)" stroke-width="1.2" />
+              <circle cx="460" cy="45" r="4.5" fill="#2580f5" />
+              <circle cx="460" cy="333" r="4.5" fill="#2580f5" />
+              <circle cx="332" cy="112" r="3" fill="#f5b921" />
+              <circle cx="588" cy="112" r="3" fill="#f5b921" />
+            </svg>
+
+            <div class="orbit-center-wrap">
+              <div class="orbit-center-ring-mobile" aria-hidden="true"></div>
+              <div class="orbit-center-node">
+                <div class="center-logo-imgbox js-school-logo"></div>
+                <p class="school-brand">SMAN <span>9</span></p>
+                <p class="school-city">Surabaya</p>
+                <span class="school-sso-divider"></span>
+                <p class="school-sso-label">SSO</p>
+                <p class="school-sub">Single Sign-On</p>
+              </div>
+            </div>
+
+            <div id="appLauncherGrid" class="orbit-apps-grid"></div>
+          </div>
+
+          <div id="authTopOrbitNode" class="launcher-action-wrap"></div>
+          <div id="welcomeRoleBadges" style="position:relative;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px;"></div>
+
+          <svg class="hero-waves" style="height:108px;" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-blue-accent" fill="#0052b4" d="M0,108 C240,185 480,100 760,152 C1040,204 1260,120 1440,68 L1440,200 L0,200 Z" />
+            <path class="wave-navy-main" fill="#032b75" d="M0,136 C260,196 520,132 820,174 C1100,214 1280,154 1440,112 L1440,200 L0,200 Z" />
+            <path fill="none" stroke="#f5b921" stroke-width="5" d="M-10,114 C150,172 340,198 540,186" />
+            <path fill="none" stroke="#fde073" stroke-width="4" d="M1080,196 C1240,174 1350,128 1450,76" />
+          </svg>
+        </div>
+
+        <!-- Hapus blok duplikat ID orbital lama; pertahankan 1 notifikasi & 1 quick-bar -->
+        <div id="noRoleNotice" class="hidden banner" style="max-width:none;margin-top:0;">
+          <span>Akun Anda berhasil login, tetapi <strong>belum memiliki hak akses (role)</strong> aktif pada aplikasi mana pun. Hubungi Super Admin SMAN 9 Surabaya.</span>
+        </div>
+
+        <div id="adminQuickDataBar" class="hidden card quick-bar">
+          <div>
+            <h3 class="card-title" style="font-size:14.5px;">Pusat Data Master (Khusus Super Admin)</h3>
+            <p class="card-sub">Tambah atau edit data terpusat melalui tombol <strong>Kelola Pusat Data Master</strong> di atas atau pintasan tab di samping.</p>
+          </div>
+          <div class="quick-links">
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('siswa')">Master Siswa</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('kelas')">Master Kelas</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('akun')">Akun &amp; Role</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('referensi')">Ekskul &amp; Sekbid</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('integrasi')">Integrasi &amp; Secrets</button>
+          </div>
+        </div>
+
+        <div id="adminStatsGrid" class="hidden stats-grid">
+          <div class="stat-card"><p class="stat-label">Siswa Aktif</p><p id="statSiswa" class="stat-value">-</p><p class="stat-hint">core_siswa</p></div>
+          <div class="stat-card"><p class="stat-label">Kelas Terdaftar</p><p id="statKelas" class="stat-value">-</p><p class="stat-hint">core_kelas</p></div>
+          <div class="stat-card"><p class="stat-label">Akun Terdaftar</p><p id="statAkun" class="stat-value">-</p><p class="stat-hint">core_akun</p></div>
+          <div class="stat-card"><p class="stat-label">Ekskul Aktif</p><p id="statEkskul" class="stat-value">-</p><p class="stat-hint">al_ekskul</p></div>
+        </div>
+
+        <div id="studentProfileCard" class="hidden card">
+          <h3 class="card-title" style="margin-bottom:10px;font-size:14.5px;">Data Induk Siswa Anda</h3>
+          <div id="studentProfileGrid" class="profile-grid"></div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: MASTER SISWA ==================== -->
+      <div id="tab-siswa" class="tab-panel hidden stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Master Data Siswa Terpusat (<code>core_siswa</code>)</h2>
+              <p class="card-sub">Union 21 kolom e-Kesiswaan + <code>uid</code> RFID SSC + <code>wa_siswa</code> SIPENA9. Tanpa kolom <code>id</code> / tgl daftar / tgl akhir.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openSiswaModal(null)">+ Tambah Siswa</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="openImportCsvModal()">Impor CSV Cerdas</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportSiswaCsv()">Ekspor CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="printSiswaByKelas()">Cetak Kelas</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input id="siswaSearch" class="input grow" placeholder="Cari NIS, UID, NISN, atau nama siswa..." oninput="debouncedLoadSiswa()" />
+            <select id="siswaFilterKelas" class="select" style="width:160px;" onchange="state.siswaPage=1;loadSiswaTable()">
+              <option value="">Semua Kelas</option>
+            </select>
+            <select id="siswaFilterStatus" class="select" style="width:150px;" onchange="state.siswaPage=1;loadSiswaTable()">
+              <option value="aktif">Aktif Saja</option>
+              <option value="nonaktif">Nonaktif</option>
+              <option value="semua">Semua Status</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>NIS</th>
+                  <th>UID Kartu</th>
+                  <th>Nama Lengkap</th>
+                  <th>Kelas</th>
+                  <th>JK</th>
+                  <th>Agama</th>
+                  <th>No. HP / WA</th>
+                  <th>WA Ortu</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="siswaTableBody"><tr><td colspan="10" style="text-align:center;color:var(--text-muted);">Belum dimuat.</td></tr></tbody>
+            </table>
+          </div>
+          <div id="siswaPagination" class="pagination"></div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: MASTER KELAS ==================== -->
+      <div id="tab-kelas" class="tab-panel hidden stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Master Kelas &amp; Wali Kelas (<code>core_kelas</code>)</h2>
+              <p class="card-sub">Wali kelas &amp; nomor WA dipusatkan di sini (dibaca otomatis oleh view SSC dan SIPENA9).</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openKelasModal(null)">+ Tambah Kelas</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode Kelas</th>
+                  <th>Tingkat</th>
+                  <th>Nama Kelas</th>
+                  <th>Tahun Ajaran</th>
+                  <th>Wali Kelas</th>
+                  <th>WA Wali Kelas</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="kelasTableBody"><tr><td colspan="8" style="text-align:center;color:var(--text-muted);">Belum dimuat.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: AKUN & ROLE ==================== -->
+      <div id="tab-akun" class="tab-panel hidden stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Manajemen Akun &amp; Role Multi-App</h2>
+              <p class="card-sub">Satu akun email/NIS dapat memiliki banyak peran lintas 4 aplikasi. Sinkronisasi ke <code>al_profiles</code> berjalan otomatis via trigger.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openRoleModal('')">+ Tetapkan Role Baru</button>
+          </div>
+
+          <div class="subtabs">
+            <button type="button" class="subtab-btn active" id="subtab-akun-active" onclick="switchAkunSubtab('active')">Akun &amp; Role Aktif</button>
+            <button type="button" class="subtab-btn" id="subtab-akun-unmapped" onclick="switchAkunSubtab('unmapped')">Email Auth Belum Dipetakan</button>
+          </div>
+
+          <div id="akunActiveWrap" class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama / Email</th>
+                  <th>NIP / NIS</th>
+                  <th>No. WA</th>
+                  <th>Role &amp; Cakupan (Dual-Role)</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="akunTableBody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Belum dimuat.</td></tr></tbody>
+            </table>
+          </div>
+
+          <div id="akunUnmappedWrap" class="hidden">
+            <p class="card-sub" style="margin-bottom:10px;">Buat password akun baru di <strong>Supabase Dashboard → Authentication → Users</strong>, lalu klik <strong>+ Tetapkan Role</strong> di bawah ini.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Email Auth</th>
+                    <th>Dibuat</th>
+                    <th>Login Terakhir</th>
+                    <th>Status Konfirmasi</th>
+                    <th style="text-align:right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="unmappedAuthBody"><tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Belum dimuat.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 5: EKSKUL, TA & SEKBID ==================== -->
+      <div id="tab-referensi" class="tab-panel hidden stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Master Ekstrakurikuler (<code>al_ekskul</code>)</h2>
+              <p class="card-sub">Satu-satunya sumber daftar ekskul untuk ActivityLog dan e-Kesiswaan (via view <code>v_master_ekskul</code>).</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openEkskulModal(null)">+ Tambah Ekskul</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kode</th><th>Nama Ekskul</th><th>Kategori</th><th>Pembina</th><th>Pelatih</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+              <tbody id="ekskulTableBody"><tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Belum dimuat.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div><h2 class="card-title">Tahun Ajaran (<code>al_tahun_ajaran</code>)</h2></div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openTaModal()">+ Tambah TA</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Label</th><th>Semester</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+                <tbody id="taTableBody"><tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Belum dimuat.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div><h2 class="card-title">Sekbid OSIS (<code>al_sekbid</code>)</h2></div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openSekbidModal(null)">+ Tambah Sekbid</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Urutan</th><th>Kode</th><th>Nama Sekbid</th><th style="text-align:right;">Aksi</th></tr></thead>
+                <tbody id="sekbidTableBody"><tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Belum dimuat.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 6: INTEGRASI & SECRETS ==================== -->
+      <div id="tab-integrasi" class="tab-panel hidden stack">
+        <div class="form-grid-2">
+          <div class="card">
+            <h2 class="card-title">Pengaturan GPS Sekolah (<code>sipena_settings</code>)</h2>
+            <p class="card-sub" style="margin-bottom:12px;">Pastikan diisi titik koordinat presisi gerbang SMAN 9 Surabaya.</p>
+            <form onsubmit="saveSipenaGeoSettings(event)" class="stack" style="gap:12px;">
+              <div class="form-grid-2">
+                <div class="field"><label for="geoLat">Latitude Sekolah</label><input id="geoLat" class="input" placeholder="-7.265000" /></div>
+                <div class="field"><label for="geoLng">Longitude Sekolah</label><input id="geoLng" class="input" placeholder="112.749000" /></div>
+              </div>
+              <div class="field"><label for="geoRadius">Radius Maksimal (meter)</label><input id="geoRadius" class="input" type="number" placeholder="90" /></div>
+              <button type="submit" class="btn btn-primary">Simpan Koordinat &amp; Radius</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Rahasia API Key MoonWA (<code>sipena_secrets</code>)</h2>
+            <p class="card-sub" style="margin-bottom:12px;">Terkunci khusus Super Admin &amp; cron <code>SECURITY DEFINER</code> (tidak terbaca siswa/publik).</p>
+            <form onsubmit="saveSipenaSecrets(event)" class="stack" style="gap:12px;">
+              <div class="field"><label for="secWa10">WA_API_KEY_10 (Utama / Kelas X)</label><input id="secWa10" type="password" class="input" placeholder="Isi key baru atau biarkan" /></div>
+              <div class="field"><label for="secWa11">WA_API_KEY_11 (Kelas XI)</label><input id="secWa11" type="password" class="input" placeholder="Kosong = ikut Key 10" /></div>
+              <div class="field"><label for="secWa12">WA_API_KEY_12 (Kelas XII)</label><input id="secWa12" type="password" class="input" placeholder="Kosong = ikut Key 10" /></div>
+              <button type="submit" class="btn btn-primary">Simpan Rahasia WA</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Snippet <code>shared-auth.js</code> (Tempel ke 4 Aplikasi)</h2>
+              <p class="card-sub">Pastikan seluruh repo GitHub Pages berada di 1 akun yang sama (same-origin) agar <code>storageKey</code> terbaca otomatis.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyTextById('ssoSnippetPre', 'Snippet shared-auth.js disalin!')">Salin Kode</button>
+          </div>
+          <pre id="ssoSnippetPre" class="code-box"></pre>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- AREA CETAK REKAP KELAS (TANPA KOLOM AGAMA) -->
+  <div id="printArea"></div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL-MODAL PORTAL                                                     -->
+  <!-- ====================================================================== -->
+
+  <!-- Modal Login SSO -->
+  <div id="loginModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('loginModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('loginModal')" aria-label="Tutup">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-right:28px;">
+        <div style="width:44px;height:44px;border-radius:14px;background:rgba(216,44,107,0.1);border:1px solid rgba(216,44,107,0.35);display:flex;align-items:center;justify-content:center;color:var(--magenta);flex-shrink:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <h3 style="margin:0;font-size:18px;font-weight:700;">Masuk Portal SSO</h3>
+          <p id="loginModalContext" style="margin:2px 0 0;font-size:11.5px;color:var(--text-muted);">Gunakan <strong>Email</strong> (Guru/Admin/Pelatih) atau <strong>NIS</strong> (Siswa)</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="stack" style="gap:14px;">
+        <div class="field">
+          <label for="loginIdentifier">Email atau NIS Siswa</label>
+          <input id="loginIdentifier" class="input" required autocomplete="username" placeholder="admin@sman9sby.sch.id atau 24001" oninput="updateLoginHint()" />
+          <span id="loginEmailHint" class="hidden" style="font-size:11px;color:var(--primary);"></span>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" class="input" required autocomplete="current-password" placeholder="Masukkan password akun" />
+        </div>
+        <div id="loginErrorBox" class="error-box hidden"></div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-gradient" style="padding:12px;font-size:13.5px;">Masuk ke Portal SSO</button>
+      </form>
+
+      <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--text-muted);">
+        <button type="button" style="background:none;border:none;color:inherit;cursor:pointer;padding:0;" onclick="handleForgotPassword()">Lupa password email?</button>
+        <button type="button" style="background:none;border:none;color:var(--primary);font-weight:600;cursor:pointer;padding:0;" onclick="closeModal('loginModal');openConfigModal();">Atur Koneksi Supabase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Koneksi Supabase & URL 4 Aplikasi -->
+  <div id="configModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('configModal')">
+    <div class="modal-card wide">
+      <button type="button" class="modal-close" onclick="closeModal('configModal')">&times;</button>
+      <h3 style="margin:0 0 4px;font-size:17px;font-weight:700;">Pengaturan Koneksi Supabase &amp; URL 4 Aplikasi</h3>
+      <p class="card-sub" style="margin-bottom:14px;">Disimpan lokal di browser ini. Untuk produksi, salin nilai permanen ke konstanta <code>DEFAULT_CONFIG</code> di dalam file <code>index.html</code>.</p>
+      <form onsubmit="saveConfigForm(event)" class="stack" style="gap:12px;">
+        <div class="form-grid-2">
+          <div class="field"><label for="cfgUrl">Supabase Project URL</label><input id="cfgUrl" class="input" placeholder="https://xxxx.supabase.co" required /></div>
+          <div class="field"><label for="cfgKey">Supabase Anon / Publishable Key</label><input id="cfgKey" class="input" placeholder="eyJ..." required /></div>
+        </div>
+        <div class="field">
+          <label for="cfgLogoUrl">URL / Nama File Logo SMAN 9 Surabaya (PNG)</label>
+          <input id="cfgLogoUrl" class="input" placeholder="./logo-sman9.png (kosongkan atau isi path file PNG Anda)" />
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label for="cfgAppEkes">URL e-Kesiswaan</label><input id="cfgAppEkes" class="input" placeholder="../e-kesiswaan/" /></div>
+          <div class="field"><label for="cfgAppSipena">URL SIPENA9</label><input id="cfgAppSipena" class="input" placeholder="../sipena9/" /></div>
+          <div class="field"><label for="cfgAppSsc">URL Smart School Card</label><input id="cfgAppSsc" class="input" placeholder="../smart-school-card/" /></div>
+          <div class="field"><label for="cfgAppAl">URL ActivityLog</label><input id="cfgAppAl" class="input" placeholder="../activitylog/" /></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('configModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Koneksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ganti Password -->
+  <div id="changePassModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('changePassModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('changePassModal')">&times;</button>
+      <h3 style="margin:0 0 12px;font-size:17px;font-weight:700;">Ganti Password Akun SSO</h3>
+      <form onsubmit="handleChangePassword(event)" class="stack" style="gap:12px;">
+        <div class="field"><label for="newPass1">Password Baru (min. 8 karakter)</label><input id="newPass1" type="password" minlength="8" required class="input" /></div>
+        <div class="field"><label for="newPass2">Ulangi Password Baru</label><input id="newPass2" type="password" minlength="8" required class="input" /></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('changePassModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Perbarui Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Edit Siswa -->
+  <div id="siswaModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('siswaModal')">
+    <div class="modal-card wide">
+      <button type="button" class="modal-close" onclick="closeModal('siswaModal')">&times;</button>
+      <h3 id="siswaModalTitle" style="margin:0 0 14px;font-size:17px;font-weight:700;">Tambah Siswa</h3>
+      <form onsubmit="saveSiswaForm(event)" class="stack" style="gap:12px;">
+        <input type="hidden" id="sOriginalNis" />
+        <div class="form-grid-3">
+          <div class="field"><label>NIS (Wajib &amp; Unik)</label><input id="sNis" class="input" required /></div>
+          <div class="field"><label>UID Kartu RFID (SSC)</label><input id="sUid" class="input" /></div>
+          <div class="field"><label>NISN</label><input id="sNisn" class="input" /></div>
+          <div class="field"><label>NIK (16 digit)</label><input id="sNik" class="input" /></div>
+          <div class="field"><label>Nama Lengkap</label><input id="sNama" class="input" required /></div>
+          <div class="field"><label>Kelas</label><input id="sKelas" class="input" list="kelasDatalist" placeholder="Mis. X-A atau 10A" /></div>
+          <div class="field"><label>Jenis Kelamin</label><select id="sJk" class="select"><option value="">-</option><option value="L">L</option><option value="P">P</option></select></div>
+          <div class="field"><label>Agama</label><select id="sAgama" class="select"><option value="">-</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select></div>
+          <div class="field"><label>Desil (e-Kesiswaan)</label><input id="sDesil" class="input" placeholder="1 - 5 / -" /></div>
+          <div class="field"><label>Tempat Lahir</label><input id="sTempatLahir" class="input" /></div>
+          <div class="field"><label>Tanggal Lahir</label><input id="sTglLahir" class="input" placeholder="YYYY-MM-DD / teks" /></div>
+          <div class="field"><label>No. HP Siswa</label><input id="sNoHp" class="input" /></div>
+          <div class="field"><label>WA Siswa (SIPENA9)</label><input id="sWaSiswa" class="input" placeholder="Kosong = ikut No. HP" /></div>
+          <div class="field"><label>No. HP / WA Ortu</label><input id="sNoHpOrtu" class="input" /></div>
+          <div class="field"><label>Status Ortu</label><input id="sStatusOrtu" class="input" placeholder="Lengkap / Yatim / Piatu" /></div>
+          <div class="field"><label>Nama Ayah</label><input id="sNamaAyah" class="input" /></div>
+          <div class="field"><label>Pekerjaan Ayah</label><input id="sPekAyah" class="input" /></div>
+          <div class="field"><label>Penghasilan Ayah</label><input id="sHasilAyah" class="input" /></div>
+          <div class="field"><label>Nama Ibu</label><input id="sNamaIbu" class="input" /></div>
+          <div class="field"><label>Pekerjaan Ibu</label><input id="sPekIbu" class="input" /></div>
+          <div class="field"><label>Penghasilan Ibu</label><input id="sHasilIbu" class="input" /></div>
+        </div>
+        <div class="field"><label>Alamat Domisili</label><textarea id="sAlamat" class="textarea" rows="2"></textarea></div>
+        <div class="form-grid-2">
+          <div class="field"><label>Tahun Ajaran</label><input id="sTahunAjaran" class="input" placeholder="2026/2027" /></div>
+          <div class="field"><label>Status Siswa</label><select id="sStatusAktif" class="select"><option value="true">Aktif</option><option value="false">Nonaktif / Lulus</option></select></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('siswaModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Data Siswa</button>
+        </div>
+      </form>
+      <datalist id="kelasDatalist"></datalist>
+    </div>
+  </div>
+
+  <!-- Modal Impor CSV Cerdas -->
+  <div id="csvModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('csvModal')">
+    <div class="modal-card wide">
+      <button type="button" class="modal-close" onclick="closeModal('csvModal')">&times;</button>
+      <h3 style="margin:0 0 4px;font-size:17px;font-weight:700;">Impor CSV Cerdas (Safe Merge)</h3>
+      <p class="card-sub" style="margin-bottom:12px;">Mendukung ekspor CSV dari <strong>e-Kesiswaan</strong>, <strong>Smart School Card</strong>, maupun <strong>SIPENA9</strong> (otomatis mendeteksi delimiter koma/titik-koma/tab dan memetakan alias kolom seperti <code>username→nis</code>, <code>jenis_kelamin→jk</code>, <code>alamat_rumah→alamat_domisili</code>, <code>wa_ortu→no_hp_ortu</code>).</p>
+      <div class="stack" style="gap:12px;">
+        <div class="form-grid-2">
+          <div class="field"><label>Pilih File CSV</label><input id="csvFileInput" type="file" accept=".csv,.txt" class="input" onchange="previewCsvFile()" /></div>
+          <div class="field"><label>Mode Penggabungan</label>
+            <select id="csvMergeMode" class="select">
+              <option value="safe">Safe Merge (sel kosong TIDAK menimpa data lama)</option>
+              <option value="overwrite">Timpa Sel Non-Kosong</option>
+            </select>
+          </div>
+        </div>
+        <div id="csvPreviewInfo" style="font-size:12px;color:var(--text-muted);">Belum ada file dipilih.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('csvModal')">Tutup</button>
+          <button id="csvRunBtn" type="button" class="btn btn-success" disabled onclick="runCsvImport()">Jalankan Impor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kelas -->
+  <div id="kelasModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('kelasModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('kelasModal')">&times;</button>
+      <h3 id="kelasModalTitle" style="margin:0 0 12px;font-size:17px;font-weight:700;">Tambah Kelas</h3>
+      <form onsubmit="saveKelasForm(event)" class="stack" style="gap:12px;">
+        <div class="form-grid-2">
+          <div class="field"><label>Kode Kelas</label><input id="kKode" class="input" required placeholder="10A / X-A" /></div>
+          <div class="field"><label>Tingkat</label><select id="kTingkat" class="select"><option>X</option><option>XI</option><option>XII</option></select></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>Nama Kelas</label><input id="kNama" class="input" /></div>
+          <div class="field"><label>Tahun Ajaran</label><input id="kTa" class="input" placeholder="2026/2027" /></div>
+        </div>
+        <div class="field"><label>Tautkan Akun Wali Kelas (Opsional)</label><select id="kWaliId" class="select"><option value="">-- Tidak Ditautkan --</option></select></div>
+        <div class="form-grid-2">
+          <div class="field"><label>Nama Wali Kelas</label><input id="kWaliNama" class="input" /></div>
+          <div class="field"><label>No. WA Wali Kelas</label><input id="kWaliWa" class="input" placeholder="08..." /></div>
+        </div>
+        <div class="field"><label>Status</label><select id="kAktif" class="select"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('kelasModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Kelas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tetapkan Role Baru -->
+  <div id="roleModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('roleModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('roleModal')">&times;</button>
+      <h3 style="margin:0 0 12px;font-size:17px;font-weight:700;">Tetapkan Role Multi-App</h3>
+      <form onsubmit="saveRoleForm(event)" class="stack" style="gap:12px;">
+        <div class="field"><label>Email Akun (terdaftar di Supabase Auth)</label><input id="rEmail" type="email" class="input" required placeholder="guru@sman9sby.sch.id" /></div>
+        <div class="field"><label>Nama Lengkap</label><input id="rNama" class="input" required /></div>
+        <div class="form-grid-2">
+          <div class="field"><label>Aplikasi</label>
+            <select id="rApp" class="select">
+              <option value="all">all (Semua Aplikasi)</option>
+              <option value="e-kesiswaan">e-kesiswaan</option>
+              <option value="sipena9">sipena9</option>
+              <option value="smart-school-card">smart-school-card</option>
+              <option value="activitylog">activitylog</option>
+            </select>
+          </div>
+          <div class="field"><label>Role</label>
+            <select id="rRole" class="select">
+              <option value="admin">admin</option>
+              <option value="kesiswaan">kesiswaan</option>
+              <option value="staff">staff</option>
+              <option value="tatib">tatib</option>
+              <option value="petugas">petugas</option>
+              <option value="gurubk">gurubk</option>
+              <option value="walikelas">walikelas</option>
+              <option value="pembina_ekskul">pembina_ekskul</option>
+              <option value="ketua_ekskul">ketua_ekskul</option>
+              <option value="pelatih">pelatih</option>
+              <option value="ketua_osis">ketua_osis</option>
+              <option value="guru_pendamping">guru_pendamping</option>
+              <option value="siswa">siswa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>Tipe Cakupan (Scope)</label>
+            <select id="rScopeType" class="select" onchange="toggleRoleScopeInputs()">
+              <option value="global">global</option>
+              <option value="kelas">kelas</option>
+              <option value="ekskul">ekskul</option>
+              <option value="sekbid">sekbid</option>
+            </select>
+          </div>
+          <div class="field hidden" id="rScopeKelasWrap"><label>Kode Kelas</label><input id="rScopeVal" class="input" list="kelasDatalist" placeholder="10A / X-A" /></div>
+          <div class="field hidden" id="rScopeEkskulWrap"><label>Pilih Ekskul</label><select id="rEkskulId" class="select"></select></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>NIP (Opsional)</label><input id="rNip" class="input" /></div>
+          <div class="field"><label>NIS (Khusus Siswa)</label><input id="rNis" class="input" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>No. WA</label><input id="rWa" class="input" /></div>
+          <div class="field"><label>Jabatan</label><input id="rJabatan" class="input" /></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('roleModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Role</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Akun -->
+  <div id="editAkunModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('editAkunModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('editAkunModal')">&times;</button>
+      <h3 style="margin:0 0 12px;font-size:17px;font-weight:700;">Edit Identitas Akun</h3>
+      <form onsubmit="saveEditAkunForm(event)" class="stack" style="gap:12px;">
+        <input type="hidden" id="eaId" />
+        <div class="field"><label>Nama Lengkap</label><input id="eaNama" class="input" required /></div>
+        <div class="form-grid-2">
+          <div class="field"><label>Username</label><input id="eaUsername" class="input" /></div>
+          <div class="field"><label>No. WA</label><input id="eaWa" class="input" /></div>
+          <div class="field"><label>NIP</label><input id="eaNip" class="input" /></div>
+          <div class="field"><label>NIS</label><input id="eaNis" class="input" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>Jabatan</label><input id="eaJabatan" class="input" /></div>
+          <div class="field"><label>Status Akun</label><select id="eaAktif" class="select"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('editAkunModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Perbarui Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ekskul -->
+  <div id="ekskulModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('ekskulModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('ekskulModal')">&times;</button>
+      <h3 id="ekskulModalTitle" style="margin:0 0 12px;font-size:17px;font-weight:700;">Tambah Ekskul</h3>
+      <form onsubmit="saveEkskulForm(event)" class="stack" style="gap:12px;">
+        <input type="hidden" id="eId" />
+        <div class="form-grid-2">
+          <div class="field"><label>Kode</label><input id="eKode" class="input" required placeholder="BSK" /></div>
+          <div class="field"><label>Kategori</label><input id="eKategori" class="input" placeholder="Olahraga / Seni" /></div>
+        </div>
+        <div class="field"><label>Nama Ekskul</label><input id="eNama" class="input" required /></div>
+        <div class="form-grid-2">
+          <div class="field"><label>Nama Pembina</label><input id="ePembina" class="input" /></div>
+          <div class="field"><label>Nama Pelatih</label><input id="ePelatih" class="input" /></div>
+        </div>
+        <div class="field"><label>Status</label><select id="eAktif" class="select"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('ekskulModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Ekskul</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tahun Ajaran -->
+  <div id="taModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('taModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('taModal')">&times;</button>
+      <h3 style="margin:0 0 12px;font-size:17px;font-weight:700;">Tambah Tahun Ajaran</h3>
+      <form onsubmit="saveTaForm(event)" class="stack" style="gap:12px;">
+        <div class="field"><label>Label Tahun Ajaran</label><input id="taLabel" class="input" required placeholder="2027/2028" /></div>
+        <div class="field"><label>Semester</label><select id="taSemester" class="select"><option>Tahunan</option><option>Ganjil</option><option>Genap</option></select></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('taModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Sekbid -->
+  <div id="sekbidModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal('sekbidModal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('sekbidModal')">&times;</button>
+      <h3 id="sekbidModalTitle" style="margin:0 0 12px;font-size:17px;font-weight:700;">Tambah Sekbid OSIS</h3>
+      <form onsubmit="saveSekbidForm(event)" class="stack" style="gap:12px;">
+        <input type="hidden" id="sbId" />
+        <div class="form-grid-2">
+          <div class="field"><label>Kode</label><input id="sbKode" class="input" required placeholder="SB11" /></div>
+          <div class="field"><label>Urutan</label><input id="sbUrutan" type="number" class="input" value="0" /></div>
+        </div>
+        <div class="field"><label>Nama Sekbid</label><input id="sbNama" class="input" required /></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('sekbidModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Kustom (aman di sandbox iframe) -->
+  <div id="confirmModal" class="modal-backdrop hidden no-print">
+    <div class="modal-card" style="max-width:400px;">
+      <h3 id="confirmTitle" style="margin:0 0 8px;font-size:16px;font-weight:700;">Konfirmasi</h3>
+      <p id="confirmMessage" style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="resolveConfirm(false)">Batal</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger" onclick="resolveConfirm(true)">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="no-print"></div>
+
+  <!-- Supabase JS SDK (opsional; halaman tetap tampil cantik bila offline/diblokir) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    /* =====================================================================
+       KONFIGURASI UTAMA (ISI URL & ANON KEY SUPABASE PUSAT DI SINI)
+       ===================================================================== */
+    const STORAGE_KEY_SSO = 'sman9_sso_auth_token';
+    const CONFIG_STORE_KEY = 'sman9_portal_runtime_config';
+    const THEME_STORE_KEY = 'sman9_portal_theme';
+
+    const DEFAULT_CONFIG = {
+      supabaseUrl: '',       // Contoh: 'https://xxxxxxxx.supabase.co'
+      supabaseAnonKey: '',   // Anon / Publishable key proyek Supabase pusat
+      logoUrl: './logo-sman9.png', // Taruh file logo PNG Anda sejajar index.html dengan nama ini
+      studentEmailDomain: 'siswa.sman9sby.local',
+      apps: {
+        ekes: '../e-kesiswaan/',
+        sipena: '../sipena9/',
+        ssc: '../smart-school-card/',
+        al: '../activitylog/'
+      }
+    };
+
+    const APP_DEFINITIONS = [
+      {
+        code: 'e-kesiswaan',
+        configKey: 'ekes',
+        name: 'e-Kesiswaan',
+        shortDesc: 'Prestasi, Tatib & Ekskul',
+        desc: 'Pelanggaran, prestasi, nilai & proker ekstrakurikuler, PIP, mitra, atlet, dan rekomendasi.',
+        orbitClass: 'orbit-pos-tl',
+        themeClass: 'theme-blue',
+        icon: '<circle cx="12" cy="12" r="9"/><polygon points="12 7 13.5 10.2 17 10.7 14.5 13.1 15.1 16.5 12 14.9 8.9 16.5 9.5 13.1 7 10.7 10.5 10.2 12 7"/>'
+      },
+      {
+        code: 'sipena9',
+        configKey: 'sipena',
+        name: 'SIPENA9',
+        shortDesc: 'Presensi GPS & WA',
+        desc: 'Presensi harian siswa berbasis GPS, rekap wali kelas, mode libur per angkatan & notif WhatsApp.',
+        orbitClass: 'orbit-pos-tr',
+        themeClass: 'theme-indigo',
+        icon: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>'
+      },
+      {
+        code: 'smart-school-card',
+        configKey: 'ssc',
+        name: 'Smart School Card',
+        shortDesc: 'Perpus, UKS & Ibadah',
+        desc: 'Scan kartu RFID/UID untuk Perpustakaan, UKS, Presensi Ibadah, Izin Pulang & Dispensasi.',
+        orbitClass: 'orbit-pos-bl',
+        themeClass: 'theme-pink',
+        icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 15.5c.8-1.4 4.2-1.4 5 0"/><line x1="13.5" y1="10" x2="18.5" y2="10"/><line x1="13.5" y1="13.5" x2="18.5" y2="13.5"/>'
+      },
+      {
+        code: 'activitylog',
+        configKey: 'al',
+        name: 'ActivityLog',
+        shortDesc: 'Proker, Jurnal & Drive',
+        desc: 'Dokumen proker PDF/Word, jurnal pelatih 2 foto, pendampingan luar & Google Docs (Drive).',
+        orbitClass: 'orbit-pos-br',
+        themeClass: 'theme-teal',
+        icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'
+      }
+    ];
+
+    /* Logo Resmi SMAN 9 Surabaya: muat PNG bila tersedia, fallback SVG akurat */
+    function buildSman9LogoSvg() {
+      return '<svg viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SMAN 9 Surabaya">' +
+        '<path d="M50 3 L83 14 L93 50 L83 88 L50 104 L17 88 L7 50 L17 14 Z" fill="#ffffff" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>' +
+        '<polygon points="19,28 59,28 59,90 50,95 23,81 14,50" fill="#60c5ee"/>' +
+        '<polygon points="59,28 81,28 86,50 77,81 59,90" fill="#6f6d99"/>' +
+        '<polygon points="22,19 50,11 78,19 81,29 19,29" fill="#090909"/>' +
+        '<text x="50" y="25.8" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11.2" fill="#fde047" letter-spacing="1.2">S.M.A</text>' +
+        '<line x1="59" y1="29" x2="59" y2="90" stroke="#111827" stroke-width="1.6"/>' +
+        /* Api/Karang Merah Kiri */
+        '<path d="M27 72 C24 67 22 62 24 57 C21 54 21 48 25 45 C23 41 25 35 28 33 C28 37 29 40 31 41 C30 44 28 46 28 49 C30 49 32 51 31 54 C29 55 28 57 29 60 C31 61 32 64 31 68 C32 70 33 73 30 74 Z" fill="#e13b5c" stroke="#111827" stroke-width="1.1" stroke-linejoin="round"/>' +
+        /* Api/Karang Merah Kanan */
+        '<path d="M49 72 C52 67 54 62 52 57 C55 54 55 48 51 45 C53 41 51 35 48 33 C48 37 47 40 45 41 C46 44 48 46 48 49 C46 49 44 51 45 54 C47 55 48 57 47 60 C45 61 44 64 45 68 C44 70 43 73 46 74 Z" fill="#e13b5c" stroke="#111827" stroke-width="1.1" stroke-linejoin="round"/>' +
+        /* Bunga Teratai Kuning & Daun Hijau */
+        '<path d="M38 41 C35 45 34 49 38 52 C42 49 41 45 38 41 Z" fill="#fde047" stroke="#111827" stroke-width="1.1"/>' +
+        '<path d="M34 45 C31 47 31 51 36 53 C35 50 35 47 34 45 Z" fill="#fde047" stroke="#111827" stroke-width="1"/>' +
+        '<path d="M42 45 C45 47 45 51 40 53 C41 50 41 47 42 45 Z" fill="#fde047" stroke="#111827" stroke-width="1"/>' +
+        '<path d="M38 52 C33 52 30 55 30 59 C34 58 37 56 38 54 C39 56 42 58 46 59 C46 55 43 52 38 52 Z" fill="#46a853" stroke="#111827" stroke-width="1.1"/>' +
+        /* Buku Terbuka Putih & Tangkai Bawah */
+        '<path d="M29 61 L38 63 L47 61 L47 69 L38 71 L29 69 Z" fill="#ffffff" stroke="#111827" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<line x1="38" y1="63" x2="38" y2="71" stroke="#111827" stroke-width="1.1"/>' +
+        '<rect x="35.5" y="72" width="5" height="5" rx="1" fill="#46a853" stroke="#111827" stroke-width="1"/>' +
+        /* Pentagon Hijau + Angka 9 */
+        '<polygon points="71.5,31.5 80.5,38 77,48.5 66,48.5 62.5,38" fill="#46a853" stroke="#111827" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<text x="71.5" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11.5" fill="#090909">9</text>' +
+        /* Tulisan Vertikal NEGERI */
+        '<text x="71.5" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#090909">N</text>' +
+        '<text x="71.5" y="61.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#090909">E</text>' +
+        '<text x="71.5" y="67" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#090909">G</text>' +
+        '<text x="71.5" y="72.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#090909">E</text>' +
+        '<text x="71.5" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#090909">R</text>' +
+        '<text x="71.5" y="83.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#090909">I</text>' +
+        /* Pita Hitam SURABAYA */
+        '<rect x="27" y="79" width="46" height="9.5" rx="1" fill="#090909"/>' +
+        '<text x="50" y="86.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="6.4" fill="#fde047" letter-spacing="0.4">SURABAYA</text>' +
+        /* Bingkai Dalam Tajam */
+        '<path d="M50 10 L78 18.5 L86 50 L77.5 82 L50 96.5 L22.5 82 L14 50 L22 18.5 Z" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>' +
+      '</svg>';
+    }
+
+    function applySchoolLogos() {
+      const logoUrl = String(state.config.logoUrl || '').trim();
+      const svgFallback = buildSman9LogoSvg();
+      document.querySelectorAll('.js-school-logo').forEach((box) => {
+        if (!logoUrl) {
+          box.innerHTML = svgFallback;
+          return;
+        }
+        box.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = logoUrl;
+        img.alt = 'Logo SMAN 9 Surabaya';
+        const wrapSvg = document.createElement('span');
+        wrapSvg.style.display = 'none';
+        wrapSvg.style.width = '100%';
+        wrapSvg.style.height = '100%';
+        wrapSvg.innerHTML = svgFallback;
+        img.onerror = () => {
+          img.style.display = 'none';
+          wrapSvg.style.display = 'block';
+        };
+        box.appendChild(img);
+        box.appendChild(wrapSvg);
+      });
+    }
+
+    /* Penyimpanan aman agar preview iframe sandbox tidak error SecurityError */
+    const memoryStorage = {};
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return memoryStorage[key] || null; }
+    }
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) { memoryStorage[key] = String(val); }
+    }
+    function safeRemoveStorage(key) {
+      try { window.localStorage.removeItem(key); } catch (e) { delete memoryStorage[key]; }
+    }
+    const safeAuthStorageAdapter = {
+      getItem: (key) => safeGetStorage(key),
+      setItem: (key, val) => safeSetStorage(key, val),
+      removeItem: (key) => safeRemoveStorage(key)
+    };
+
+    const state = {
+      config: loadConfig(),
+      sb: null,
+      session: null,
+      context: null,
+      isSuperAdmin: false,
+      siswaRows: [],
+      siswaPage: 1,
+      siswaPageSize: 25,
+      siswaTotal: 0,
+      kelasList: [],
+      akunList: [],
+      roleList: [],
+      unmappedAuth: [],
+      ekskulList: [],
+      taList: [],
+      sekbidList: [],
+      csvParsedRows: [],
+      confirmResolver: null
+    };
+
+    function loadConfig() {
+      try {
+        const raw = safeGetStorage(CONFIG_STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_CONFIG,
+            ...parsed,
+            apps: { ...DEFAULT_CONFIG.apps, ...(parsed.apps || {}) }
+          };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_CONFIG, apps: { ...DEFAULT_CONFIG.apps } };
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.innerHTML = '<span>' + escapeHtml(msg) + '</span>';
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3800);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+    function askConfirm(title, message) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      openModal('confirmModal');
+      return new Promise((resolve) => { state.confirmResolver = resolve; });
+    }
+    function resolveConfirm(ok) {
+      closeModal('confirmModal');
+      if (state.confirmResolver) {
+        state.confirmResolver(ok);
+        state.confirmResolver = null;
+      }
+    }
+
+    function initTheme() {
+      const saved = safeGetStorage(THEME_STORE_KEY);
+      if (saved === 'dark') document.documentElement.classList.add('dark');
+    }
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      safeSetStorage(THEME_STORE_KEY, isDark ? 'dark' : 'light');
+    }
+
+    function initSupabaseClient() {
+      const url = (state.config.supabaseUrl || '').trim();
+      const key = (state.config.supabaseAnonKey || '').trim();
+      const banner = document.getElementById('configWarningBanner');
+      if (!url || !key) {
+        if (banner) banner.classList.remove('hidden');
+        state.sb = null;
+        return false;
+      }
+      if (banner) banner.classList.add('hidden');
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        showToast('Library Supabase JS belum termuat (cek koneksi internet).', 'warn');
+        return false;
+      }
+      state.sb = window.supabase.createClient(url, key, {
+        auth: {
+          storageKey: STORAGE_KEY_SSO,
+          storage: safeAuthStorageAdapter,
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      });
+      return true;
+    }
+
+    /* =====================================================================
+       LOGIN / LOGOUT / SESSION
+       ===================================================================== */
+    function resolveLoginEmail(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      if (val.includes('@')) return val.toLowerCase();
+      return val.toLowerCase() + '@' + (state.config.studentEmailDomain || 'siswa.sman9sby.local');
+    }
+
+    function updateLoginHint() {
+      const raw = document.getElementById('loginIdentifier').value.trim();
+      const hint = document.getElementById('loginEmailHint');
+      if (raw && !raw.includes('@')) {
+        hint.textContent = 'Login sebagai NIS Siswa → ' + resolveLoginEmail(raw);
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    }
+
+    function openLoginModal(appNameHint = '') {
+      const ctx = document.getElementById('loginModalContext');
+      ctx.innerHTML = appNameHint
+        ? 'Silakan login untuk membuka <strong>' + escapeHtml(appNameHint) + '</strong> &amp; seluruh layanan sekolah.'
+        : 'Gunakan <strong>Email</strong> (Guru/Admin/Pelatih) atau <strong>NIS</strong> (Siswa)';
+      document.getElementById('loginErrorBox').classList.add('hidden');
+      openModal('loginModal');
+      setTimeout(() => document.getElementById('loginIdentifier').focus(), 100);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      if (!state.sb && !initSupabaseClient()) {
+        closeModal('loginModal');
+        openConfigModal();
+        return;
+      }
+      const errBox = document.getElementById('loginErrorBox');
+      errBox.classList.add('hidden');
+      const email = resolveLoginEmail(document.getElementById('loginIdentifier').value);
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      try {
+        const { data, error } = await state.sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        state.session = data.session;
+        document.getElementById('loginPassword').value = '';
+        closeModal('loginModal');
+        await bootstrapAfterLogin();
+        showToast('Login SSO berhasil!', 'success');
+      } catch (err) {
+        errBox.textContent = err?.message || 'Login gagal. Periksa Email/NIS & password.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleForgotPassword() {
+      const raw = document.getElementById('loginIdentifier').value.trim();
+      if (!raw || !raw.includes('@')) {
+        showToast('Ketik alamat Email guru/admin terlebih dahulu.', 'warn');
+        return;
+      }
+      if (!state.sb && !initSupabaseClient()) return;
+      try {
+        const { error } = await state.sb.auth.resetPasswordForEmail(raw.toLowerCase());
+        if (error) throw error;
+        showToast('Tautan reset password telah dikirim ke ' + raw, 'success');
+      } catch (err) {
+        showToast('Gagal kirim reset password: ' + err.message, 'error');
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('newPass1').value;
+      const p2 = document.getElementById('newPass2').value;
+      if (p1 !== p2) {
+        showToast('Konfirmasi password tidak cocok.', 'warn');
+        return;
+      }
+      try {
+        const { error } = await state.sb.auth.updateUser({ password: p1 });
+        if (error) throw error;
+        document.getElementById('newPass1').value = '';
+        document.getElementById('newPass2').value = '';
+        closeModal('changePassModal');
+        showToast('Password SSO berhasil diperbarui.', 'success');
+      } catch (err) {
+        showToast('Gagal ganti password: ' + err.message, 'error');
+      }
+    }
+
+    function openChangePasswordModal() { openModal('changePassModal'); }
+
+    async function handleLogout() {
+      const ok = await askConfirm('Keluar Portal SSO', 'Sesi login Anda akan ditutup untuk seluruh aplikasi SMAN 9 Surabaya.');
+      if (!ok) return;
+      if (state.sb) await state.sb.auth.signOut();
+      state.session = null;
+      state.context = null;
+      state.isSuperAdmin = false;
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      showToast('Anda telah keluar dari Portal SSO.', 'info');
+    }
+
+    async function bootstrapAfterLogin() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      await refreshAllSessionData();
+    }
+
+    async function refreshAllSessionData() {
+      if (!state.sb) return;
+      try {
+        const { data, error } = await state.sb.rpc('core_get_my_session_context');
+        if (error) throw error;
+        state.context = data || { akun: null, roles: [], siswa: null };
+        const roles = state.context.roles || [];
+        state.isSuperAdmin = roles.some((r) => r.is_active && r.app_code === 'all' && String(r.role).toLowerCase() === 'admin');
+
+        document.querySelectorAll('.admin-only').forEach((el) => el.classList.toggle('hidden', !state.isSuperAdmin));
+        document.getElementById('adminStatsGrid').classList.toggle('hidden', !state.isSuperAdmin);
+        document.getElementById('adminQuickDataBar').classList.toggle('hidden', !state.isSuperAdmin);
+
+        renderLauncherView();
+        if (state.isSuperAdmin) {
+          await Promise.all([loadStats(), loadKelasList(), loadEkskulList(), loadTaList(), loadSekbidList()]);
+          await loadSiswaTable();
+          await loadAkunAndRoles();
+          await loadSipenaConfigFields();
+        }
+      } catch (err) {
+        showToast('Gagal memuat konteks sesi: ' + err.message, 'error');
+      }
+    }
+
+    function renderLauncherView() {
+      const user = state.session?.user;
+      const akun = state.context?.akun;
+      const roles = (state.context?.roles || []).filter((r) => r.is_active);
+      const siswa = state.context?.siswa;
+
+      const displayName = akun?.nama || siswa?.nama || user?.email || 'Pengguna';
+      document.getElementById('headerUserName').textContent = displayName;
+      document.getElementById('headerUserSub').textContent = state.isSuperAdmin
+        ? 'Super Admin'
+        : (roles[0] ? roles[0].app_code + ': ' + roles[0].role : 'Belum Ada Role');
+      document.getElementById('welcomeName').textContent = displayName;
+      document.getElementById('welcomeMeta').textContent = [
+        akun?.email || user?.email,
+        akun?.nip ? 'NIP: ' + akun.nip : '',
+        akun?.nis ? 'NIS: ' + akun.nis : ''
+      ].filter(Boolean).join(' • ');
+
+      document.getElementById('welcomeRoleBadges').innerHTML = roles.length
+        ? roles.map((r) => {
+            const sc = r.ekskul_nama || r.scope_value || '';
+            return '<span class="role-chip">' + escapeHtml(r.app_code) + ' · ' + escapeHtml(r.role) + (sc ? ' (' + escapeHtml(sc) + ')' : '') + '</span>';
+          }).join('')
+        : '<span class="role-chip" style="background:rgba(217,119,6,0.45);">Belum ada role aktif</span>';
+
+      document.getElementById('noRoleNotice').classList.toggle('hidden', roles.length > 0);
+
+      const topNode = document.getElementById('authTopOrbitNode');
+      if (state.isSuperAdmin) {
+        topNode.innerHTML =
+          '<button type="button" class="launcher-center-pill" onclick="switchTab(\'siswa\')">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+              '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>' +
+            '</svg>' +
+            '<span>Kelola Pusat Data Master (Siswa, Kelas &amp; Akun)</span>' +
+          '</button>';
+      } else {
+        topNode.innerHTML =
+          '<button type="button" class="launcher-center-pill" onclick="openChangePasswordModal()">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>' +
+            '</svg>' +
+            '<span>Akun Saya • Ganti Password</span>' +
+          '</button>';
+      }
+
+      const grid = document.getElementById('appLauncherGrid');
+      grid.innerHTML = APP_DEFINITIONS.map((app) => {
+        const matched = roles.filter((r) => r.app_code === 'all' || r.app_code === app.code);
+        const allowed = state.isSuperAdmin || matched.length > 0;
+        const url = state.config.apps[app.configKey] || '#';
+        const roleText = state.isSuperAdmin ? 'Akses Penuh' : matched.map((m) => m.role).join(', ');
+        if (allowed) {
+          return '<a href="' + escapeHtml(url) + '" title="' + escapeHtml(app.desc) + '" class="orbit-circle orbit-app-node ' + app.orbitClass + ' ' + app.themeClass + '">' +
+            '<span class="orbit-badge-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + app.icon + '</svg></span>' +
+            '<span class="orbit-title">' + escapeHtml(app.name) + '</span>' +
+            '<span class="orbit-desc">' + escapeHtml(app.shortDesc) + '</span>' +
+            '<span class="orbit-role-pill">' + escapeHtml(roleText) + '</span>' +
+          '</a>';
+        }
+        return '<div class="orbit-circle orbit-app-node ' + app.orbitClass + ' ' + app.themeClass + ' is-locked" title="Akses belum diberikan Super Admin">' +
+          '<span class="orbit-badge-circle" style="background:#94a3b8;box-shadow:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + app.icon + '</svg></span>' +
+          '<span class="orbit-title">' + escapeHtml(app.name) + '</span>' +
+          '<span class="orbit-desc">' + escapeHtml(app.shortDesc) + '</span>' +
+          '<span class="orbit-role-pill locked">Terkunci</span>' +
+        '</div>';
+      }).join('');
+
+      const scard = document.getElementById('studentProfileCard');
+      if (siswa && siswa.nis) {
+        scard.classList.remove('hidden');
+        document.getElementById('studentProfileGrid').innerHTML =
+          '<div class="profile-item"><p class="lbl">NIS</p><p class="val">' + escapeHtml(siswa.nis) + '</p></div>' +
+          '<div class="profile-item"><p class="lbl">Kelas</p><p class="val">' + escapeHtml(siswa.kelas || '-') + '</p></div>' +
+          '<div class="profile-item"><p class="lbl">No. HP / WA</p><p class="val">' + escapeHtml(siswa.no_hp || '-') + '</p></div>' +
+          '<div class="profile-item"><p class="lbl">Status</p><p class="val" style="color:' + (siswa.status_aktif ? 'var(--emerald)' : 'var(--rose)') + ';">' + (siswa.status_aktif ? 'Aktif' : 'Nonaktif') + '</p></div>';
+      } else {
+        scard.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      if (tabName !== 'launcher' && !state.isSuperAdmin) return;
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function loadStats() {
+      const [s, k, a, e] = await Promise.all([
+        state.sb.from('core_siswa').select('nis', { count: 'exact', head: true }).eq('status_aktif', true),
+        state.sb.from('core_kelas').select('kode_kelas', { count: 'exact', head: true }).eq('aktif', true),
+        state.sb.from('core_akun').select('id', { count: 'exact', head: true }).eq('is_active', true),
+        state.sb.from('al_ekskul').select('id', { count: 'exact', head: true }).eq('aktif', true)
+      ]);
+      document.getElementById('statSiswa').textContent = s.count ?? 0;
+      document.getElementById('statKelas').textContent = k.count ?? 0;
+      document.getElementById('statAkun').textContent = a.count ?? 0;
+      document.getElementById('statEkskul').textContent = e.count ?? 0;
+    }
+
+    /* =====================================================================
+       CRUD MASTER SISWA + IMPOR CSV CERDAS + CETAK (TANPA AGAMA)
+       ===================================================================== */
+    let searchTimer = null;
+    function debouncedLoadSiswa() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { state.siswaPage = 1; loadSiswaTable(); }, 280);
+    }
+
+    async function loadSiswaTable() {
+      const q = document.getElementById('siswaSearch').value.trim();
+      const kelas = document.getElementById('siswaFilterKelas').value;
+      const status = document.getElementById('siswaFilterStatus').value;
+      const from = (state.siswaPage - 1) * state.siswaPageSize;
+      const to = from + state.siswaPageSize - 1;
+
+      let req = state.sb.from('core_siswa').select('*', { count: 'exact' }).order('kelas', { ascending: true }).order('nama', { ascending: true });
+      if (status === 'aktif') req = req.eq('status_aktif', true);
+      if (status === 'nonaktif') req = req.eq('status_aktif', false);
+      if (kelas) req = req.eq('kelas', kelas);
+      if (q) {
+        const safeQ = q.replace(/[(),]/g, ' ');
+        req = req.or('nis.ilike.%' + safeQ + '%,uid.ilike.%' + safeQ + '%,nisn.ilike.%' + safeQ + '%,nama.ilike.%' + safeQ + '%');
+      }
+      const { data, count, error } = await req.range(from, to);
+      if (error) { showToast('Gagal memuat siswa: ' + error.message, 'error'); return; }
+      state.siswaRows = data || [];
+      state.siswaTotal = count || 0;
+
+      const tbody = document.getElementById('siswaTableBody');
+      if (!state.siswaRows.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:20px;">Tidak ada data siswa yang cocok.</td></tr>';
+      } else {
+        tbody.innerHTML = state.siswaRows.map((s) => {
+          const wa = s.wa_siswa || s.no_hp || '-';
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(s.nis) + '</strong></td>' +
+            '<td>' + escapeHtml(s.uid || '-') + '</td>' +
+            '<td>' + escapeHtml(s.nama || '-') + '</td>' +
+            '<td><span class="pill pill-blue">' + escapeHtml(s.kelas || '-') + '</span></td>' +
+            '<td>' + escapeHtml(s.jk || '-') + '</td>' +
+            '<td>' + escapeHtml(s.agama || '-') + '</td>' +
+            '<td>' + escapeHtml(wa) + '</td>' +
+            '<td>' + escapeHtml(s.no_hp_ortu || '-') + '</td>' +
+            '<td><span class="pill ' + (s.status_aktif ? 'pill-green' : 'pill-red') + '">' + (s.status_aktif ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+            '<td style="text-align:right;white-space:nowrap;">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-nis="' + escapeHtml(s.nis) + '" onclick="editSiswaByNis(this.dataset.nis)">Edit</button> ' +
+              '<button type="button" class="btn btn-danger btn-sm" data-nis="' + escapeHtml(s.nis) + '" onclick="deleteSiswaByNis(this.dataset.nis)">Hapus</button>' +
+            '</td></tr>';
+        }).join('');
+      }
+      const totalPages = Math.max(1, Math.ceil(state.siswaTotal / state.siswaPageSize));
+      document.getElementById('siswaPagination').innerHTML =
+        '<span>Menampilkan ' + state.siswaRows.length + ' dari ' + state.siswaTotal + ' siswa (Hal. ' + state.siswaPage + '/' + totalPages + ')</span>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="btn btn-outline btn-sm" ' + (state.siswaPage <= 1 ? 'disabled' : '') + ' onclick="state.siswaPage--;loadSiswaTable()">Sebelumnya</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" ' + (state.siswaPage >= totalPages ? 'disabled' : '') + ' onclick="state.siswaPage++;loadSiswaTable()">Berikutnya</button>' +
+        '</div>';
+    }
+
+    function openSiswaModal(row) {
+      document.getElementById('siswaModalTitle').textContent = row ? 'Edit Data Siswa (' + row.nis + ')' : 'Tambah Siswa Baru';
+      document.getElementById('sOriginalNis').value = row ? row.nis : '';
+      document.getElementById('sNis').value = row?.nis || '';
+      document.getElementById('sNis').disabled = !!row;
+      document.getElementById('sUid').value = row?.uid || '';
+      document.getElementById('sNisn').value = row?.nisn || '';
+      document.getElementById('sNik').value = row?.nik || '';
+      document.getElementById('sNama').value = row?.nama || '';
+      document.getElementById('sKelas').value = row?.kelas || '';
+      document.getElementById('sJk').value = row?.jk || '';
+      document.getElementById('sAgama').value = row?.agama || '';
+      document.getElementById('sDesil').value = row?.desil || '';
+      document.getElementById('sTempatLahir').value = row?.tempat_lahir || '';
+      document.getElementById('sTglLahir').value = row?.tanggal_lahir || '';
+      document.getElementById('sNoHp').value = row?.no_hp || '';
+      document.getElementById('sWaSiswa').value = row?.wa_siswa || '';
+      document.getElementById('sNoHpOrtu').value = row?.no_hp_ortu || '';
+      document.getElementById('sStatusOrtu').value = row?.status_ortu || '';
+      document.getElementById('sNamaAyah').value = row?.nama_ayah || '';
+      document.getElementById('sPekAyah').value = row?.pekerjaan_ayah || '';
+      document.getElementById('sHasilAyah').value = row?.penghasilan_ayah || '';
+      document.getElementById('sNamaIbu').value = row?.nama_ibu || '';
+      document.getElementById('sPekIbu').value = row?.pekerjaan_ibu || '';
+      document.getElementById('sHasilIbu').value = row?.penghasilan_ibu || '';
+      document.getElementById('sAlamat').value = row?.alamat_domisili || '';
+      document.getElementById('sTahunAjaran').value = row?.tahun_ajaran || '';
+      document.getElementById('sStatusAktif').value = row?.status_aktif === false ? 'false' : 'true';
+      openModal('siswaModal');
+    }
+
+    function editSiswaByNis(nis) {
+      const row = state.siswaRows.find((r) => r.nis === nis);
+      if (row) openSiswaModal(row);
+    }
+
+    async function saveSiswaForm(e) {
+      e.preventDefault();
+      const orig = document.getElementById('sOriginalNis').value;
+      const payload = {
+        nis: document.getElementById('sNis').value.trim(),
+        uid: document.getElementById('sUid').value.trim(),
+        nisn: document.getElementById('sNisn').value.trim(),
+        nik: document.getElementById('sNik').value.trim(),
+        nama: document.getElementById('sNama').value.trim(),
+        kelas: document.getElementById('sKelas').value.trim() || null,
+        jk: document.getElementById('sJk').value,
+        agama: document.getElementById('sAgama').value,
+        desil: document.getElementById('sDesil').value.trim(),
+        tempat_lahir: document.getElementById('sTempatLahir').value.trim(),
+        tanggal_lahir: document.getElementById('sTglLahir').value.trim(),
+        no_hp: document.getElementById('sNoHp').value.trim(),
+        wa_siswa: document.getElementById('sWaSiswa').value.trim(),
+        no_hp_ortu: document.getElementById('sNoHpOrtu').value.trim(),
+        status_ortu: document.getElementById('sStatusOrtu').value.trim(),
+        nama_ayah: document.getElementById('sNamaAyah').value.trim(),
+        pekerjaan_ayah: document.getElementById('sPekAyah').value.trim(),
+        penghasilan_ayah: document.getElementById('sHasilAyah').value.trim(),
+        nama_ibu: document.getElementById('sNamaIbu').value.trim(),
+        pekerjaan_ibu: document.getElementById('sPekIbu').value.trim(),
+        penghasilan_ibu: document.getElementById('sHasilIbu').value.trim(),
+        alamat_domisili: document.getElementById('sAlamat').value.trim(),
+        tahun_ajaran: document.getElementById('sTahunAjaran').value.trim(),
+        status_aktif: document.getElementById('sStatusAktif').value === 'true'
+      };
+      try {
+        const res = orig
+          ? await state.sb.from('core_siswa').update(payload).eq('nis', orig)
+          : await state.sb.from('core_siswa').insert(payload);
+        if (res.error) throw res.error;
+        closeModal('siswaModal');
+        showToast('Data siswa berhasil disimpan.', 'success');
+        await Promise.all([loadSiswaTable(), loadKelasList(), loadStats()]);
+      } catch (err) {
+        showToast('Gagal menyimpan siswa: ' + err.message, 'error');
+      }
+    }
+
+    async function deleteSiswaByNis(nis) {
+      const ok = await askConfirm('Hapus Siswa', 'Hapus permanen siswa NIS ' + nis + ' dari core_siswa?');
+      if (!ok) return;
+      const { error } = await state.sb.from('core_siswa').delete().eq('nis', nis);
+      if (error) { showToast('Gagal hapus siswa: ' + error.message, 'error'); return; }
+      showToast('Siswa dihapus.', 'success');
+      await Promise.all([loadSiswaTable(), loadStats()]);
+    }
+
+    function openImportCsvModal() {
+      state.csvParsedRows = [];
+      document.getElementById('csvFileInput').value = '';
+      document.getElementById('csvPreviewInfo').textContent = 'Belum ada file dipilih.';
+      document.getElementById('csvRunBtn').disabled = true;
+      openModal('csvModal');
+    }
+
+    function parseCsvLine(line, delim) {
+      const out = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === delim && !inQuotes) {
+          out.push(cur.trim()); cur = '';
+        } else { cur += ch; }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    const CSV_HEADER_MAP = {
+      nis: 'nis', username: 'nis', uid: 'uid', nisn: 'nisn', nik: 'nik',
+      nama: 'nama', nama_lengkap: 'nama', kelas: 'kelas',
+      jk: 'jk', jenis_kelamin: 'jk', agama: 'agama', desil: 'desil',
+      tempat_lahir: 'tempat_lahir', tanggal_lahir: 'tanggal_lahir', tgl_lahir: 'tanggal_lahir',
+      alamat_domisili: 'alamat_domisili', alamat_rumah: 'alamat_domisili', alamat: 'alamat_domisili',
+      no_hp: 'no_hp', wa_siswa: 'wa_siswa', no_hp_ortu: 'no_hp_ortu', wa_ortu: 'no_hp_ortu',
+      nama_ayah: 'nama_ayah', pekerjaan_ayah: 'pekerjaan_ayah', penghasilan_ayah: 'penghasilan_ayah',
+      nama_ibu: 'nama_ibu', pekerjaan_ibu: 'pekerjaan_ibu', penghasilan_ibu: 'penghasilan_ibu',
+      status_ortu: 'status_ortu', tahun_ajaran: 'tahun_ajaran'
+    };
+
+    function previewCsvFile() {
+      const file = document.getElementById('csvFileInput').files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || '').replace(/^\uFEFF/, '');
+        const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
+        if (lines.length < 2) {
+          document.getElementById('csvPreviewInfo').textContent = 'File CSV minimal berisi header dan 1 baris data.';
+          return;
+        }
+        const first = lines[0];
+        const delim = first.includes('\t') ? '\t' : (first.split(';').length > first.split(',').length ? ';' : ',');
+        const headers = parseCsvLine(first, delim).map((h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''));
+        const rows = [];
+        for (let i = 1; i < lines.length; i++) {
+          const vals = parseCsvLine(lines[i], delim);
+          const obj = {};
+          headers.forEach((h, idx) => {
+            const mapped = CSV_HEADER_MAP[h];
+            if (mapped) {
+              const v = String(vals[idx] ?? '').replace(/^'+/, '').trim();
+              if (v !== '' && v !== '-') obj[mapped] = v;
+            }
+          });
+          if (obj.nis) rows.push(obj);
+        }
+        state.csvParsedRows = rows;
+        document.getElementById('csvPreviewInfo').innerHTML =
+          'Terdeteksi <strong>' + rows.length + ' baris valid</strong> (delimiter: <code>' + (delim === '\t' ? 'TAB' : delim) + '</code>). Kolom cocok: <code>' +
+          escapeHtml(headers.filter((h) => CSV_HEADER_MAP[h]).join(', ')) + '</code>';
+        document.getElementById('csvRunBtn').disabled = rows.length === 0;
+      };
+      reader.readAsText(file);
+    }
+
+    async function runCsvImport() {
+      if (!state.csvParsedRows.length) return;
+      const mode = document.getElementById('csvMergeMode').value;
+      const btn = document.getElementById('csvRunBtn');
+      btn.disabled = true;
+      let okCount = 0;
+      let failCount = 0;
+      try {
+        if (mode === 'overwrite') {
+          for (let i = 0; i < state.csvParsedRows.length; i += 100) {
+            const chunk = state.csvParsedRows.slice(i, i + 100);
+            const { error } = await state.sb.from('core_siswa').upsert(chunk, { onConflict: 'nis' });
+            if (error) failCount += chunk.length; else okCount += chunk.length;
+          }
+        } else {
+          // Safe Merge: hanya mengisi kolom yang masih kosong pada record existing
+          const { data: existing, error: exErr } = await state.sb.from('core_siswa').select('*');
+          if (exErr) throw exErr;
+          const map = {};
+          (existing || []).forEach((r) => { map[r.nis] = r; });
+          const batch = state.csvParsedRows.map((row) => {
+            const old = map[row.nis];
+            if (!old) return row;
+            const merged = { nis: row.nis };
+            Object.keys(row).forEach((k) => {
+              if (k === 'nis') return;
+              const oldVal = String(old[k] ?? '').trim();
+              if (oldVal === '' || oldVal === '-') merged[k] = row[k];
+            });
+            return merged;
+          });
+          for (let i = 0; i < batch.length; i += 100) {
+            const chunk = batch.slice(i, i + 100);
+            const { error } = await state.sb.from('core_siswa').upsert(chunk, { onConflict: 'nis' });
+            if (error) failCount += chunk.length; else okCount += chunk.length;
+          }
+        }
+        closeModal('csvModal');
+        showToast('Impor selesai: ' + okCount + ' berhasil, ' + failCount + ' gagal.', failCount ? 'warn' : 'success');
+        await Promise.all([loadSiswaTable(), loadKelasList(), loadStats()]);
+      } catch (err) {
+        showToast('Error impor CSV: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function exportSiswaCsv() {
+      const { data, error } = await state.sb.from('core_siswa').select('*').order('kelas').order('nama');
+      if (error || !data?.length) { showToast('Tidak ada data untuk diekspor.', 'warn'); return; }
+      const cols = ['nis','uid','nisn','nik','nama','kelas','jk','agama','desil','tempat_lahir','tanggal_lahir','alamat_domisili','no_hp','wa_siswa','nama_ayah','pekerjaan_ayah','penghasilan_ayah','nama_ibu','pekerjaan_ibu','penghasilan_ibu','no_hp_ortu','status_ortu','tahun_ajaran','status_aktif'];
+      const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const csv = [cols.join(','), ...data.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'core_siswa_sman9.csv';
+      a.click();
+    }
+
+    async function printSiswaByKelas() {
+      const kelas = document.getElementById('siswaFilterKelas').value;
+      if (!kelas) { showToast('Pilih filter Kelas terlebih dahulu untuk mencetak.', 'warn'); return; }
+      // Sesuai kebijakan privasi cetak kelas: kolom agama TIDAK ditampilkan!
+      const { data, error } = await state.sb.from('core_siswa')
+        .select('nis, uid, nama, kelas, jk, no_hp, wa_siswa, no_hp_ortu')
+        .eq('kelas', kelas).eq('status_aktif', true).order('nama');
+      if (error) { showToast('Gagal cetak: ' + error.message, 'error'); return; }
+      document.getElementById('printArea').innerHTML =
+        '<h2 style="margin:0 0 4px;">Daftar Siswa Kelas ' + escapeHtml(kelas) + ' — SMAN 9 Surabaya</h2>' +
+        '<p style="margin:0 0 12px;font-size:11px;">Total: ' + (data || []).length + ' siswa aktif</p>' +
+        '<table><thead><tr><th>No</th><th>NIS</th><th>UID</th><th>Nama Lengkap</th><th>JK</th><th>No. HP/WA</th><th>WA Ortu</th></tr></thead><tbody>' +
+        (data || []).map((s, i) => '<tr><td>' + (i+1) + '</td><td>' + escapeHtml(s.nis) + '</td><td>' + escapeHtml(s.uid||'-') + '</td><td>' + escapeHtml(s.nama) + '</td><td>' + escapeHtml(s.jk||'-') + '</td><td>' + escapeHtml(s.wa_siswa||s.no_hp||'-') + '</td><td>' + escapeHtml(s.no_hp_ortu||'-') + '</td></tr>').join('') +
+        '</tbody></table>';
+      window.print();
+    }
+
+    /* =====================================================================
+       CRUD MASTER KELAS
+       ===================================================================== */
+    async function loadKelasList() {
+      const { data, error } = await state.sb.from('core_kelas').select('*').order('tingkat').order('kode_kelas');
+      if (error) { showToast('Gagal memuat kelas: ' + error.message, 'error'); return; }
+      state.kelasList = data || [];
+
+      const filter = document.getElementById('siswaFilterKelas');
+      const cur = filter.value;
+      filter.innerHTML = '<option value="">Semua Kelas</option>' + state.kelasList.map((k) => '<option value="' + escapeHtml(k.kode_kelas) + '">' + escapeHtml(k.kode_kelas) + '</option>').join('');
+      filter.value = cur;
+      document.getElementById('kelasDatalist').innerHTML = state.kelasList.map((k) => '<option value="' + escapeHtml(k.kode_kelas) + '"></option>').join('');
+
+      document.getElementById('kelasTableBody').innerHTML = state.kelasList.length
+        ? state.kelasList.map((k) =>
+            '<tr><td><strong>' + escapeHtml(k.kode_kelas) + '</strong></td><td>' + escapeHtml(k.tingkat) + '</td><td>' + escapeHtml(k.nama_kelas || '-') + '</td><td>' + escapeHtml(k.tahun_ajaran || '-') + '</td><td>' + escapeHtml(k.nama_walikelas || '-') + '</td><td>' + escapeHtml(k.wa_walikelas || '-') + '</td>' +
+            '<td><span class="pill ' + (k.aktif ? 'pill-green' : 'pill-gray') + '">' + (k.aktif ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+            '<td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm" data-kode="' + escapeHtml(k.kode_kelas) + '" onclick="editKelas(this.dataset.kode)">Edit</button></td></tr>'
+          ).join('')
+        : '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:16px;">Belum ada data kelas.</td></tr>';
+    }
+
+    function openKelasModal(row) {
+      document.getElementById('kelasModalTitle').textContent = row ? 'Edit Kelas (' + row.kode_kelas + ')' : 'Tambah Kelas';
+      document.getElementById('kKode').value = row?.kode_kelas || '';
+      document.getElementById('kKode').disabled = !!row;
+      document.getElementById('kTingkat').value = row?.tingkat || 'X';
+      document.getElementById('kNama').value = row?.nama_kelas || '';
+      document.getElementById('kTa').value = row?.tahun_ajaran || '';
+      document.getElementById('kWaliId').innerHTML = '<option value="">-- Tidak Ditautkan --</option>' +
+        state.akunList.filter((a) => !a.nis).map((a) => '<option value="' + escapeHtml(a.id) + '">' + escapeHtml(a.nama || a.email) + '</option>').join('');
+      document.getElementById('kWaliId').value = row?.wali_kelas_id || '';
+      document.getElementById('kWaliNama').value = row?.nama_walikelas || '';
+      document.getElementById('kWaliWa').value = row?.wa_walikelas || '';
+      document.getElementById('kAktif').value = row?.aktif === false ? 'false' : 'true';
+      openModal('kelasModal');
+    }
+    function editKelas(kode) {
+      const row = state.kelasList.find((k) => k.kode_kelas === kode);
+      if (row) openKelasModal(row);
+    }
+    async function saveKelasForm(e) {
+      e.preventDefault();
+      const payload = {
+        kode_kelas: document.getElementById('kKode').value.trim(),
+        tingkat: document.getElementById('kTingkat').value,
+        nama_kelas: document.getElementById('kNama').value.trim(),
+        tahun_ajaran: document.getElementById('kTa').value.trim(),
+        wali_kelas_id: document.getElementById('kWaliId').value || null,
+        nama_walikelas: document.getElementById('kWaliNama').value.trim(),
+        wa_walikelas: document.getElementById('kWaliWa').value.trim(),
+        aktif: document.getElementById('kAktif').value === 'true'
+      };
+      const { error } = await state.sb.from('core_kelas').upsert(payload, { onConflict: 'kode_kelas' });
+      if (error) { showToast('Gagal menyimpan kelas: ' + error.message, 'error'); return; }
+      closeModal('kelasModal');
+      showToast('Data kelas disimpan.', 'success');
+      await Promise.all([loadKelasList(), loadStats()]);
+    }
+
+    /* =====================================================================
+       MANAJEMEN AKUN & ROLE MULTI-APP
+       ===================================================================== */
+    function switchAkunSubtab(tab) {
+      document.getElementById('subtab-akun-active').classList.toggle('active', tab === 'active');
+      document.getElementById('subtab-akun-unmapped').classList.toggle('active', tab === 'unmapped');
+      document.getElementById('akunActiveWrap').classList.toggle('hidden', tab !== 'active');
+      document.getElementById('akunUnmappedWrap').classList.toggle('hidden', tab !== 'unmapped');
+    }
+
+    async function loadAkunAndRoles() {
+      const [akunRes, roleRes, authRes] = await Promise.all([
+        state.sb.from('core_akun').select('*').order('nama'),
+        state.sb.from('core_user_roles').select('*').order('app_code'),
+        state.sb.rpc('core_admin_list_auth_users')
+      ]);
+      state.akunList = akunRes.data || [];
+      state.roleList = roleRes.data || [];
+      const mappedIds = new Set(state.akunList.map((a) => a.id));
+      state.unmappedAuth = (authRes.data || []).filter((u) => !mappedIds.has(u.id));
+
+      document.getElementById('akunTableBody').innerHTML = state.akunList.length
+        ? state.akunList.map((a) => {
+            const myRoles = state.roleList.filter((r) => r.user_id === a.id);
+            const badges = myRoles.map((r) =>
+              '<span class="pill pill-blue" style="margin:2px;">' + escapeHtml(r.app_code) + ':' + escapeHtml(r.role) +
+              (r.scope_value ? '(' + escapeHtml(r.scope_value) + ')' : '') +
+              ' <button type="button" style="background:none;border:none;color:var(--rose);cursor:pointer;font-weight:700;padding:0 2px;" title="Hapus role" onclick="deleteRole(' + r.id + ')">&times;</button></span>'
+            ).join('');
+            return '<tr>' +
+              '<td><strong>' + escapeHtml(a.nama || '-') + '</strong><div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(a.email || '-') + '</div></td>' +
+              '<td>' + escapeHtml(a.nip || a.nis || '-') + '</td>' +
+              '<td>' + escapeHtml(a.no_wa || '-') + '</td>' +
+              '<td>' + (badges || '<span style="color:var(--text-muted);font-size:11px;">Belum ada role</span>') + '</td>' +
+              '<td><span class="pill ' + (a.is_active ? 'pill-green' : 'pill-red') + '">' + (a.is_active ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+              '<td style="text-align:right;white-space:nowrap;">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-email="' + escapeHtml(a.email || '') + '" data-nama="' + escapeHtml(a.nama || '') + '" onclick="openRoleModal(this.dataset.email, this.dataset.nama)">+ Role</button> ' +
+                '<button type="button" class="btn btn-outline btn-sm" data-id="' + escapeHtml(a.id) + '" onclick="openEditAkunModal(this.dataset.id)">Edit</button>' +
+              '</td></tr>';
+          }).join('')
+        : '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">Belum ada akun terpetakan.</td></tr>';
+
+      document.getElementById('unmappedAuthBody').innerHTML = state.unmappedAuth.length
+        ? state.unmappedAuth.map((u) =>
+            '<tr><td><strong>' + escapeHtml(u.email) + '</strong></td>' +
+            '<td>' + escapeHtml(u.created_at ? u.created_at.slice(0,10) : '-') + '</td>' +
+            '<td>' + escapeHtml(u.last_sign_in_at ? u.last_sign_in_at.slice(0,10) : 'Belum pernah') + '</td>' +
+            '<td><span class="pill ' + (u.email_confirmed_at ? 'pill-green' : 'pill-amber') + '">' + (u.email_confirmed_at ? 'Terkonfirmasi' : 'Belum') + '</span></td>' +
+            '<td style="text-align:right;"><button type="button" class="btn btn-primary btn-sm" data-email="' + escapeHtml(u.email) + '" onclick="openRoleModal(this.dataset.email, \'\')">+ Tetapkan Role</button></td></tr>'
+          ).join('')
+        : '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">Semua akun Auth sudah dipetakan ke core_akun.</td></tr>';
+    }
+
+    function toggleRoleScopeInputs() {
+      const t = document.getElementById('rScopeType').value;
+      document.getElementById('rScopeKelasWrap').classList.toggle('hidden', t !== 'kelas' && t !== 'sekbid');
+      document.getElementById('rScopeEkskulWrap').classList.toggle('hidden', t !== 'ekskul');
+    }
+
+    function openRoleModal(email = '', nama = '') {
+      document.getElementById('rEmail').value = email;
+      document.getElementById('rNama').value = nama;
+      document.getElementById('rScopeType').value = 'global';
+      document.getElementById('rScopeVal').value = '';
+      document.getElementById('rEkskulId').innerHTML = state.ekskulList.map((e) => '<option value="' + escapeHtml(e.id) + '">' + escapeHtml(e.kode + ' - ' + e.nama_ekskul) + '</option>').join('');
+      toggleRoleScopeInputs();
+      openModal('roleModal');
+    }
+
+    async function saveRoleForm(e) {
+      e.preventDefault();
+      const scopeType = document.getElementById('rScopeType').value;
+      const ekskulId = scopeType === 'ekskul' ? (document.getElementById('rEkskulId').value || null) : null;
+      const scopeVal = scopeType === 'ekskul' ? '' : (scopeType === 'global' ? '' : document.getElementById('rScopeVal').value.trim());
+      const { error } = await state.sb.rpc('core_admin_upsert_role_by_email', {
+        p_email: document.getElementById('rEmail').value.trim(),
+        p_nama: document.getElementById('rNama').value.trim(),
+        p_app_code: document.getElementById('rApp').value,
+        p_role: document.getElementById('rRole').value,
+        p_scope_type: scopeType,
+        p_scope_value: scopeVal,
+        p_ekskul_id: ekskulId,
+        p_nip: document.getElementById('rNip').value.trim() || null,
+        p_nis: document.getElementById('rNis').value.trim() || null,
+        p_no_wa: document.getElementById('rWa').value.trim(),
+        p_jabatan: document.getElementById('rJabatan').value.trim(),
+        p_is_active: true
+      });
+      if (error) { showToast('Gagal menyimpan role: ' + error.message, 'error'); return; }
+      closeModal('roleModal');
+      showToast('Role berhasil ditetapkan & tersinkron ke al_profiles.', 'success');
+      await Promise.all([loadAkunAndRoles(), loadStats()]);
+    }
+
+    async function deleteRole(roleId) {
+      const ok = await askConfirm('Hapus Role', 'Cabut hak akses role ini dari pengguna?');
+      if (!ok) return;
+      const { error } = await state.sb.from('core_user_roles').delete().eq('id', roleId);
+      if (error) { showToast('Gagal hapus role: ' + error.message, 'error'); return; }
+      showToast('Role dicabut.', 'success');
+      await loadAkunAndRoles();
+    }
+
+    function openEditAkunModal(id) {
+      const a = state.akunList.find((x) => x.id === id);
+      if (!a) return;
+      document.getElementById('eaId').value = a.id;
+      document.getElementById('eaNama').value = a.nama || '';
+      document.getElementById('eaUsername').value = a.username || '';
+      document.getElementById('eaWa').value = a.no_wa || '';
+      document.getElementById('eaNip').value = a.nip || '';
+      document.getElementById('eaNis').value = a.nis || '';
+      document.getElementById('eaJabatan').value = a.jabatan || '';
+      document.getElementById('eaAktif').value = a.is_active === false ? 'false' : 'true';
+      openModal('editAkunModal');
+    }
+
+    async function saveEditAkunForm(e) {
+      e.preventDefault();
+      const { error } = await state.sb.rpc('core_admin_update_akun', {
+        p_user_id: document.getElementById('eaId').value,
+        p_nama: document.getElementById('eaNama').value.trim(),
+        p_username: document.getElementById('eaUsername').value.trim() || null,
+        p_nip: document.getElementById('eaNip').value.trim() || null,
+        p_nis: document.getElementById('eaNis').value.trim() || null,
+        p_no_wa: document.getElementById('eaWa').value.trim(),
+        p_jabatan: document.getElementById('eaJabatan').value.trim(),
+        p_is_active: document.getElementById('eaAktif').value === 'true'
+      });
+      if (error) { showToast('Gagal update akun: ' + error.message, 'error'); return; }
+      closeModal('editAkunModal');
+      showToast('Identitas akun diperbarui.', 'success');
+      await loadAkunAndRoles();
+    }
+
+    /* =====================================================================
+       EKSKUL, TAHUN AJARAN & SEKBID
+       ===================================================================== */
+    async function loadEkskulList() {
+      const { data } = await state.sb.from('al_ekskul').select('*').order('nama_ekskul');
+      state.ekskulList = data || [];
+      document.getElementById('ekskulTableBody').innerHTML = state.ekskulList.length
+        ? state.ekskulList.map((e) =>
+            '<tr><td><strong>' + escapeHtml(e.kode) + '</strong></td><td>' + escapeHtml(e.nama_ekskul) + '</td><td>' + escapeHtml(e.kategori) + '</td><td>' + escapeHtml(e.pembina_nama || '-') + '</td><td>' + escapeHtml(e.pelatih_nama || '-') + '</td>' +
+            '<td><span class="pill ' + (e.aktif ? 'pill-green' : 'pill-gray') + '">' + (e.aktif ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+            '<td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm" data-id="' + escapeHtml(e.id) + '" onclick="editEkskul(this.dataset.id)">Edit</button></td></tr>'
+          ).join('')
+        : '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Belum ada ekskul.</td></tr>';
+    }
+    function openEkskulModal(row) {
+      document.getElementById('ekskulModalTitle').textContent = row ? 'Edit Ekskul' : 'Tambah Ekskul';
+      document.getElementById('eId').value = row?.id || '';
+      document.getElementById('eKode').value = row?.kode || '';
+      document.getElementById('eKategori').value = row?.kategori || 'Lainnya';
+      document.getElementById('eNama').value = row?.nama_ekskul || '';
+      document.getElementById('ePembina').value = row?.pembina_nama || '';
+      document.getElementById('ePelatih').value = row?.pelatih_nama || '';
+      document.getElementById('eAktif').value = row?.aktif === false ? 'false' : 'true';
+      openModal('ekskulModal');
+    }
+    function editEkskul(id) { const r = state.ekskulList.find((x) => x.id === id); if (r) openEkskulModal(r); }
+    async function saveEkskulForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('eId').value;
+      const payload = {
+        kode: document.getElementById('eKode').value.trim().toUpperCase(),
+        kategori: document.getElementById('eKategori').value.trim() || 'Lainnya',
+        nama_ekskul: document.getElementById('eNama').value.trim(),
+        pembina_nama: document.getElementById('ePembina').value.trim(),
+        pelatih_nama: document.getElementById('ePelatih').value.trim(),
+        aktif: document.getElementById('eAktif').value === 'true'
+      };
+      const res = id
+        ? await state.sb.from('al_ekskul').update(payload).eq('id', id)
+        : await state.sb.from('al_ekskul').insert(payload);
+      if (res.error) { showToast('Gagal simpan ekskul: ' + res.error.message, 'error'); return; }
+      closeModal('ekskulModal');
+      showToast('Data ekskul disimpan.', 'success');
+      await Promise.all([loadEkskulList(), loadStats()]);
+    }
+
+    async function loadTaList() {
+      const { data } = await state.sb.from('al_tahun_ajaran').select('*').order('label', { ascending: false });
+      state.taList = data || [];
+      document.getElementById('taTableBody').innerHTML = state.taList.map((t) =>
+        '<tr><td><strong>' + escapeHtml(t.label) + '</strong></td><td>' + escapeHtml(t.semester) + '</td>' +
+        '<td><span class="pill ' + (t.is_active ? 'pill-green' : 'pill-gray') + '">' + (t.is_active ? 'Aktif' : 'Arsip') + '</span></td>' +
+        '<td style="text-align:right;">' + (t.is_active ? '' : '<button type="button" class="btn btn-outline btn-sm" data-id="' + escapeHtml(t.id) + '" onclick="activateTa(this.dataset.id)">Aktifkan</button>') + '</td></tr>'
+      ).join('');
+    }
+    function openTaModal() { document.getElementById('taLabel').value = ''; openModal('taModal'); }
+    async function saveTaForm(e) {
+      e.preventDefault();
+      const { error } = await state.sb.from('al_tahun_ajaran').insert({ label: document.getElementById('taLabel').value.trim(), semester: document.getElementById('taSemester').value, is_active: false });
+      if (error) { showToast('Gagal tambah TA: ' + error.message, 'error'); return; }
+      closeModal('taModal'); showToast('Tahun ajaran ditambahkan.', 'success'); await loadTaList();
+    }
+    async function activateTa(id) {
+      await state.sb.from('al_tahun_ajaran').update({ is_active: false }).neq('id', id);
+      const { error } = await state.sb.from('al_tahun_ajaran').update({ is_active: true }).eq('id', id);
+      if (error) { showToast('Gagal aktivasi TA: ' + error.message, 'error'); return; }
+      showToast('Tahun ajaran aktif diperbarui.', 'success'); await loadTaList();
+    }
+
+    async function loadSekbidList() {
+      const { data } = await state.sb.from('al_sekbid').select('*').order('urutan').order('nama_sekbid');
+      state.sekbidList = data || [];
+      document.getElementById('sekbidTableBody').innerHTML = state.sekbidList.map((s) =>
+        '<tr><td>' + s.urutan + '</td><td><strong>' + escapeHtml(s.kode) + '</strong></td><td>' + escapeHtml(s.nama_sekbid) + '</td>' +
+        '<td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm" data-id="' + escapeHtml(s.id) + '" onclick="editSekbid(this.dataset.id)">Edit</button></td></tr>'
+      ).join('');
+    }
+    function openSekbidModal(row) {
+      document.getElementById('sekbidModalTitle').textContent = row ? 'Edit Sekbid' : 'Tambah Sekbid OSIS';
+      document.getElementById('sbId').value = row?.id || '';
+      document.getElementById('sbKode').value = row?.kode || '';
+      document.getElementById('sbUrutan').value = row?.urutan ?? 0;
+      document.getElementById('sbNama').value = row?.nama_sekbid || '';
+      openModal('sekbidModal');
+    }
+    function editSekbid(id) { const r = state.sekbidList.find((x) => x.id === id); if (r) openSekbidModal(r); }
+    async function saveSekbidForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('sbId').value;
+      const payload = { kode: document.getElementById('sbKode').value.trim().toUpperCase(), urutan: Number(document.getElementById('sbUrutan').value) || 0, nama_sekbid: document.getElementById('sbNama').value.trim(), aktif: true };
+      const res = id ? await state.sb.from('al_sekbid').update(payload).eq('id', id) : await state.sb.from('al_sekbid').insert(payload);
+      if (res.error) { showToast('Gagal simpan sekbid: ' + res.error.message, 'error'); return; }
+      closeModal('sekbidModal'); showToast('Sekbid disimpan.', 'success'); await loadSekbidList();
+    }
+
+    /* =====================================================================
+       INTEGRASI, CONFIG & SECRETS
+       ===================================================================== */
+    async function loadSipenaConfigFields() {
+      const [st, sc] = await Promise.all([
+        state.sb.from('sipena_settings').select('kunci, nilai').in('kunci', ['SCHOOL_LAT','SCHOOL_LNG','MAX_RADIUS']),
+        state.sb.from('sipena_secrets').select('kunci, nilai').in('kunci', ['WA_API_KEY_10','WA_API_KEY_11','WA_API_KEY_12'])
+      ]);
+      const m = {}; (st.data || []).forEach((r) => { m[r.kunci] = r.nilai; });
+      document.getElementById('geoLat').value = m.SCHOOL_LAT || '';
+      document.getElementById('geoLng').value = m.SCHOOL_LNG || '';
+      document.getElementById('geoRadius').value = m.MAX_RADIUS || '90';
+
+      const s = {}; (sc.data || []).forEach((r) => { s[r.kunci] = r.nilai; });
+      document.getElementById('secWa10').value = s.WA_API_KEY_10 === '-' ? '' : (s.WA_API_KEY_10 || '');
+      document.getElementById('secWa11').value = s.WA_API_KEY_11 === '-' ? '' : (s.WA_API_KEY_11 || '');
+      document.getElementById('secWa12').value = s.WA_API_KEY_12 === '-' ? '' : (s.WA_API_KEY_12 || '');
+    }
+    async function saveSipenaGeoSettings(e) {
+      e.preventDefault();
+      const rows = [
+        { kunci: 'SCHOOL_LAT', nilai: document.getElementById('geoLat').value.trim() },
+        { kunci: 'SCHOOL_LNG', nilai: document.getElementById('geoLng').value.trim() },
+        { kunci: 'MAX_RADIUS', nilai: document.getElementById('geoRadius').value.trim() || '90' }
+      ];
+      const { error } = await state.sb.from('sipena_settings').upsert(rows, { onConflict: 'kunci' });
+      if (error) { showToast('Gagal simpan koordinat: ' + error.message, 'error'); return; }
+      showToast('Koordinat & radius SIPENA9 disimpan.', 'success');
+    }
+    async function saveSipenaSecrets(e) {
+      e.preventDefault();
+      const rows = [
+        { kunci: 'WA_API_KEY_10', nilai: document.getElementById('secWa10').value.trim() || '-' },
+        { kunci: 'WA_API_KEY_11', nilai: document.getElementById('secWa11').value.trim() || '-' },
+        { kunci: 'WA_API_KEY_12', nilai: document.getElementById('secWa12').value.trim() || '-' }
+      ];
+      const { error } = await state.sb.from('sipena_secrets').upsert(rows, { onConflict: 'kunci' });
+      if (error) { showToast('Gagal simpan secrets: ' + error.message, 'error'); return; }
+      showToast('API Key MoonWA disimpan aman di sipena_secrets.', 'success');
+    }
+
+    function openConfigModal() {
+      document.getElementById('cfgUrl').value = state.config.supabaseUrl || '';
+      document.getElementById('cfgKey').value = state.config.supabaseAnonKey || '';
+      document.getElementById('cfgLogoUrl').value = state.config.logoUrl || '';
+      document.getElementById('cfgAppEkes').value = state.config.apps.ekes || '../e-kesiswaan/';
+      document.getElementById('cfgAppSipena').value = state.config.apps.sipena || '../sipena9/';
+      document.getElementById('cfgAppSsc').value = state.config.apps.ssc || '../smart-school-card/';
+      document.getElementById('cfgAppAl').value = state.config.apps.al || '../activitylog/';
+      openModal('configModal');
+    }
+
+    function saveConfigForm(e) {
+      e.preventDefault();
+      state.config = {
+        ...state.config,
+        supabaseUrl: document.getElementById('cfgUrl').value.trim().replace(/\/+$/, ''),
+        supabaseAnonKey: document.getElementById('cfgKey').value.trim(),
+        logoUrl: document.getElementById('cfgLogoUrl').value.trim(),
+        apps: {
+          ekes: document.getElementById('cfgAppEkes').value.trim() || '../e-kesiswaan/',
+          sipena: document.getElementById('cfgAppSipena').value.trim() || '../sipena9/',
+          ssc: document.getElementById('cfgAppSsc').value.trim() || '../smart-school-card/',
+          al: document.getElementById('cfgAppAl').value.trim() || '../activitylog/'
+        }
+      };
+      safeSetStorage(CONFIG_STORE_KEY, JSON.stringify(state.config));
+      closeModal('configModal');
+      applySchoolLogos();
+      initSupabaseClient();
+      renderSsoSnippet();
+      if (state.session) renderLauncherView();
+      showToast('Konfigurasi koneksi & logo disimpan.', 'success');
+    }
+
+    function renderSsoSnippet() {
+      const url = state.config.supabaseUrl || 'https://PROJECT_ID.supabase.co';
+      const key = state.config.supabaseAnonKey || 'ANON_KEY_PROYEK_PUSAT';
+      document.getElementById('ssoSnippetPre').textContent =
+`// shared-auth.js — Letakkan di folder Portal atau tempel di 4 index.html aplikasi
+const SMAN9_SUPABASE_URL = '${url}';
+const SMAN9_SUPABASE_ANON_KEY = '${key}';
+const SMAN9_SSO_STORAGE_KEY = 'sman9_sso_auth_token';
+const SMAN9_PORTAL_URL = '../portal/'; // Sesuaikan nama repo Portal GitHub Pages Anda
+
+const sb = window.supabase.createClient(SMAN9_SUPABASE_URL, SMAN9_SUPABASE_ANON_KEY, {
+  auth: {
+    storageKey: SMAN9_SSO_STORAGE_KEY,
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
+});
+
+// Wajib dipanggil saat DOMContentLoaded di setiap aplikasi
+async function requireSsoAccess(appCode, allowedRoles = []) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    window.location.href = SMAN9_PORTAL_URL;
+    return null;
+  }
+  const { data: ctx, error } = await sb.rpc('core_get_my_session_context');
+  if (error || !ctx) {
+    window.location.href = SMAN9_PORTAL_URL;
+    return null;
+  }
+  const roles = (ctx.roles || []).filter(r => r.is_active && (r.app_code === 'all' || r.app_code === appCode));
+  const isSuper = roles.some(r => r.app_code === 'all' && r.role === 'admin');
+  const ok = isSuper || (allowedRoles.length === 0 ? roles.length > 0 : roles.some(r => allowedRoles.includes(r.role)));
+  if (!ok) {
+    console.warn('Akun Anda tidak memiliki akses ke aplikasi ' + appCode);
+    window.location.href = SMAN9_PORTAL_URL + '?denied=' + encodeURIComponent(appCode);
+    return null;
+  }
+  return { session, ctx, roles, isSuper };
+}`;
+    }
+
+    // Salin teks aman untuk lingkungan iFrame sandbox menggunakan execCommand('copy')
+    function copyTextById(id, okMsg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const txt = el.textContent || '';
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        const copied = document.execCommand('copy');
+        if (copied) {
+          showToast(okMsg, 'success');
+        } else {
+          showToast('Silakan blok teks lalu tekan Ctrl+C.', 'info');
+        }
+      } catch (e) {
+        showToast('Gagal salin otomatis, silakan blok & salin manual.', 'warn');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* =====================================================================
+       INISIALISASI HALAMAN
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      applySchoolLogos();
+      renderSsoSnippet();
+
+      // Tampilkan pesan jika pengguna dialihkan karena belum punya role di salah satu aplikasi
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const deniedApp = params.get('denied');
+        if (deniedApp) {
+          showToast('Akun Anda belum memiliki akses ke ' + deniedApp + '.', 'warn');
+        }
+      } catch (e) {
+        console.warn('Query param parse skipped:', e);
+      }
+
+      if (!initSupabaseClient()) return;
+
+      // Sinkronkan status sesi lintas tab (logout, refresh token, dan pemulihan password)
+      try {
+        state.sb.auth.onAuthStateChange(async (event, session) => {
+          if (event === 'SIGNED_OUT') {
+            state.session = null;
+            state.context = null;
+            state.isSuperAdmin = false;
+            document.getElementById('appView').classList.add('hidden');
+            document.getElementById('loginView').classList.remove('hidden');
+          } else if (event === 'TOKEN_REFRESHED' && session) {
+            state.session = session;
+          } else if (event === 'PASSWORD_RECOVERY' && session) {
+            state.session = session;
+            await bootstrapAfterLogin();
+            openChangePasswordModal();
+          }
+        });
+      } catch (e) {
+        console.warn('onAuthStateChange warning:', e);
+      }
+
+      // Muat ulang sesi aktif SSO bila pengguna sudah pernah login
+      try {
+        const { data: { session }, error } = await state.sb.auth.getSession();
+        if (!error && session) {
+          state.session = session;
+          await bootstrapAfterLogin();
+        }
+      } catch (e) {
+        console.warn('Session check skipped:', e);
+      }
+    });
+  </script>
+</body>
+</html>
