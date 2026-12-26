@@ -1944,8 +1944,8 @@
     const THEME_STORE_KEY = 'sman9_portal_theme';
 
     const DEFAULT_CONFIG = {
-      supabaseUrl: '',       // Contoh: 'https://xxxxxxxx.supabase.co'
-      supabaseAnonKey: '',   // Anon / Publishable key proyek Supabase pusat
+      supabaseUrl: 'https://fknhtkvucpywesvjmcsp.supabase.co',
+      supabaseAnonKey: 'sb_publishable_PlpoCtMRK1b0cZow7aqWgQ_okHNGUvB',
       logoUrl: './logo-sman9.png', // Taruh file logo PNG Anda sejajar index.html dengan nama ini
       studentEmailDomain: 'siswa.sman9sby.local',
       apps: {
@@ -2103,15 +2103,29 @@
       confirmResolver: null
     };
 
+    function sanitizeAppUrl(rawUrl, fallbackRel) {
+      const val = String(rawUrl || '').trim();
+      if (!val || /^https?:\/\/github\.com\//i.test(val)) return fallbackRel;
+      return val;
+    }
+
     function loadConfig() {
       try {
         const raw = safeGetStorage(CONFIG_STORE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const rawApps = parsed.apps || {};
           return {
             ...DEFAULT_CONFIG,
             ...parsed,
-            apps: { ...DEFAULT_CONFIG.apps, ...(parsed.apps || {}) }
+            supabaseUrl: String(parsed.supabaseUrl || '').trim() || DEFAULT_CONFIG.supabaseUrl,
+            supabaseAnonKey: String(parsed.supabaseAnonKey || '').trim() || DEFAULT_CONFIG.supabaseAnonKey,
+            apps: {
+              ekes: sanitizeAppUrl(rawApps.ekes, DEFAULT_CONFIG.apps.ekes),
+              sipena: sanitizeAppUrl(rawApps.sipena, DEFAULT_CONFIG.apps.sipena),
+              ssc: sanitizeAppUrl(rawApps.ssc, DEFAULT_CONFIG.apps.ssc),
+              al: sanitizeAppUrl(rawApps.al, DEFAULT_CONFIG.apps.al)
+            }
           };
         }
       } catch (e) {}
@@ -2384,14 +2398,25 @@
       grid.innerHTML = APP_DEFINITIONS.map((app) => {
         const matched = roles.filter((r) => r.app_code === 'all' || r.app_code === app.code);
         const allowed = state.isSuperAdmin || matched.length > 0;
-        const url = state.config.apps[app.configKey] || '#';
-        const roleText = state.isSuperAdmin ? 'Akses Penuh' : matched.map((m) => m.role).join(', ');
+        const url = sanitizeAppUrl(state.config.apps[app.configKey], DEFAULT_CONFIG.apps[app.configKey]);
+        let isCrossOrigin = false;
+        try {
+          const resolved = new URL(url, window.location.href);
+          isCrossOrigin = (window.location.protocol === 'file:') || (resolved.origin !== window.location.origin);
+        } catch (e) {}
+        const roleText = isCrossOrigin
+          ? 'Cek Domain SSO'
+          : (state.isSuperAdmin ? 'Akses Penuh' : matched.map((m) => m.role).join(', '));
+        const pillExtra = isCrossOrigin ? ' style="background:var(--amber-bg);color:var(--amber);"' : '';
+        const linkTitle = isCrossOrigin
+          ? app.desc + ' (PERINGATAN: URL berbeda domain/origin dari Portal sehingga SSO tidak terbawa otomatis!)'
+          : app.desc;
         if (allowed) {
-          return '<a href="' + escapeHtml(url) + '" title="' + escapeHtml(app.desc) + '" class="orbit-circle orbit-app-node ' + app.orbitClass + ' ' + app.themeClass + '">' +
+          return '<a href="' + escapeHtml(url) + '" title="' + escapeHtml(linkTitle) + '" class="orbit-circle orbit-app-node ' + app.orbitClass + ' ' + app.themeClass + '">' +
             '<span class="orbit-badge-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + app.icon + '</svg></span>' +
             '<span class="orbit-title">' + escapeHtml(app.name) + '</span>' +
             '<span class="orbit-desc">' + escapeHtml(app.shortDesc) + '</span>' +
-            '<span class="orbit-role-pill">' + escapeHtml(roleText) + '</span>' +
+            '<span class="orbit-role-pill"' + pillExtra + '>' + escapeHtml(roleText) + '</span>' +
           '</a>';
         }
         return '<div class="orbit-circle orbit-app-node ' + app.orbitClass + ' ' + app.themeClass + ' is-locked" title="Akses belum diberikan Super Admin">' +
@@ -3079,16 +3104,22 @@
 
     function saveConfigForm(e) {
       e.preventDefault();
+      const rawEkes = document.getElementById('cfgAppEkes').value.trim();
+      const rawSipena = document.getElementById('cfgAppSipena').value.trim();
+      const rawSsc = document.getElementById('cfgAppSsc').value.trim();
+      const rawAl = document.getElementById('cfgAppAl').value.trim();
+      const hasRepoUrl = [rawEkes, rawSipena, rawSsc, rawAl].some((u) => /^https?:\/\/github\.com\//i.test(u));
+
       state.config = {
         ...state.config,
         supabaseUrl: document.getElementById('cfgUrl').value.trim().replace(/\/+$/, ''),
         supabaseAnonKey: document.getElementById('cfgKey').value.trim(),
         logoUrl: document.getElementById('cfgLogoUrl').value.trim(),
         apps: {
-          ekes: document.getElementById('cfgAppEkes').value.trim() || '../e-kesiswaan/',
-          sipena: document.getElementById('cfgAppSipena').value.trim() || '../sipena9/',
-          ssc: document.getElementById('cfgAppSsc').value.trim() || '../smart-school-card/',
-          al: document.getElementById('cfgAppAl').value.trim() || '../activitylog/'
+          ekes: sanitizeAppUrl(rawEkes, '../e-kesiswaan/'),
+          sipena: sanitizeAppUrl(rawSipena, '../sipena9/'),
+          ssc: sanitizeAppUrl(rawSsc, '../smart-school-card/'),
+          al: sanitizeAppUrl(rawAl, '../activitylog/')
         }
       };
       safeSetStorage(CONFIG_STORE_KEY, JSON.stringify(state.config));
@@ -3097,7 +3128,11 @@
       initSupabaseClient();
       renderSsoSnippet();
       if (state.session) renderLauncherView();
-      showToast('Konfigurasi koneksi & logo disimpan.', 'success');
+      if (hasRepoUrl) {
+        showToast('URL github.com/ otomatis diganti ke jalur relatif GitHub Pages agar SSO terbawa.', 'warn');
+      } else {
+        showToast('Konfigurasi koneksi & logo disimpan.', 'success');
+      }
     }
 
     function renderSsoSnippet() {
@@ -3105,8 +3140,8 @@
       const key = state.config.supabaseAnonKey || 'ANON_KEY_PROYEK_PUSAT';
       document.getElementById('ssoSnippetPre').textContent =
 `// shared-auth.js — Letakkan di folder Portal atau tempel di 4 index.html aplikasi
-const SMAN9_SUPABASE_URL = '${url}';
-const SMAN9_SUPABASE_ANON_KEY = '${key}';
+const SMAN9_SUPABASE_URL = 'https://fknhtkvucpywesvjmcsp.supabase.co';
+const SMAN9_SUPABASE_ANON_KEY = 'sb_publishable_PlpoCtMRK1b0cZow7aqWgQ_okHNGUvB';
 const SMAN9_SSO_STORAGE_KEY = 'sman9_sso_auth_token';
 const SMAN9_PORTAL_URL = '../portal/'; // Sesuaikan nama repo Portal GitHub Pages Anda
 
