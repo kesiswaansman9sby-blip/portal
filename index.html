@@ -2781,6 +2781,7 @@
               <label class="mr-check"><input type="checkbox" class="mr-box" data-app="smart-school-card" data-role="admin_uks" onchange="syncMultiRoleExtras()" /> admin_uks</label>
               <label class="mr-check"><input type="checkbox" class="mr-box" data-app="smart-school-card" data-role="admin_perpus" onchange="syncMultiRoleExtras()" /> admin_perpus</label>
               <label class="mr-check"><input type="checkbox" class="mr-box" data-app="smart-school-card" data-role="admin_sholat" onchange="syncMultiRoleExtras()" /> admin_sholat</label>
+              <label class="mr-check"><input type="checkbox" class="mr-box" data-app="smart-school-card" data-role="display_masjid" onchange="syncMultiRoleExtras()" /> display_masjid</label>
               <label class="mr-check"><input type="checkbox" class="mr-box" data-app="smart-school-card" data-role="petugas" onchange="syncMultiRoleExtras()" /> petugas</label>
               <label class="mr-check"><input type="checkbox" class="mr-box" data-app="smart-school-card" data-role="walikelas" onchange="syncMultiRoleExtras()" /> walikelas</label>
               <label class="mr-check"><input type="checkbox" class="mr-box" data-app="smart-school-card" data-role="admin" onchange="syncMultiRoleExtras()" /> admin</label>
@@ -3322,7 +3323,7 @@
           ['email', 'WAJIB', 'Sama persis dengan email di Supabase Auth (siswa: <nis>@siswa.sman9sby.local).'],
           ['nama', 'WAJIB', 'Nama lengkap pemilik akun.'],
           ['app_code', 'WAJIB', 'all | e-kesiswaan | sipena9 | smart-school-card | activitylog'],
-          ['role', 'WAJIB', 'admin | kesiswaan | staff | tatib | petugas | admin_izin | admin_uks | admin_perpus | admin_sholat | gurubk | walikelas | pembina_ekskul | ketua_ekskul | pelatih | ketua_osis | guru_pendamping | siswa'],
+          ['role', 'WAJIB', 'admin | kesiswaan | staff | tatib | petugas | admin_izin | admin_uks | admin_perpus | admin_sholat | display_masjid | gurubk | walikelas | pembina_ekskul | ketua_ekskul | pelatih | ketua_osis | guru_pendamping | siswa'],
           ['scope_type', 'WAJIB', 'global | kelas | ekskul | sekbid'],
           ['scope_value', 'Kondisional', 'Kosong bila global; isi X-1 bila kelas; isi kode/nama ekskul (BSK) bila ekskul.'],
           ['nip / nis / no_wa / jabatan', 'Opsional', 'Format teks agar nol di depan tidak hilang.'],
@@ -4624,7 +4625,7 @@
                     ? 'pill-amber'
                     : (['pembina_ekskul','ketua_ekskul','pelatih'].includes(rl)
                         ? 'pill-teal'
-                        : (['admin_izin','admin_uks','admin_perpus','admin_sholat'].includes(rl) ? 'pill-purple' : 'pill-blue')));
+                        : (['admin_izin','admin_uks','admin_perpus','admin_sholat','display_masjid'].includes(rl) ? 'pill-purple' : 'pill-blue')));
               const titleTip = r.scope_type === 'ekskul' && r.scope_value ? ' title="' + escapeHtml(resolveEkskulTooltip(r.scope_value)) + '"' : '';
               const delBtn = isOwnSuper ? '' : ' <button type="button" style="background:none;border:none;color:var(--rose);cursor:pointer;font-weight:700;padding:0 2px;" title="Hapus role" onclick="deleteRole(' + r.id + ')">&times;</button>';
               return '<span class="pill ' + pillCls + '" style="margin:2px;"' + titleTip + '>' + escapeHtml(r.app_code) + ':' + escapeHtml(r.role) +
