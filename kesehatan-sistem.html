@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0369a1" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Cpath d='M32 10L12 19v13c0 12.6 8.5 23.4 20 26 11.5-2.6 20-13.4 20-26V19L32 10zm-2 29l-8-8 3.2-3.2 4.8 4.8 11.2-11.2 3.2 3.2L30 39z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>Kesehatan Sistem &amp; Keamanan — SMAN 9 Surabaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Supabase JS v2 (versi SDK seragam dengan Portal SSO & seluruh 4 aplikasi) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — TEMA SKY BLUE & ROYAL NAVY SMAN 9 SURABAYA
+       ========================================================================= */
+    :root {
+      --bg-grad: linear-gradient(155deg, #d8eefc 0%, #eff7fd 44%, #e0f2fb 100%);
+      --surface: #ffffff;
+      --surface-soft: #f5fafe;
+      --border: #dbeafe;
+      --border-strong: #bfdbfe;
+      --border-neutral: #e2e8f0;
+      --sky: #0ea5e9;
+      --sky-dark: #0369a1;
+      --sky-soft: #e0f2fe;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --indigo: #4f46e5;
+      --dark: #0f172a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-bd: #a7f3d0;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fca5a5;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-bd: #ddd6fe;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-card: 0 6px 20px rgba(3, 105, 161, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: 'Plus Jakarta Sans', 'Poppins', system-ui, -apple-system, sans-serif;
+      font-size: 13px; color: var(--text);
+      background: var(--bg-grad); background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.8px; background: #eff6ff; color: #1e40af;
+      padding: 1px 6px; border-radius: 5px; border: 1px solid #dbeafe;
+      word-break: break-word;
+    }
+
+    /* Loading Overlay */
+    #loading-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(239, 247, 253, 0.88); backdrop-filter: blur(4px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 4px solid #bae6fd; border-top-color: var(--sky-dark);
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Container Utama */
+    .page-wrap {
+      max-width: 1300px; margin: 0 auto; padding: 12px 14px 40px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    /* Topbar Mengambang */
+    .topbar {
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+      border: 1px solid rgba(186, 230, 253, 0.95); border-radius: 16px;
+      padding: 10px 14px; box-shadow: var(--shadow-card);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      position: sticky; top: 8px; z-index: 50;
+    }
+    .brand-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 14px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+    .brand-title { font-size: 15px; font-weight: 700; color: var(--sky-dark); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .quota-wrap {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 3px 8px;
+      font-size: 11.2px; font-weight: 600; color: var(--sky-dark);
+    }
+    .quota-wrap input {
+      width: 64px; height: 26px; border: 1px solid #93c5fd; border-radius: 7px;
+      padding: 0 6px; font-size: 11.5px; font-weight: 700; text-align: right; background: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 34px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border-neutral); background: #fff; color: #1e293b;
+      font-size: 11.8px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: transform 0.1s, filter 0.14s, background 0.14s;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04); text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.97); text-decoration: none; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-sm { height: 29px; padding: 0 10px; font-size: 11px; border-radius: 8px; }
+    .btn-xs { height: 24px; padding: 0 8px; font-size: 10.2px; border-radius: 6px; }
+    .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-sky { background: #f0f9ff; border-color: #7dd3fc; color: var(--sky-dark); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber-bg); border-color: #fcd34d; color: #92400e; }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-red-soft { background: var(--red-bg); border-color: var(--red-bd); color: var(--red); }
+    .btn-dark { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+    /* Cards & Collapsible Sections */
+    .card {
+      background: var(--surface); border-radius: var(--radius-lg);
+      border: 1px solid rgba(219, 234, 254, 0.95);
+      box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .card.accent-top { border-top: 4px solid var(--sky); }
+    .card.accent-indigo { border-top: 4px solid var(--indigo); }
+    .card.accent-red { border-top: 4px solid var(--red); }
+    .card-header {
+      padding: 12px 15px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #f1f5f9;
+    }
+    .card-header.collapsible { cursor: pointer; user-select: none; }
+    .card-title-bar {
+      display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: var(--sky-dark);
+    }
+    .title-accent {
+      width: 4.5px; height: 20px; border-radius: 999px;
+      background: linear-gradient(180deg, #0ea5e9, #2563eb); flex-shrink: 0;
+    }
+    .title-accent.red { background: linear-gradient(180deg, #f87171, #dc2626); }
+    .title-accent.indigo { background: linear-gradient(180deg, #6366f1, #4338ca); }
+    .card-body { padding: 13px 15px; }
+    .card-body.collapsed { display: none !important; }
+    .chevron-btn {
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid #dbeafe;
+      background: #f0f9ff; color: var(--sky-dark); cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .chevron-btn svg { width: 16px; height: 16px; transition: transform 0.2s; }
+    .chevron-btn.closed svg { transform: rotate(-90deg); }
+
+    /* Gate Screen */
+    .gate-wrap {
+      min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .gate-card {
+      max-width: 470px; width: 100%; background: #fff; border-radius: 20px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-modal); padding: 28px 24px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .gate-icon {
+      width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--amber-bg); border: 2px solid #fcd34d; color: var(--amber);
+    }
+    .gate-icon.err { background: var(--red-bg); border-color: var(--red-bd); color: var(--red); }
+    .gate-icon svg { width: 28px; height: 28px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2.5px 8px; border-radius: 999px; font-size: 10.3px; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-ok { background: var(--green-bg); color: #047857; border-color: var(--green-bd); }
+    .badge-warn { background: var(--amber-bg); color: #b45309; border-color: var(--amber-bd); }
+    .badge-crit { background: var(--red-bg); color: #b91c1c; border-color: var(--red-bd); }
+    .badge-info { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-bd); }
+    .badge-neutral { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+
+    /* Callouts */
+    .callout {
+      padding: 10px 12px; border-radius: 11px; border: 1px solid #bae6fd;
+      background: #f0f9ff; color: #0c4a6e; font-size: 11.6px; line-height: 1.5;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .callout.ok { border-color: var(--green-bd); background: var(--green-bg); color: #065f46; }
+    .callout.warn { border-color: var(--amber-bd); background: var(--amber-bg); color: #92400e; }
+    .callout.err { border-color: var(--red-bd); background: var(--red-bg); color: #991b1b; }
+    .callout svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+
+    /* Hero Meter */
+    .hero-grid { display: grid; grid-template-columns: 1.32fr 1fr; gap: 14px; align-items: center; }
+    .meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .meter-big { font-size: 26px; font-weight: 800; color: var(--text); letter-spacing: -0.4px; }
+    .meter-big small { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .progress-track {
+      width: 100%; height: 14px; border-radius: 999px; background: #e2e8f0;
+      overflow: hidden; position: relative;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px; transition: width 0.45s ease;
+      background: linear-gradient(90deg, #10b981, #059669);
+    }
+    .progress-fill.warning { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .progress-fill.critical { background: linear-gradient(90deg, #ef4444, #b91c1c); }
+    .progress-ticks {
+      display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 5px;
+    }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mini-stat {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 11px;
+    }
+    .mini-stat-label { font-size: 10.2px; color: var(--muted); font-weight: 600; }
+    .mini-stat-val { font-size: 16px; font-weight: 800; color: var(--sky-dark); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .ext-links-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+
+    /* Grid 2 Kolom Aktivitas & Antrean */
+    .split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .activity-box {
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+      background: var(--surface-soft); display: flex; flex-direction: column; gap: 8px;
+    }
+    .activity-box-title {
+      font-size: 12px; font-weight: 700; color: var(--sky-dark);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .kpi-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 7px; }
+    .kpi-mini {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 9px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .kpi-mini span { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .kpi-mini strong { font-size: 17px; color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-mini.warn strong { color: var(--amber); }
+
+    /* App Storage Cards */
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+    .app-card {
+      border: 1px solid var(--border); border-radius: 13px; padding: 12px;
+      background: #fff; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .app-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .app-card-name { font-size: 12.6px; font-weight: 700; color: var(--text); }
+    .app-card-bar { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .app-card-bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0ea5e9, #2563eb); }
+    .app-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; font-size: 10.6px; color: var(--muted); }
+    .app-meta-grid strong { color: var(--text); font-weight: 700; }
+
+    /* Security Audit */
+    .audit-layout { display: grid; grid-template-columns: 230px 1fr; gap: 14px; align-items: stretch; }
+    .score-box {
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px 14px;
+      background: var(--surface-soft); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; gap: 6px;
+    }
+    .score-circle {
+      width: 92px; height: 92px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 27px; font-weight: 800;
+      border: 6px solid var(--green); color: #047857; background: #fff;
+      box-shadow: var(--shadow-sm); font-variant-numeric: tabular-nums;
+    }
+    .score-circle.warning { border-color: var(--amber); color: #b45309; }
+    .score-circle.critical { border-color: var(--red); color: #b91c1c; }
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .audit-stat {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .audit-stat.bad { border-color: var(--red-bd); background: var(--red-bg); }
+    .audit-stat.warn { border-color: var(--amber-bd); background: var(--amber-bg); }
+    .audit-stat .lbl { font-size: 10px; font-weight: 600; color: var(--muted); }
+    .audit-stat .val { font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .audit-stat.bad .val { color: var(--red); }
+    .audit-stat.warn .val { color: var(--amber); }
+    .issue-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .issue-item {
+      padding: 8px 10px; border-radius: 9px; font-size: 11.4px;
+      display: flex; align-items: flex-start; gap: 8px; border: 1px solid #e2e8f0; background: #f8fafc;
+    }
+    .issue-item.critical { border-color: var(--red-bd); background: var(--red-bg); color: #991b1b; }
+    .issue-item.warning { border-color: var(--amber-bd); background: var(--amber-bg); color: #92400e; }
+    .issue-item.info { border-color: #bae6fd; background: #f0f9ff; color: #0c4a6e; }
+
+    /* Controls Matrix */
+    .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 11px; }
+    .ctrl-card {
+      border: 1px solid var(--border); border-radius: 13px; padding: 12px;
+      background: var(--surface-soft); display: flex; flex-direction: column; gap: 9px;
+    }
+    .ctrl-card.is-maint { border-color: var(--red-bd); background: #fff7f7; }
+    .ctrl-card.is-ro { border-color: var(--amber-bd); background: #fffdf5; }
+    .ctrl-card.is-deg { border-color: #93c5fd; background: #f3f8ff; }
+    .ctrl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ctrl-title { font-size: 13px; font-weight: 700; color: var(--sky-dark); }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 10.8px; font-weight: 600; color: #334155; }
+    .input, .select {
+      height: 34px; width: 100%; border-radius: 9px; border: 1px solid #cbd5e1;
+      background: #fff; padding: 0 10px; font-size: 12px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16); }
+    .input:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
+    .flag-list { display: flex; flex-direction: column; gap: 5px; }
+    .flag-item {
+      display: flex; align-items: flex-start; gap: 7px; font-size: 11.1px;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 8px; cursor: pointer;
+    }
+    .flag-item input { margin: 2px 0 0; flex-shrink: 0; }
+    .flag-item .flag-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .flag-layer {
+      font-size: 9.2px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+      display: inline-block; width: fit-content; letter-spacing: 0.2px;
+    }
+    .flag-layer.srv { background: #dcfce7; color: #166534; }
+    .flag-layer.ui { background: #e0f2fe; color: #0369a1; }
+
+    /* Purge Stepper */
+    .purge-layout { display: grid; grid-template-columns: 1.08fr 1fr; gap: 12px; }
+    .step-box {
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+      background: var(--surface-soft); display: flex; flex-direction: column; gap: 7px;
+    }
+    .step-box.done { border-color: var(--green-bd); background: var(--green-bg); }
+    .step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #0f172a; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff;
+      font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; margin-right: 6px;
+    }
+    .step-box.done .step-num { background: var(--green); }
+    .step-result { font-size: 11px; color: #334155; line-height: 1.45; }
+
+    /* Search Row */
+    .search-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .search-bar .input { flex: 1; min-width: 200px; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow: auto; max-height: 360px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 11.4px; text-align: left; }
+    table.data-table thead th {
+      position: sticky; top: 0; z-index: 4; background: #f1f7fd;
+      color: #1e3a5f; font-weight: 700; font-size: 10.6px; padding: 9px 10px;
+      border-bottom: 1px solid #cbd5e1; white-space: nowrap;
+    }
+    table.data-table tbody td {
+      padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle;
+    }
+    table.data-table tbody tr:hover { background: #f8fbff; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .empty-state { padding: 22px 14px; text-align: center; color: var(--muted); font-size: 12px; }
+
+    /* Footer */
+    .page-footer {
+      text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; padding: 4px 0 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal {
+      width: 100%; max-width: 470px; background: #fff; border-radius: 17px;
+      box-shadow: var(--shadow-modal); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .modal-header {
+      padding: 13px 16px; background: linear-gradient(90deg, #0284c7, #2563eb); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-header.danger { background: linear-gradient(90deg, #dc2626, #b91c1c); }
+    .modal-title { font-size: 13.5px; font-weight: 700; }
+    .modal-close {
+      width: 28px; height: 28px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.2); color: #fff; cursor: pointer; display: grid; place-items: center;
+    }
+    .modal-body { padding: 15px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-footer {
+      padding: 11px 16px; background: #f8fbff; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed; bottom: 16px; right: 16px; z-index: 600;
+      display: flex; flex-direction: column; gap: 7px; max-width: calc(100vw - 32px);
+    }
+    .toast {
+      padding: 10px 14px; border-radius: 11px; color: #fff; font-size: 12px; font-weight: 500;
+      background: #0f172a; box-shadow: var(--shadow-modal);
+    }
+    .toast.success { background: #047857; }
+    .toast.error { background: #b91c1c; }
+    .toast.warning { background: #b45309; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid, .purge-layout, .audit-layout, .split-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .page-wrap { padding: 8px 8px 28px; }
+      .topbar { padding: 9px 10px; }
+      .ctrl-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <div id="loading-text" style="font-weight:600;color:#0369a1;font-size:12.5px;">Memuat data kesehatan sistem...</div>
+  </div>
+
+  <!-- Gate Screen (Jika belum login / bukan Super Admin / konfigurasi kurang) -->
+  <div id="gate-screen" class="gate-wrap hidden">
+    <div class="gate-card">
+      <div id="gate-icon" class="gate-icon"></div>
+      <h2 id="gate-title" style="margin:0;font-size:18px;color:#0f172a;">Akses Terbatas</h2>
+      <p id="gate-desc" style="margin:0;font-size:12.5px;color:#475569;line-height:1.55;"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;" id="gate-actions"></div>
+    </div>
+  </div>
+
+  <!-- Console Utama Khusus Super Admin -->
+  <div id="main-app" class="page-wrap hidden">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="brand-badge">S9</div>
+        <div>
+          <div class="brand-title">Kesehatan Sistem &amp; Keamanan</div>
+          <div class="brand-sub" id="admin-meta">Khusus Super Admin • SSO SMAN 9 Surabaya</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="quota-wrap" title="Batas kuota DB untuk perhitungan persentase (Free ~500 MB; ubah bila upgrade ke Pro)">
+          <span>Batas DB</span>
+          <input id="quota-input" type="number" min="50" step="50" value="500" />
+          <span>MB</span>
+        </div>
+        <button type="button" class="btn btn-sky" id="btn-refresh">
+          <span data-icon="refresh"></span><span>Muat Ulang</span>
+        </button>
+        <button type="button" class="btn" id="btn-conn" title="Pengaturan URL &amp; Publishable Key Supabase">
+          <span data-icon="settings"></span><span>Koneksi</span>
+        </button>
+        <a href="#portal" class="btn btn-dark" id="btn-back-portal">
+          <span data-icon="arrowLeft"></span><span>Portal SSO</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 1. Ringkasan Kapasitas Database -->
+    <section class="card accent-top">
+      <div class="card-body">
+        <div class="hero-grid">
+          <div>
+            <div class="meter-head">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.4px;">Pemakaian Penyimpanan Database</div>
+                <div class="meter-big" id="hero-size">0,00 MB <small>/ 500 MB</small></div>
+              </div>
+              <span id="hero-status-badge" class="badge badge-ok">Normal</span>
+            </div>
+            <div class="progress-track">
+              <div id="hero-progress-fill" class="progress-fill" style="width:0%"></div>
+            </div>
+            <div class="progress-ticks">
+              <span>0%</span>
+              <span>65% (Waspada)</span>
+              <span>85% (Kritis)</span>
+              <span>100%</span>
+            </div>
+            <div id="hero-advice" style="margin-top:9px;font-size:11.6px;color:#334155;"></div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Pemakaian (%)</div>
+              <div class="mini-stat-val" id="stat-pct">0%</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Skor Keamanan</div>
+              <div class="mini-stat-val" id="stat-sec-score">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Total Baris (Est.)</div>
+              <div class="mini-stat-val" id="stat-rows">0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Dead Tuples (Bloat)</div>
+              <div class="mini-stat-val" id="stat-dead">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-links-row">
+          <span style="font-size:11px;font-weight:600;color:#64748b;display:inline-flex;align-items:center;margin-right:4px;">Metrik di luar SQL (Dashboard Supabase):</span>
+          <a class="btn btn-sm btn-sky" href="https://supabase.com/dashboard/project/fknhtkvucpywesvjmcsp/reports/database" target="_blank" rel="noopener noreferrer">
+            <span data-icon="external"></span><span>Reports DB &amp; CPU</span>
+          </a>
+          <a class="btn btn-sm btn-sky" href="https://supabase.com/dashboard/project/fknhtkvucpywesvjmcsp/settings/billing/usage" target="_blank" rel="noopener noreferrer">
+            <span data-icon="external"></span><span>Egress &amp; Usage</span>
+          </a>
+          <a class="btn btn-sm btn-sky" href="https://supabase.com/dashboard/project/fknhtkvucpywesvjmcsp/functions" target="_blank" rel="noopener noreferrer">
+            <span data-icon="external"></span><span>Edge Functions</span>
+          </a>
+          <a class="btn btn-sm btn-sky" href="https://supabase.com/dashboard/project/fknhtkvucpywesvjmcsp/auth/users" target="_blank" rel="noopener noreferrer">
+            <span data-icon="external"></span><span>Auth Users</span>
+          </a>
+          <span id="checked-at-label" style="margin-left:auto;font-size:10.8px;color:#64748b;display:inline-flex;align-items:center;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Aktivitas Hari Ini & Antrean Verifikasi -->
+    <section class="card">
+      <div class="card-header collapsible" data-toggle="sec-activity">
+        <div class="card-title-bar"><span class="title-accent"></span><span>Beban Aktivitas Hari Ini (WIB) &amp; Antrean ACC Lintas Aplikasi</span></div>
+        <div style="display:flex;align-items:center;gap:6px;" class="no-collapse">
+          <span id="activity-date-badge" class="badge badge-info">Hari ini</span>
+          <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+        </div>
+      </div>
+      <div class="card-body" id="sec-activity">
+        <div class="split-2">
+          <div class="activity-box">
+            <div class="activity-box-title">
+              <span>Transaksi Masuk Hari Ini</span>
+              <span class="badge badge-ok">Live</span>
+            </div>
+            <div class="kpi-mini-grid" id="today-activity-grid"></div>
+          </div>
+          <div class="activity-box">
+            <div class="activity-box-title">
+              <span>Antrean Menunggu Verifikasi / ACC</span>
+              <span class="badge badge-warn">Tindak Lanjut</span>
+            </div>
+            <div class="kpi-mini-grid" id="pending-queue-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Distribusi Penyimpanan per Aplikasi -->
+    <section class="card">
+      <div class="card-header collapsible" data-toggle="sec-apps">
+        <div class="card-title-bar"><span class="title-accent"></span><span>Distribusi Penyimpanan per Aplikasi</span></div>
+        <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+      </div>
+      <div class="card-body" id="sec-apps">
+        <div class="app-grid" id="app-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Audit Keamanan Lintas 4 Aplikasi -->
+    <section class="card accent-indigo">
+      <div class="card-header collapsible" data-toggle="sec-audit">
+        <div class="card-title-bar"><span class="title-accent indigo"></span><span>Audit Keamanan &amp; Kepatuhan 4 Aplikasi</span></div>
+        <div style="display:flex;align-items:center;gap:6px;" class="no-collapse">
+          <span id="audit-status-badge" class="badge badge-ok">Memeriksa...</span>
+          <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+        </div>
+      </div>
+      <div class="card-body" id="sec-audit">
+        <div class="audit-layout">
+          <div class="score-box">
+            <div id="audit-score-circle" class="score-circle">—</div>
+            <div style="font-size:12px;font-weight:700;color:#0f172a;">Skor Keamanan DB</div>
+            <div id="audit-score-label" style="font-size:11px;color:#64748b;">Menunggu hasil audit...</div>
+          </div>
+          <div>
+            <div class="audit-grid" id="audit-metrics-grid"></div>
+            <div class="issue-list" id="audit-issues-list"></div>
+          </div>
+        </div>
+        <div id="audit-active-controls-wrap" class="hidden" style="margin-top:11px;padding-top:10px;border-top:1px solid #f1f5f9;">
+          <div style="font-size:11.2px;font-weight:700;color:#334155;margin-bottom:6px;">Rem Darurat / Pembatasan Aktif Saat Ini:</div>
+          <div id="audit-active-controls-list" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sakelar Rem Darurat (Degradasi Terukur - 6 App Codes Lengkap) -->
+    <section class="card">
+      <div class="card-header collapsible" data-toggle="sec-controls">
+        <div class="card-title-bar"><span class="title-accent"></span><span>Rem Darurat &amp; Pembatasan Fitur (Degradasi Terukur)</span></div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-collapse">
+          <button type="button" class="btn btn-sm btn-red-soft" id="btn-global-maint">Maintenance Global</button>
+          <button type="button" class="btn btn-sm btn-green" id="btn-reset-all-normal">Pulihkan Semua Normal</button>
+          <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+        </div>
+      </div>
+      <div class="card-body" id="sec-controls" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="callout">
+          <span data-icon="info"></span>
+          <div>Disimpan atomik melalui RPC <code>core_set_system_control</code> dan langsung tercatat di <code>core_maintenance_logs</code>. Sakelar berlabel <span class="flag-layer srv">Server + UI</span> ditegakkan langsung oleh kebijakan <strong>RESTRICTIVE RLS</strong> atau cron PostgreSQL sehingga tetap memblokir penyalahgunaan walau aplikasi dimodifikasi.</div>
+        </div>
+        <div class="ctrl-grid" id="controls-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Kill Switch Akun Darurat -->
+    <section class="card accent-red">
+      <div class="card-header collapsible" data-toggle="sec-revoke">
+        <div class="card-title-bar"><span class="title-accent red"></span><span>Kill Switch Akun Darurat (Cabut Akses Instan 4 Aplikasi)</span></div>
+        <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+      </div>
+      <div class="card-body" id="sec-revoke" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="callout warn">
+          <span data-icon="alert"></span>
+          <div>Gunakan fitur ini bila ada akun guru/siswa/petugas yang diduga bocor atau disalahgunakan. RPC <code>core_emergency_revoke_user</code> akan menonaktifkan akun di <code>core_akun</code>, seluruh role aktif di <code>core_user_roles</code>, serta <code>al_profiles</code> dalam satu langkah.</div>
+        </div>
+        <div class="search-bar">
+          <input id="revoke-search-input" class="input" placeholder="Cari nama, email, NIP, atau NIS akun aktif..." />
+          <button type="button" class="btn btn-sky" id="btn-revoke-search">
+            <span data-icon="search"></span><span>Cari Akun</span>
+          </button>
+        </div>
+        <div class="table-wrap" style="max-height:260px;border:1px solid #e2e8f0;border-radius:11px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nama &amp; Email</th>
+                <th>NIP / NIS</th>
+                <th>Jabatan</th>
+                <th>Status</th>
+                <th style="text-align:right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="revoke-accounts-body">
+              <tr><td colspan="5"><div class="empty-state">Klik <strong>Cari Akun</strong> atau ketik nama/email untuk memuat daftar akun aktif.</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Pemindai Base64 Foto & Logo (On-Demand) -->
+    <section class="card">
+      <div class="card-header collapsible" data-toggle="sec-base64">
+        <div class="card-title-bar"><span class="title-accent"></span><span>Pemindai Foto &amp; Logo Base64 (Deteksi Bloat Database)</span></div>
+        <div style="display:flex;align-items:center;gap:6px;" class="no-collapse">
+          <button type="button" class="btn btn-sm btn-blue" id="btn-scan-b64">
+            <span data-icon="search"></span><span>Pindai Sekarang</span>
+          </button>
+          <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+        </div>
+      </div>
+      <div class="card-body" id="sec-base64">
+        <div id="b64-result" class="callout">
+          <span data-icon="info"></span>
+          <div>Pemindaian dijalankan hanya saat Anda menekan <strong>Pindai Sekarang</strong> agar tidak membebani database. Memeriksa teks gambar <code>data:image/...</code> pada 8 kolom nyata: <code>al_jurnal_pelatih</code> (<code>foto1_url</code>, <code>foto2_url</code>), <code>al_laporan_pendampingan.foto_url</code>, <code>ekes_prestasi</code> (<code>bukti_url</code>, <code>link_sertifikat</code>, <code>link_awarding</code>), serta logo jumbo (&gt; 64 KB) di <code>ssc_app_settings.value</code> &amp; <code>sipena_settings.nilai</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Arsip & Pembersihan Aman (11 Whitelist Targets Lengkap) -->
+    <section class="card">
+      <div class="card-header collapsible" data-toggle="sec-purge">
+        <div class="card-title-bar"><span class="title-accent"></span><span>Arsip &amp; Pembersihan Data Lama (Export &rarr; Cek &rarr; Hapus)</span></div>
+        <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+      </div>
+      <div class="card-body" id="sec-purge" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="purge-layout">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="field-group">
+              <label class="field-label" for="purge-target">Pilih Tabel Operasional (11 Whitelist Aman)</label>
+              <select id="purge-target" class="select">
+                <option value="sipena_device_cooldowns_expired">sipena_device_cooldowns (Kadaluarsa) — Kunci Perangkat Selesai</option>
+                <option value="sipena_device_cooldowns">sipena_device_cooldowns — Semua Kunci Perangkat Lama</option>
+                <option value="sipena_absensi">sipena_absensi — Riwayat Presensi SIPENA9</option>
+                <option value="ssc_izin_pulang">ssc_izin_pulang — Log Izin Pulang Smart School Card</option>
+                <option value="ssc_izin_dispensasi">ssc_izin_dispensasi — Dispensasi Non-Aktif SSC</option>
+                <option value="ssc_perpus_kunjungan">ssc_perpus_kunjungan — Buku Tamu Perpustakaan SSC</option>
+                <option value="ssc_perpus_sirkulasi">ssc_perpus_sirkulasi — Peminjaman Sudah Kembali/Selesai SSC</option>
+                <option value="ssc_sholat_absen">ssc_sholat_absen — Riwayat Absensi Sholat SSC</option>
+                <option value="ssc_sholat_izin">ssc_sholat_izin — Riwayat Izin Sholat SSC</option>
+                <option value="ssc_uks_pelayanan">ssc_uks_pelayanan — Log Pelayanan UKS SSC</option>
+                <option value="core_maintenance_logs">core_maintenance_logs — Log Audit Pemeliharaan Lama</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="purge-before-date">Hapus data sebelum tanggal (minimal 31 hari lalu)</label>
+              <input id="purge-before-date" type="date" class="input" />
+            </div>
+            <div id="purge-target-note" class="callout"></div>
+            <div class="callout warn">
+              <span data-icon="alert"></span>
+              <div><strong>Catatan PostgreSQL:</strong> Setelah <code>DELETE</code>, ukuran file di disk biasanya tidak langsung mengecil karena ruang lama ditandai untuk dipakai ulang oleh <em>autovacuum</em>. Hindari menjalankan <code>VACUUM FULL</code> saat jam sekolah aktif karena mengunci tabel sementara.</div>
+            </div>
+            <label id="skip-export-wrap" class="flag-item hidden">
+              <input type="checkbox" id="chk-skip-cooldown-export" />
+              <span>Saya paham <code>sipena_device_cooldowns</code> adalah data cache sementara dan boleh dihapus tanpa arsip CSV.</span>
+            </label>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="step-box" id="step-1-box">
+              <div class="step-head">
+                <span><span class="step-num">1</span>Unduh Arsip CSV (Simpan ke Drive)</span>
+                <button type="button" class="btn btn-sm btn-blue" id="btn-step-export">
+                  <span data-icon="download"></span><span>Unduh CSV</span>
+                </button>
+              </div>
+              <div class="step-result" id="step-1-status">Belum diunduh untuk target &amp; tanggal ini.</div>
+            </div>
+
+            <div class="step-box" id="step-2-box">
+              <div class="step-head">
+                <span><span class="step-num">2</span>Simulasi Hitung (Dry Run)</span>
+                <button type="button" class="btn btn-sm btn-sky" id="btn-step-dryrun">
+                  <span data-icon="search"></span><span>Cek Jumlah</span>
+                </button>
+              </div>
+              <div class="step-result" id="step-2-status">Belum dicek. Aman dan tidak menghapus data.</div>
+            </div>
+
+            <div class="step-box" id="step-3-box">
+              <div class="step-head">
+                <span><span class="step-num">3</span>Hapus Data Arsip Permanen</span>
+                <button type="button" class="btn btn-sm btn-red" id="btn-step-purge" disabled>
+                  <span data-icon="trash"></span><span>Hapus Data</span>
+                </button>
+              </div>
+              <div class="step-result" id="step-3-status">Selesaikan Langkah 1 &amp; 2 terlebih dahulu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Top 15 Tabel Terbesar -->
+    <section class="card">
+      <div class="card-header collapsible" data-toggle="sec-tables">
+        <div class="card-title-bar"><span class="title-accent"></span><span>15 Tabel Terbesar di Database</span></div>
+        <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+      </div>
+      <div class="card-body" id="sec-tables" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Tabel</th>
+                <th>Aplikasi</th>
+                <th class="num">Total (MB)</th>
+                <th class="num">Indeks (MB)</th>
+                <th class="num">Est. Baris</th>
+                <th class="num">Dead Rows</th>
+                <th>Autovacuum</th>
+                <th>Autoanalyze</th>
+              </tr>
+            </thead>
+            <tbody id="top-tables-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Riwayat Pemeliharaan -->
+    <section class="card">
+      <div class="card-header collapsible" data-toggle="sec-logs">
+        <div class="card-title-bar"><span class="title-accent"></span><span>Riwayat Pemeliharaan, Rem Darurat &amp; Audit (30 Terbaru)</span></div>
+        <button type="button" class="chevron-btn" aria-label="Lipat bagian"><span data-icon="chevron"></span></button>
+      </div>
+      <div class="card-body" id="sec-logs" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Waktu (WIB)</th>
+                <th>Aksi</th>
+                <th>Target</th>
+                <th class="num">Baris</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="logs-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">@2026 SMAN 9 Surabaya &bull; Console Kesehatan Sistem &amp; Keamanan Terpusat</footer>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // 1. KONFIGURASI SSO SUPABASE PUSAT
+    //    Hanya gunakan Publishable / Anon Key publik (JANGAN service_role key!).
+    //    storageKey 'sman9_sso_auth_token' wajib identik dengan Portal & 4 app.
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      SUPABASE_URL: 'https://fknhtkvucpywesvjmcsp.supabase.co',
+      SUPABASE_ANON_KEY: 'sb_publishable_PlpoCtMRK1b0cZow7aqWgQ_okHNGUvB',
+      PORTAL_URL: './index.html',
+      STORAGE_KEY: 'sman9_sso_auth_token',
+      QUOTA_MB: 500
+    };
+
+    const LS_CONFIG = 'sman9_health_config_v1';
+    const LS_PORTAL_CONFIG = 'sman9_portal_runtime_config';
+    const LS_QUOTA = 'sman9_health_quota_mb_v1';
+
+    // Adapter penyimpanan aman untuk browser / iframe sandbox
+    const memStore = {};
+    const safeStorage = {
+      get: (k) => { try { return window.localStorage.getItem(k); } catch { return memStore[k] ?? null; } },
+      set: (k, v) => { memStore[k] = String(v); try { window.localStorage.setItem(k, String(v)); } catch { /* fallback */ } },
+      remove: (k) => { delete memStore[k]; try { window.localStorage.removeItem(k); } catch { /* fallback */ } }
+    };
+    const safeAuthAdapter = {
+      getItem: (k) => safeStorage.get(k),
+      setItem: (k, v) => safeStorage.set(k, v),
+      removeItem: (k) => safeStorage.remove(k)
+    };
+
+    // Metadata aplikasi selaras dengan constraint `core_system_controls` & `core_get_storage_health`
+    const APP_META = {
+      global:              { label: 'Global (Semua Aplikasi)', badge: 'badge-info' },
+      portal:              { label: 'Portal SSO (Core)',     badge: 'badge-neutral' },
+      sipena9:             { label: 'SIPENA9 (Presensi)',    badge: 'badge-info' },
+      'smart-school-card': { label: 'Smart School Card',     badge: 'badge-info' },
+      activitylog:         { label: 'ActivityLog',           badge: 'badge-info' },
+      ekesiswaan:          { label: 'e-Kesiswaan',           badge: 'badge-info' },
+      lainnya:             { label: 'Lainnya (Non-Prefix)',  badge: 'badge-neutral' }
+    };
+
+    const CONTROL_APPS = ['global', 'portal', 'sipena9', 'smart-school-card', 'activitylog', 'ekesiswaan'];
+
+    const MODE_OPTIONS = [
+      { value: 'normal',      label: 'Normal (Aktif Penuh)',          cls: 'badge-ok' },
+      { value: 'degraded',    label: 'Degraded (Fitur Berat Direm)',  cls: 'badge-info' },
+      { value: 'read_only',   label: 'Read-Only (Hanya Lihat)',       cls: 'badge-warn' },
+      { value: 'maintenance', label: 'Maintenance (Kunci Non-Admin)', cls: 'badge-crit' }
+    ];
+
+    // Daftar rem fitur spesifik beserta lapisan penegakannya (Server RLS/Cron vs UI)
+    const FEATURE_FLAGS = {
+      global: [
+        { key: 'disable_exports', label: 'Matikan ekspor massal di semua aplikasi', layer: 'ui' }
+      ],
+      portal: [
+        { key: 'pause_bulk_create_ui', label: 'Tutup sementara fitur Buat Akun Massal di Portal', layer: 'ui' }
+      ],
+      sipena9: [
+        { key: 'pause_wa_notif', label: 'Tunda notifikasi WA otomatis & cron MoonWA', layer: 'srv' },
+        { key: 'pause_checkin',  label: 'Bekukan check-in presensi GPS sementara', layer: 'srv' }
+      ],
+      'smart-school-card': [
+        { key: 'pause_izin_keluar',    label: 'Tutup input Izin Pulang & Dispensasi baru', layer: 'srv' },
+        { key: 'slow_display_polling', label: 'Perlambat refresh display masjid (60 dtk)', layer: 'ui' }
+      ],
+      activitylog: [
+        { key: 'block_base64_upload', label: 'Blokir simpan foto Base64 (wajib Google Drive)', layer: 'srv' },
+        { key: 'pause_gdocs_sync',    label: 'Tunda simpan arsip laporan Google Docs baru', layer: 'srv' }
+      ],
+      ekesiswaan: [
+        { key: 'pause_bulk_import',             label: 'Bekukan impor CSV massal sementara', layer: 'ui' },
+        { key: 'pause_student_submit_prestasi', label: 'Tutup ajuan prestasi mandiri siswa', layer: 'srv' },
+        { key: 'pause_rekom_generate',          label: 'Tunda pembuatan surat rekomendasi baru', layer: 'srv' }
+      ]
+    };
+
+    // 11 Target Whitelist Purge — 100% sinkron dengan `core_purge_operational_logs` di SQL pusat
+    const PURGE_META = {
+      sipena_device_cooldowns_expired: {
+        label: 'sipena_device_cooldowns (kadaluarsa)',
+        table: 'sipena_device_cooldowns',
+        dateCol: 'expires_at',
+        tieCol: 'device_id',
+        isTimestamptz: true,
+        isExpiredOnly: true,
+        defaultDaysAgo: 0,
+        allowSkipExport: true,
+        note: 'Menghapus hanya kunci perangkat yang masa aktifnya (<code>expires_at</code>) sudah lewat dari waktu sekarang. Aman dijalankan kapan saja.'
+      },
+      sipena_device_cooldowns: {
+        label: 'sipena_device_cooldowns',
+        table: 'sipena_device_cooldowns',
+        dateCol: 'expires_at',
+        tieCol: 'device_id',
+        isTimestamptz: true,
+        defaultDaysAgo: 35,
+        allowSkipExport: true,
+        note: 'Menghapus seluruh kunci perangkat dengan <code>expires_at</code> sebelum tanggal potong (minimal 31 hari lalu).'
+      },
+      sipena_absensi: {
+        label: 'sipena_absensi',
+        table: 'sipena_absensi',
+        dateCol: 'timestamp',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        note: 'Memakai kolom teks <code>timestamp</code> (format <code>YYYY-MM-DD HH:MM:SS</code>). Wajib arsip CSV ke Google Drive sebelum dihapus.'
+      },
+      ssc_izin_pulang: {
+        label: 'ssc_izin_pulang',
+        table: 'ssc_izin_pulang',
+        dateCol: 'tanggal',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        note: 'Memakai kolom teks <code>tanggal</code> (<code>YYYY-MM-DD</code>) pada log Izin Pulang Smart School Card.'
+      },
+      ssc_izin_dispensasi: {
+        label: 'ssc_izin_dispensasi (non-aktif)',
+        table: 'ssc_izin_dispensasi',
+        dateCol: 'tanggal',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        statusFilter: (row) => String(row.status ?? '').trim().toLowerCase() !== 'aktif',
+        note: '<strong>Pengaman otomatis:</strong> Baris berstatus <code>Aktif</code> dilindungi dan tidak akan ikut terhapus.'
+      },
+      ssc_perpus_kunjungan: {
+        label: 'ssc_perpus_kunjungan',
+        table: 'ssc_perpus_kunjungan',
+        dateCol: 'waktu',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        note: 'Memakai kolom teks <code>waktu</code> pada log buku tamu Perpustakaan Smart School Card.'
+      },
+      ssc_perpus_sirkulasi: {
+        label: 'ssc_perpus_sirkulasi (sudah kembali)',
+        table: 'ssc_perpus_sirkulasi',
+        dateCol: 'tanggal_pinjam',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        statusFilter: (row) => {
+          const st = String(row.status ?? '').toLowerCase();
+          return st.includes('kembali') || st.includes('selesai');
+        },
+        note: '<strong>Pengaman otomatis:</strong> Hanya memproses peminjaman berstatus mengandung <code>kembali</code> atau <code>selesai</code>; buku yang masih dipinjam tetap aman.'
+      },
+      ssc_sholat_absen: {
+        label: 'ssc_sholat_absen',
+        table: 'ssc_sholat_absen',
+        dateCol: 'tanggal',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        note: 'Memakai kolom teks <code>tanggal</code> pada riwayat tap Absensi Sholat Smart School Card.'
+      },
+      ssc_sholat_izin: {
+        label: 'ssc_sholat_izin',
+        table: 'ssc_sholat_izin',
+        dateCol: 'tanggal',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        note: 'Memakai kolom teks <code>tanggal</code> pada riwayat Izin Berhalangan Sholat.'
+      },
+      ssc_uks_pelayanan: {
+        label: 'ssc_uks_pelayanan',
+        table: 'ssc_uks_pelayanan',
+        dateCol: 'waktu',
+        tieCol: 'id',
+        isTextDate: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        note: 'Memakai kolom teks <code>waktu</code> pada log pelayanan Klinik UKS.'
+      },
+      core_maintenance_logs: {
+        label: 'core_maintenance_logs',
+        table: 'core_maintenance_logs',
+        dateCol: 'created_at',
+        tieCol: 'id',
+        isTimestamptz: true,
+        defaultDaysAgo: 180,
+        allowSkipExport: false,
+        note: 'Menghapus catatan audit pemeliharaan lama berdasarkan <code>created_at</code> (minimal 31 hari lalu).'
+      }
+    };
+
+    const ICONS = {
+      refresh:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
+      settings:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+      chevron:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+      external:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      info:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+      alert:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      shield:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      search:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      download:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      trash:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+      ban:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>',
+      check:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      x:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+    };
+    const ic = (name) => ICONS[name] || '';
+
+    // State aplikasi terpusat
+    const state = {
+      config: loadConfig(),
+      supabase: null,
+      user: null,
+      quotaMb: Math.max(50, Number(safeStorage.get(LS_QUOTA) || DEFAULT_CONFIG.QUOTA_MB) || 500),
+      health: null,
+      audit: null,
+      activity: null,
+      controls: {},
+      logs: [],
+      revokeAccounts: [],
+      purge: {
+        exportedKey: null,
+        exportedRows: 0,
+        dryRunKey: null,
+        dryRunCount: null
+      }
+    };
+
+    // =========================================================================
+    // 2. FUNGSI UTILITAS
+    // =========================================================================
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[m]);
+
+    function loadConfig() {
+      const cfg = { ...DEFAULT_CONFIG };
+      try {
+        // Prioritas 1: override Portal SSO (jika Super Admin pernah mengatur runtime config)
+        const portalRaw = JSON.parse(safeStorage.get(LS_PORTAL_CONFIG) || '{}');
+        if (portalRaw.supabaseUrl && String(portalRaw.supabaseUrl).startsWith('https://')) {
+          cfg.SUPABASE_URL = String(portalRaw.supabaseUrl).trim().replace(/\/+$/, '');
+        }
+        if (portalRaw.supabaseAnonKey) {
+          cfg.SUPABASE_ANON_KEY = String(portalRaw.supabaseAnonKey).trim();
+        }
+        // Prioritas 2: override lokal khusus halaman Kesehatan Sistem
+        const saved = JSON.parse(safeStorage.get(LS_CONFIG) || '{}');
+        if (saved.SUPABASE_URL && String(saved.SUPABASE_URL).startsWith('https://')) {
+          cfg.SUPABASE_URL = String(saved.SUPABASE_URL).trim().replace(/\/+$/, '');
+        }
+        if (saved.SUPABASE_ANON_KEY) {
+          cfg.SUPABASE_ANON_KEY = String(saved.SUPABASE_ANON_KEY).trim();
+        }
+        if (saved.PORTAL_URL) {
+          cfg.PORTAL_URL = String(saved.PORTAL_URL).trim();
+        }
+        // Prioritas 3: injeksi objek global bila disisipkan host
+        const injected = window.SMAN9_CONFIG || {};
+        if (injected.SUPABASE_URL && !saved.SUPABASE_URL) cfg.SUPABASE_URL = String(injected.SUPABASE_URL).trim();
+        if (injected.SUPABASE_ANON_KEY && !saved.SUPABASE_ANON_KEY) cfg.SUPABASE_ANON_KEY = String(injected.SUPABASE_ANON_KEY).trim();
+      } catch {
+        return { ...DEFAULT_CONFIG };
+      }
+      return cfg;
+    }
+
+    function showLoading(msg = 'Memproses...') {
+      const txt = document.getElementById('loading-text');
+      if (txt) txt.textContent = msg;
+      document.getElementById('loading-overlay').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loading-overlay').classList.add('hidden');
+    }
+    function toast(msg, type = 'info') {
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      document.getElementById('toast-stack').appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity .25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3800);
+    }
+
+    function fmtNum(n) { return Number(n || 0).toLocaleString('id-ID'); }
+    function fmtMb(n) {
+      return Number(n || 0).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtDateTime(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleString('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+      } catch { return String(iso); }
+    }
+    function isoDaysAgo(days) {
+      // Gunakan zona waktu WIB agar batas tanggal konsisten dengan server cron/SQL
+      const now = new Date();
+      now.setDate(now.getDate() - Number(days || 0));
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(now);
+      } catch {
+        return now.toISOString().slice(0, 10);
+      }
+    }
+
+    // Pengaman formula injection saat mengekspor CSV untuk Excel / Google Sheets
+    function csvCell(v) {
+      let s = v === null || v === undefined ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+    function downloadCsvFile(filename, headers, rows) {
+      const lines = [headers.map(csvCell).join(',')];
+      rows.forEach((r) => lines.push(headers.map((h) => csvCell(r[h])).join(',')));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function modeMeta(mode) {
+      return MODE_OPTIONS.find((m) => m.value === mode) || MODE_OPTIONS[0];
+    }
+
+    // Validasi path Portal & pengaman agar preview satu-file tidak error membuka "./index.html"
+    function sanitizePortalUrl(url) {
+      const s = String(url || '').trim();
+      if (!s || /^(javascript|data|vbscript):/i.test(s)) return './index.html';
+      return s;
+    }
+
+    function isRealDeployedPage() {
+      try {
+        const proto = window.location.protocol;
+        if (proto !== 'http:' && proto !== 'https:') return false;
+        if (window.self !== window.top) return false;
+        if (!window.location.origin || window.location.origin === 'null') return false;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function isRelativePortalUrl(url) {
+      return !/^https?:\/\//i.test(sanitizePortalUrl(url));
+    }
+
+    function getAbsolutePortalFallback() {
+      const raw = sanitizePortalUrl(state.config.PORTAL_URL);
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return 'https://kesiswaansman9sby-blip.github.io/portal/';
+    }
+
+    function openPortalPreviewNotice() {
+      const targetUrl = sanitizePortalUrl(state.config.PORTAL_URL);
+      const absUrl = getAbsolutePortalFallback();
+      openModal(
+        'Navigasi Portal SSO (Mode Preview)',
+        `<div class="callout warn">${ic('info')}<div>Canvas Preview hanya mendukung satu file HTML mandiri, sehingga tautan lokal <code>${esc(targetUrl)}</code> tidak dapat dibuka di sini.<br /><br />Saat file ini sudah diunggah sejajar dengan <code>portal/index.html</code> di GitHub Pages, tombol <strong>Portal SSO</strong> otomatis berpindah normal.</div></div>`,
+        `<button type="button" class="btn" data-close-modal>Tutup</button>
+         <a class="btn btn-blue" href="${esc(absUrl)}" target="_blank" rel="noopener noreferrer">${ic('external')}<span>Buka Portal (Tab Baru)</span></a>`
+      );
+    }
+
+    function navigateToPortal(e, customUrl) {
+      const targetUrl = sanitizePortalUrl(customUrl || state.config.PORTAL_URL);
+      const inPreview = !isRealDeployedPage();
+      const isRelative = isRelativePortalUrl(targetUrl);
+      if (inPreview && isRelative) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        openPortalPreviewNotice();
+        return;
+      }
+      if (inPreview && !isRelative) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      window.location.href = targetUrl;
+    }
+
+    function syncPortalAnchor(el, url) {
+      if (!el) return;
+      const targetUrl = sanitizePortalUrl(url || state.config.PORTAL_URL);
+      const inPreview = !isRealDeployedPage();
+      const isRelative = isRelativePortalUrl(targetUrl);
+      if (inPreview && isRelative) {
+        el.href = '#portal';
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+      } else if (inPreview && !isRelative) {
+        el.href = targetUrl;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      } else {
+        el.href = targetUrl;
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+      }
+    }
+
+    // =========================================================================
+    // 3. GATE & MODAL (ZERO alert()/confirm())
+    // =========================================================================
+    function showGate({ title, desc, isErr = false, buttons = [] }) {
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('gate-screen').classList.remove('hidden');
+      const iconEl = document.getElementById('gate-icon');
+      iconEl.className = 'gate-icon' + (isErr ? ' err' : '');
+      iconEl.innerHTML = ic(isErr ? 'alert' : 'shield');
+      document.getElementById('gate-title').textContent = title;
+      document.getElementById('gate-desc').textContent = desc;
+      const act = document.getElementById('gate-actions');
+      act.innerHTML = '';
+      buttons.forEach((b) => {
+        const el = b.href ? document.createElement('a') : document.createElement('button');
+        el.className = b.cls || 'btn btn-blue';
+        el.textContent = b.label;
+        if (b.href) {
+          syncPortalAnchor(el, b.href);
+          el.addEventListener('click', (e) => navigateToPortal(e, b.href));
+        } else {
+          el.type = 'button';
+          el.addEventListener('click', b.onClick);
+        }
+        act.appendChild(el);
+      });
+    }
+
+    function openModal(title, bodyHtml, footerHtml, isDanger = false) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header ${isDanger ? 'danger' : ''}">
+            <div class="modal-title">${esc(title)}</div>
+            <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">${ic('x')}</button>
+          </div>
+          <div class="modal-body">${bodyHtml}</div>
+          <div class="modal-footer">${footerHtml}</div>
+        </div>
+      `;
+      root.classList.remove('hidden');
+    }
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.innerHTML = '';
+    }
+
+    function openConnectionModal() {
+      openModal(
+        'Pengaturan Koneksi Supabase Pusat',
+        `<div class="callout warn">${ic('alert')}<div>Gunakan <strong>Publishable / Anon Key publik</strong> saja. Jangan memasukkan <code>service_role</code> key atau secret key ke halaman ini.</div></div>
+         <div class="field-group">
+           <label class="field-label" for="conn-url">Supabase Project URL</label>
+           <input id="conn-url" class="input" value="${esc(state.config.SUPABASE_URL)}" placeholder="https://fknhtkvucpywesvjmcsp.supabase.co" />
+         </div>
+         <div class="field-group">
+           <label class="field-label" for="conn-key">Supabase Publishable / Anon Key</label>
+           <textarea id="conn-key" class="input" style="height:74px;padding:8px 10px;resize:vertical;" placeholder="sb_publishable_... atau eyJhbGci...">${esc(state.config.SUPABASE_ANON_KEY)}</textarea>
+         </div>
+         <div class="field-group">
+           <label class="field-label" for="conn-portal">Path Portal SSO</label>
+           <input id="conn-portal" class="input" value="${esc(state.config.PORTAL_URL)}" placeholder="./index.html" />
+         </div>`,
+        `<button type="button" class="btn" id="btn-reset-conn">Reset Default</button>
+         <button type="button" class="btn" data-close-modal>Batal</button>
+         <button type="button" class="btn btn-blue" id="btn-save-conn">${ic('check')} Simpan &amp; Muat</button>`
+      );
+
+      document.getElementById('btn-reset-conn').addEventListener('click', () => {
+        safeStorage.remove(LS_CONFIG);
+        state.config = loadConfig();
+        closeModal();
+        toast('Koneksi dikembalikan ke konfigurasi bawaan.', 'info');
+        init();
+      });
+
+      document.getElementById('btn-save-conn').addEventListener('click', () => {
+        const url = document.getElementById('conn-url').value.trim().replace(/\/+$/, '');
+        const key = document.getElementById('conn-key').value.trim();
+        const portal = document.getElementById('conn-portal').value.trim() || './index.html';
+        if (!url || !key) { toast('URL dan Publishable/Anon Key wajib diisi.', 'warning'); return; }
+        if (!/^https:\/\//i.test(url)) { toast('URL Supabase harus diawali https://', 'warning'); return; }
+        if (/sb_secret_/i.test(key)) {
+          toast('Ditolak: terdeteksi secret/service key! Gunakan key publik (anon/publishable).', 'error');
+          return;
+        }
+        if (/^(javascript|data|vbscript):/i.test(portal)) {
+          toast('Path Portal SSO tidak valid.', 'warning');
+          return;
+        }
+        state.config.SUPABASE_URL = url;
+        state.config.SUPABASE_ANON_KEY = key;
+        state.config.PORTAL_URL = portal;
+        safeStorage.set(LS_CONFIG, JSON.stringify({
+          SUPABASE_URL: url,
+          SUPABASE_ANON_KEY: key,
+          PORTAL_URL: portal
+        }));
+        closeModal();
+        toast('Koneksi disimpan. Memverifikasi sesi SSO...', 'success');
+        init();
+      });
+    }
+
+    // =========================================================================
+    // 4. INISIALISASI & VERIFIKASI SUPER ADMIN
+    // =========================================================================
+    async function init() {
+      syncPortalAnchor(document.getElementById('btn-back-portal'), state.config.PORTAL_URL);
+      document.getElementById('quota-input').value = String(state.quotaMb);
+
+      const sharedClient = window.sman9Supabase || window.supabaseClient || null;
+      if (sharedClient) {
+        state.supabase = sharedClient;
+      } else {
+        if (!window.supabase) {
+          showGate({
+            title: 'Library Supabase Gagal Dimuat',
+            desc: 'Pastikan koneksi internet stabil untuk memuat @supabase/supabase-js.',
+            isErr: true,
+            buttons: [{ label: 'Muat Ulang', onClick: () => location.reload() }]
+          });
+          return;
+        }
+        if (!state.config.SUPABASE_URL || !state.config.SUPABASE_ANON_KEY) {
+          showGate({
+            title: 'Konfigurasi Key Diperlukan',
+            desc: 'Panel belum menemukan Publishable/Anon Key proyek Supabase pusat. Klik Atur Koneksi untuk memasukkannya.',
+            buttons: [
+              { label: 'Atur Koneksi', cls: 'btn btn-blue', onClick: openConnectionModal },
+              { label: 'Kembali ke Portal SSO', cls: 'btn', href: state.config.PORTAL_URL }
+            ]
+          });
+          return;
+        }
+        state.supabase = window.supabase.createClient(
+          state.config.SUPABASE_URL,
+          state.config.SUPABASE_ANON_KEY,
+          {
+            auth: {
+              storageKey: state.config.STORAGE_KEY,
+              storage: safeAuthAdapter,
+              persistSession: true,
+              autoRefreshToken: true,
+              detectSessionInUrl: true
+            }
+          }
+        );
+      }
+
+      showLoading('Memverifikasi akses Super Admin...');
+      try {
+        const { data: sessionData, error: sErr } = await state.supabase.auth.getSession();
+        if (sErr) throw sErr;
+        if (!sessionData?.session) {
+          hideLoading();
+          showGate({
+            title: 'Belum Masuk Sesi SSO',
+            desc: 'Silakan login terlebih dahulu melalui Portal SSO SMAN 9 Surabaya menggunakan akun Super Admin.',
+            buttons: [
+              { label: 'Ke Portal SSO', cls: 'btn btn-blue', href: state.config.PORTAL_URL },
+              { label: 'Atur Koneksi', cls: 'btn', onClick: openConnectionModal }
+            ]
+          });
+          return;
+        }
+        state.user = sessionData.session.user;
+
+        const { data: isSA, error: saErr } = await state.supabase.rpc('core_is_super_admin');
+        if (saErr) throw saErr;
+        if (isSA !== true) {
+          hideLoading();
+          showGate({
+            title: 'Akses Ditolak',
+            desc: `Akun ${state.user.email || ''} bukan Super Admin (all:admin). Panel Kesehatan Sistem & Keamanan hanya dapat diakses oleh Super Admin.`,
+            isErr: true,
+            buttons: [{ label: 'Kembali ke Portal SSO', cls: 'btn btn-blue', href: state.config.PORTAL_URL }]
+          });
+          return;
+        }
+
+        document.getElementById('admin-meta').textContent = `Super Admin: ${state.user.email || state.user.id}`;
+        document.getElementById('gate-screen').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+
+        initPurgeDefaults();
+        await loadAllData();
+      } catch (err) {
+        hideLoading();
+        showGate({
+          title: 'Gagal Memeriksa Koneksi',
+          desc: (err?.message || String(err)) + ' — Pastikan file skema_sql_terpusat_sman9_lengkap.sql sudah dijalankan penuh di SQL Editor Supabase.',
+          isErr: true,
+          buttons: [
+            { label: 'Coba Lagi', cls: 'btn btn-blue', onClick: () => init() },
+            { label: 'Atur Koneksi', cls: 'btn', onClick: openConnectionModal },
+            { label: 'Portal SSO', cls: 'btn', href: state.config.PORTAL_URL }
+          ]
+        });
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function loadAllData() {
+      showLoading('Membaca statistik DB, keamanan & kontrol...');
+      try {
+        const [healthRes, ctrlRes, logRes, auditRes, actRes] = await Promise.all([
+          state.supabase.rpc('core_get_storage_health', { p_quota_mb: state.quotaMb }),
+          state.supabase.from('core_system_controls').select('*'),
+          state.supabase.from('core_maintenance_logs').select('*').order('created_at', { ascending: false }).limit(30),
+          state.supabase.rpc('core_get_security_audit'),
+          state.supabase.rpc('core_get_activity_summary')
+        ]);
+
+        if (healthRes.error) throw new Error('RPC core_get_storage_health gagal: ' + healthRes.error.message);
+        if (ctrlRes.error) throw new Error('Tabel core_system_controls gagal dibaca: ' + ctrlRes.error.message);
+
+        state.health = healthRes.data;
+        state.audit = auditRes.error ? null : auditRes.data;
+        state.activity = actRes.error ? null : actRes.data;
+        state.logs = logRes.error ? [] : (logRes.data || []);
+
+        if (auditRes.error) toast('Audit keamanan tidak tersedia: ' + auditRes.error.message, 'warning');
+        if (actRes.error) toast('Ringkasan aktivitas tidak tersedia: ' + actRes.error.message, 'warning');
+
+        state.controls = {};
+        CONTROL_APPS.forEach((app) => {
+          state.controls[app] = {
+            app_code: app,
+            mode: 'normal',
+            disabled_features: app === 'activitylog' ? ['block_base64_upload'] : [],
+            banner_message: '',
+            updated_at: null
+          };
+        });
+        (ctrlRes.data || []).forEach((row) => {
+          state.controls[row.app_code] = {
+            ...row,
+            disabled_features: Array.isArray(row.disabled_features) ? row.disabled_features : []
+          };
+        });
+
+        renderAll();
+      } catch (err) {
+        toast(err?.message || 'Gagal memuat data kesehatan sistem.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDER SELURUH BAGIAN UI
+    // =========================================================================
+    function renderAll() {
+      renderHero();
+      renderActivitySummary();
+      renderAppCards();
+      renderSecurityAudit();
+      renderControls();
+      renderTopTables();
+      renderLogs();
+      syncPurgeUi();
+    }
+
+    function renderHero() {
+      const h = state.health;
+      if (!h) return;
+      const pct = Math.max(0, Number(h.usage_pct || 0));
+      const clampedPct = Math.min(100, pct);
+      const status = h.status || (pct >= 85 ? 'critical' : (pct >= 65 ? 'warning' : 'healthy'));
+
+      document.getElementById('hero-size').innerHTML = `${fmtMb(h.db_total_mb)} MB <small>/ ${fmtNum(h.quota_mb)} MB</small>`;
+      document.getElementById('stat-pct').textContent = `${pct.toLocaleString('id-ID', { maximumFractionDigits: 1 })}%`;
+
+      const secEl = document.getElementById('stat-sec-score');
+      if (state.audit && state.audit.security_score !== undefined) {
+        const sc = Number(state.audit.security_score);
+        secEl.textContent = `${sc}/100`;
+        secEl.style.color = sc >= 90 ? '#047857' : (sc >= 70 ? '#b45309' : '#b91c1c');
+      } else {
+        secEl.textContent = '—';
+        secEl.style.color = '#64748b';
+      }
+
+      const byApp = Array.isArray(h.by_app) ? h.by_app : [];
+      const totalRows = byApp.reduce((s, a) => s + Number(a.est_rows || 0), 0);
+      const totalDead = byApp.reduce((s, a) => s + Number(a.dead_rows || 0), 0);
+      document.getElementById('stat-rows').textContent = fmtNum(totalRows);
+      document.getElementById('stat-dead').textContent = fmtNum(totalDead);
+
+      const fill = document.getElementById('hero-progress-fill');
+      fill.style.width = `${clampedPct}%`;
+      fill.className = 'progress-fill' + (status === 'critical' ? ' critical' : (status === 'warning' ? ' warning' : ''));
+
+      const badge = document.getElementById('hero-status-badge');
+      const adv = document.getElementById('hero-advice');
+      if (status === 'critical') {
+        badge.className = 'badge badge-crit';
+        badge.textContent = 'Kritis (≥ 85%)';
+        adv.innerHTML = '<strong style="color:#b91c1c;">Tindakan segera:</strong> Aktifkan rem fitur berat / <em>Read-Only</em> pada aplikasi terbesar, pindai Base64, lalu arsip &amp; bersihkan log lama.';
+      } else if (status === 'warning') {
+        badge.className = 'badge badge-warn';
+        badge.textContent = 'Waspada (65–84%)';
+        adv.innerHTML = '<strong style="color:#b45309;">Rekomendasi:</strong> Jadwalkan arsip CSV ke Google Drive dan bersihkan log operasional lebih dari 1 semester lalu.';
+      } else {
+        badge.className = 'badge badge-ok';
+        badge.textContent = 'Normal (< 65%)';
+        adv.innerHTML = 'Kapasitas database dalam kondisi aman. Tetap pantau rutin setiap akhir bulan atau setelah periode presensi padat.';
+      }
+      document.getElementById('checked-at-label').textContent = `Diperiksa: ${fmtDateTime(h.checked_at)} WIB`;
+    }
+
+    function renderActivitySummary() {
+      const a = state.activity;
+      const dateBadge = document.getElementById('activity-date-badge');
+      const todayEl = document.getElementById('today-activity-grid');
+      const queueEl = document.getElementById('pending-queue-grid');
+
+      if (!a) {
+        dateBadge.textContent = 'Tidak tersedia';
+        todayEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:10px;">RPC <code>core_get_activity_summary</code> belum aktif.</div>';
+        queueEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:10px;">RPC <code>core_get_activity_summary</code> belum aktif.</div>';
+        return;
+      }
+
+      dateBadge.textContent = `WIB: ${a.date_wib || isoDaysAgo(0)}`;
+      const t = a.today || {};
+      const q = a.pending_queue || {};
+
+      const todayItems = [
+        { lbl: 'Presensi SIPENA9', val: t.sipena_absensi },
+        { lbl: 'Absen Sholat',     val: t.ssc_sholat_absen },
+        { lbl: 'Tamu Perpus',      val: t.ssc_perpus_kunjungan },
+        { lbl: 'Izin Pulang SSC',  val: t.ssc_izin_pulang },
+        { lbl: 'Layanan UKS',      val: t.ssc_uks_pelayanan }
+      ];
+      todayEl.innerHTML = todayItems.map((it) => `
+        <div class="kpi-mini"><span>${esc(it.lbl)}</span><strong>${fmtNum(it.val)}</strong></div>
+      `).join('');
+
+      const queueItems = [
+        { lbl: 'Prestasi e-Kesis.', val: q.ekes_prestasi },
+        { lbl: 'Izin Pulang SSC',   val: q.ssc_izin_pulang },
+        { lbl: 'Proker AL',         val: q.al_dokumen_proker },
+        { lbl: 'Jurnal Pelatih AL', val: q.al_jurnal_pelatih },
+        { lbl: 'Pendampingan AL',   val: q.al_laporan_pendampingan }
+      ];
+      queueEl.innerHTML = queueItems.map((it) => `
+        <div class="kpi-mini ${Number(it.val || 0) > 0 ? 'warn' : ''}"><span>${esc(it.lbl)}</span><strong>${fmtNum(it.val)}</strong></div>
+      `).join('');
+    }
+
+    function renderAppCards() {
+      const h = state.health;
+      const byApp = Array.isArray(h?.by_app) ? h.by_app : [];
+      const map = {};
+      byApp.forEach((a) => { map[a.app_code] = a; });
+      const totalDb = Math.max(0.01, Number(h?.db_total_mb || 0.01));
+
+      const order = ['sipena9', 'smart-school-card', 'activitylog', 'ekesiswaan', 'portal'];
+      if (map.lainnya && Number(map.lainnya.table_count || 0) > 0) order.push('lainnya');
+
+      document.getElementById('app-cards-grid').innerHTML = order.map((code) => {
+        const meta = APP_META[code] || { label: code };
+        const a = map[code] || { table_count: 0, total_mb: 0, est_rows: 0, dead_rows: 0 };
+        const share = Math.min(100, (Number(a.total_mb || 0) / totalDb) * 100);
+        const ctrl = state.controls[code];
+        const mm = ctrl ? modeMeta(ctrl.mode) : null;
+        const bloatWarn = Number(a.dead_rows || 0) > 1000 && Number(a.dead_rows || 0) > Number(a.est_rows || 0) * 0.2;
+
+        return `
+          <div class="app-card">
+            <div class="app-card-top">
+              <span class="app-card-name">${esc(meta.label)}</span>
+              ${mm ? `<span class="badge ${mm.cls}">${esc(ctrl.mode === 'normal' ? 'Normal' : ctrl.mode.replace('_', ' '))}</span>` : '<span class="badge badge-neutral">Ekstra</span>'}
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;">
+              <span style="font-size:19px;font-weight:800;color:#0369a1;">${fmtMb(a.total_mb)} <small style="font-size:11px;font-weight:600;color:#64748b;">MB</small></span>
+              <span style="font-size:11px;color:#64748b;font-weight:600;">${share.toFixed(1)}% dari DB</span>
+            </div>
+            <div class="app-card-bar"><div style="width:${share.toFixed(1)}%"></div></div>
+            <div class="app-meta-grid">
+              <div>Tabel: <strong>${fmtNum(a.table_count)}</strong></div>
+              <div>Baris: <strong>${fmtNum(a.est_rows)}</strong></div>
+              <div>Dead: <strong style="${bloatWarn ? 'color:#b45309;' : ''}">${fmtNum(a.dead_rows)}</strong></div>
+              <div>${bloatWarn ? '<span style="color:#b45309;font-weight:700;">Bloat cukup tinggi</span>' : '<span style="color:#047857;">Autovacuum OK</span>'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSecurityAudit() {
+      const a = state.audit;
+      const circle = document.getElementById('audit-score-circle');
+      const lbl = document.getElementById('audit-score-label');
+      const badge = document.getElementById('audit-status-badge');
+      const grid = document.getElementById('audit-metrics-grid');
+      const issuesEl = document.getElementById('audit-issues-list');
+      const ctrlWrap = document.getElementById('audit-active-controls-wrap');
+      const ctrlList = document.getElementById('audit-active-controls-list');
+
+      if (!a) {
+        circle.textContent = '—';
+        circle.className = 'score-circle warning';
+        lbl.textContent = 'RPC core_get_security_audit belum aktif.';
+        badge.className = 'badge badge-warn';
+        badge.textContent = 'Belum Aktif';
+        grid.innerHTML = '';
+        issuesEl.innerHTML = '';
+        ctrlWrap.classList.add('hidden');
+        return;
+      }
+
+      const sc = Number(a.security_score || 0);
+      const st = a.status || (sc >= 90 ? 'strong' : (sc >= 70 ? 'warning' : 'critical'));
+      circle.textContent = String(sc);
+      circle.className = 'score-circle' + (st === 'critical' ? ' critical' : (st === 'warning' ? ' warning' : ''));
+      lbl.textContent = `Diperiksa: ${fmtDateTime(a.checked_at)} WIB`;
+      badge.className = 'badge ' + (st === 'critical' ? 'badge-crit' : (st === 'warning' ? 'badge-warn' : 'badge-ok'));
+      badge.textContent = st === 'critical' ? 'Kritis' : (st === 'warning' ? 'Perlu Perhatian' : 'Kuat');
+
+      const cards = [
+        { lbl: 'Hak Tabel ke anon',     val: a.anon_table_grants,     cls: Number(a.anon_table_grants) > 0 ? 'bad' : '' },
+        { lbl: 'Tabel RLS Nonaktif',    val: a.rls_disabled_tables,   cls: Number(a.rls_disabled_tables) > 0 ? 'bad' : '' },
+        { lbl: 'Policy Tulis Terbuka',  val: a.open_write_policies,   cls: Number(a.open_write_policies) > 0 ? 'warn' : '' },
+        { lbl: 'Super Admin Aktif',     val: a.super_admin_count,     cls: '' },
+        { lbl: 'Akun Nonaktif',         val: a.inactive_accounts,     cls: '' },
+        { lbl: 'Auth Belum Dipetakan',  val: a.unmapped_auth_users,   cls: Number(a.unmapped_auth_users) > 0 ? 'warn' : '' },
+        { lbl: 'Kunci HP Aktif',        val: a.active_device_locks,   cls: '' },
+        { lbl: 'Kunci HP Kadaluarsa',   val: a.expired_device_locks,  cls: Number(a.expired_device_locks) > 50 ? 'warn' : '' },
+        { lbl: 'API Key WA Terisi',     val: a.wa_secrets_configured, cls: '' },
+        { lbl: 'Notif WA Hadir',        val: a.wa_hadir_toggle || 'Nonaktif', raw: true, cls: a.wa_hadir_toggle === 'Aktif' ? 'warn' : '' },
+        { lbl: 'Google Drive GAS',      val: a.gdrive_configured ? 'Aktif' : 'Belum', raw: true, cls: '' },
+        { lbl: 'Shared Token Drive',    val: a.gdrive_token_set ? 'Terpasang' : (a.gdrive_configured ? 'Kosong' : '—'), raw: true, cls: a.gdrive_configured && !a.gdrive_token_set ? 'warn' : '' }
+      ];
+      grid.innerHTML = cards.map((c) => `
+        <div class="audit-stat ${c.cls}">
+          <span class="lbl">${esc(c.lbl)}</span>
+          <span class="val">${c.raw ? esc(c.val) : fmtNum(c.val)}</span>
+        </div>
+      `).join('');
+
+      const issues = Array.isArray(a.issues) ? a.issues : [];
+      issuesEl.innerHTML = issues.length
+        ? issues.map((it) => `
+            <div class="issue-item ${esc(it.level || 'info')}">
+              <span class="badge ${it.level === 'critical' ? 'badge-crit' : (it.level === 'warning' ? 'badge-warn' : 'badge-info')}">${esc((it.level || 'info').toUpperCase())}</span>
+              <span>${esc(it.message || '')}</span>
+            </div>
+          `).join('')
+        : `<div class="callout ok">${ic('check')}<div><strong>Audit Bersih!</strong> Tidak ditemukan celah hak <code>anon</code>, RLS nonaktif, policy tulis terbuka, maupun masalah konfigurasi keamanan.</div></div>`;
+
+      const activeCtrls = Array.isArray(a.active_controls) ? a.active_controls : [];
+      if (activeCtrls.length) {
+        ctrlWrap.classList.remove('hidden');
+        ctrlList.innerHTML = activeCtrls.map((c) => {
+          const flags = Array.isArray(c.disabled_features) && c.disabled_features.length ? ` • [${c.disabled_features.join(', ')}]` : '';
+          return `<span class="badge ${c.mode === 'maintenance' ? 'badge-crit' : (c.mode === 'read_only' ? 'badge-warn' : 'badge-info')}">${esc(c.app_code)}: ${esc(c.mode)}${esc(flags)}</span>`;
+        }).join('');
+      } else {
+        ctrlWrap.classList.add('hidden');
+      }
+    }
+
+    function renderControls() {
+      document.getElementById('controls-grid').innerHTML = CONTROL_APPS.map((code) => {
+        const meta = APP_META[code];
+        const row = state.controls[code] || { mode: 'normal', disabled_features: [], banner_message: '' };
+        const mm = modeMeta(row.mode);
+        const cls = row.mode === 'maintenance' ? 'is-maint' : (row.mode === 'read_only' ? 'is-ro' : (row.mode === 'degraded' ? 'is-deg' : ''));
+        const flags = FEATURE_FLAGS[code] || [];
+        const activeFlags = new Set(row.disabled_features || []);
+
+        return `
+          <form class="ctrl-card ${cls}" data-ctrl-form="${esc(code)}">
+            <div class="ctrl-head">
+              <span class="ctrl-title">${esc(meta.label)}</span>
+              <span class="badge ${mm.cls}">${esc(mm.value.replace('_', ' ').toUpperCase())}</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Mode Operasi</label>
+              <select name="mode" class="select">
+                ${MODE_OPTIONS.map((o) => `<option value="${esc(o.value)}" ${row.mode === o.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Rem Fitur Spesifik</label>
+              <div class="flag-list">
+                ${flags.map((f) => `
+                  <label class="flag-item">
+                    <input type="checkbox" name="flag" value="${esc(f.key)}" ${activeFlags.has(f.key) ? 'checked' : ''} />
+                    <span class="flag-meta">
+                      <span>${esc(f.label)}</span>
+                      <span class="flag-layer ${f.layer === 'srv' ? 'srv' : 'ui'}">${f.layer === 'srv' ? 'Server + UI' : 'UI Guard'}</span>
+                    </span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Pesan Banner di Aplikasi (Opsional)</label>
+              <input name="banner_message" class="input" maxlength="240" value="${esc(row.banner_message || '')}" placeholder="Contoh: Sedang pemeliharaan rutin hingga pukul 18.00." />
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;">
+              <span style="font-size:10px;color:#64748b;">${row.updated_at ? `Update: ${fmtDateTime(row.updated_at)}` : 'Belum pernah diubah'}</span>
+              <button type="submit" class="btn btn-sm btn-blue">${ic('check')}<span>Simpan</span></button>
+            </div>
+          </form>
+        `;
+      }).join('');
+    }
+
+    function renderTopTables() {
+      const rows = Array.isArray(state.health?.top_tables) ? state.health.top_tables : [];
+      const body = document.getElementById('top-tables-body');
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="9"><div class="empty-state">Belum ada data statistik tabel.</div></td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map((t, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><code>${esc(t.table_name)}</code></td>
+          <td><span class="badge badge-info">${esc(APP_META[t.app_code]?.label || t.app_code)}</span></td>
+          <td class="num"><strong>${fmtMb(t.total_mb)}</strong></td>
+          <td class="num">${fmtMb(t.index_mb)}</td>
+          <td class="num">${fmtNum(t.est_rows)}</td>
+          <td class="num" style="${Number(t.dead_rows || 0) > 1000 ? 'color:#b45309;font-weight:700;' : ''}">${fmtNum(t.dead_rows)}</td>
+          <td style="white-space:nowrap;font-size:11px;color:#475569;">${t.last_autovacuum ? fmtDateTime(t.last_autovacuum) : '—'}</td>
+          <td style="white-space:nowrap;font-size:11px;color:#475569;">${t.last_autoanalyze ? fmtDateTime(t.last_autoanalyze) : '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderLogs() {
+      const body = document.getElementById('logs-body');
+      if (!state.logs.length) {
+        body.innerHTML = '<tr><td colspan="5"><div class="empty-state">Belum ada riwayat pemeliharaan atau perubahan kontrol.</div></td></tr>';
+        return;
+      }
+      body.innerHTML = state.logs.map((l) => `
+        <tr>
+          <td style="white-space:nowrap;font-size:11px;">${fmtDateTime(l.created_at)}</td>
+          <td><code>${esc(l.action)}</code></td>
+          <td>${esc(l.target_app)}</td>
+          <td class="num">${fmtNum(l.affected_rows)}</td>
+          <td>${esc(l.note || '—')}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. AKSI REM DARURAT (VIA RPC core_set_system_control)
+    // =========================================================================
+    async function saveControl(appCode, mode, disabledFeatures, bannerMessage, logNote = '') {
+      showLoading(`Menyimpan kontrol ${appCode}...`);
+      try {
+        const { error } = await state.supabase.rpc('core_set_system_control', {
+          p_app_code: appCode,
+          p_mode: mode,
+          p_disabled_features: disabledFeatures,
+          p_banner_message: bannerMessage,
+          p_note: logNote || `Fitur direm: ${disabledFeatures.length ? disabledFeatures.join(', ') : '-'}`
+        });
+        if (error) throw error;
+        toast(`Kontrol ${APP_META[appCode]?.label || appCode} disimpan (${mode}).`, 'success');
+        await loadAllData();
+      } catch (err) {
+        toast(err?.message || 'Gagal menyimpan kontrol.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function setAllNormal() {
+      showLoading('Memulihkan semua aplikasi ke mode normal...');
+      try {
+        for (const code of CONTROL_APPS) {
+          const flags = code === 'activitylog' ? ['block_base64_upload'] : [];
+          const { error } = await state.supabase.rpc('core_set_system_control', {
+            p_app_code: code,
+            p_mode: 'normal',
+            p_disabled_features: flags,
+            p_banner_message: '',
+            p_note: code === 'activitylog'
+              ? 'Reset semua normal (block_base64_upload tetap aktif)'
+              : 'Reset semua normal'
+          });
+          if (error) throw error;
+        }
+        toast('Seluruh 6 kontrol aplikasi dipulihkan ke mode normal.', 'success');
+        await loadAllData();
+      } catch (err) {
+        toast(err?.message || 'Gagal memulihkan kontrol.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    // =========================================================================
+    // 7. KILL SWITCH AKUN DARURAT (`core_emergency_revoke_user`)
+    // =========================================================================
+    async function searchRevokeAccounts() {
+      const q = document.getElementById('revoke-search-input').value.trim().replace(/[%,()"]/g, '');
+      const body = document.getElementById('revoke-accounts-body');
+      showLoading('Mencari akun...');
+      try {
+        let query = state.supabase
+          .from('core_akun')
+          .select('id, email, nama, nip, nis, jabatan, is_active')
+          .order('is_active', { ascending: false })
+          .order('nama', { ascending: true })
+          .limit(40);
+        if (q) {
+          query = query.or(`nama.ilike.%${q}%,email.ilike.%${q}%,nip.ilike.%${q}%,nis.ilike.%${q}%`);
+        }
+        const { data, error } = await query;
+        if (error) throw error;
+        state.revokeAccounts = data || [];
+        if (!state.revokeAccounts.length) {
+          body.innerHTML = '<tr><td colspan="5"><div class="empty-state">Tidak ada akun yang cocok.</div></td></tr>';
+          return;
+        }
+        body.innerHTML = state.revokeAccounts.map((a) => {
+          const isSelf = a.id === state.user?.id;
+          return `
+            <tr>
+              <td><strong>${esc(a.nama || '-')}</strong><div style="font-size:10.5px;color:#64748b;">${esc(a.email || '-')}</div></td>
+              <td>${esc(a.nip || a.nis || '—')}</td>
+              <td>${esc(a.jabatan || '—')}</td>
+              <td>${a.is_active !== false ? '<span class="badge badge-ok">Aktif</span>' : '<span class="badge badge-crit">Nonaktif</span>'}</td>
+              <td style="text-align:right;white-space:nowrap;">
+                ${isSelf
+                  ? '<span class="badge badge-info">Akun Anda</span>'
+                  : (a.is_active !== false
+                    ? `<button type="button" class="btn btn-xs btn-red" data-revoke-uid="${esc(a.id)}">${ic('ban')}<span>Cabut Akses</span></button>`
+                    : '<span style="font-size:10.5px;color:#94a3b8;">Sudah nonaktif</span>')}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        body.innerHTML = `<tr><td colspan="5"><div class="empty-state" style="color:#b91c1c;">${esc(err?.message || err)}</div></td></tr>`;
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function openRevokeConfirmModal(account) {
+      openModal(
+        'Kill Switch: Cabut Akses Akun?',
+        `<div class="callout err">${ic('alert')}<div>Akun <strong>${esc(account.nama || account.email)}</strong> (<code>${esc(account.email)}</code>) akan langsung dinonaktifkan di <code>core_akun</code>, seluruh role di <code>core_user_roles</code>, dan <code>al_profiles</code>.</div></div>
+         <div class="field-group">
+           <label class="field-label" for="revoke-reason-input">Alasan Pencabutan (dicatat di log audit)</label>
+           <input id="revoke-reason-input" class="input" placeholder="Contoh: Dugaan kebocoran password / aktivitas mencurigakan" />
+         </div>
+         <div class="field-group">
+           <label class="field-label" for="confirm-revoke-input">Ketik <code>CABUT</code> untuk melanjutkan</label>
+           <input id="confirm-revoke-input" class="input" autocomplete="off" placeholder="CABUT" />
+         </div>`,
+        `<button type="button" class="btn" data-close-modal>Batal</button>
+         <button type="button" class="btn btn-red" id="btn-exec-revoke" disabled>${ic('ban')} Cabut Akses Sekarang</button>`,
+        true
+      );
+
+      const inp = document.getElementById('confirm-revoke-input');
+      const btn = document.getElementById('btn-exec-revoke');
+      inp.addEventListener('input', () => { btn.disabled = inp.value.trim() !== 'CABUT'; });
+      btn.addEventListener('click', async () => {
+        const reason = document.getElementById('revoke-reason-input').value.trim();
+        closeModal();
+        showLoading(`Mencabut akses ${account.email}...`);
+        try {
+          const { data, error } = await state.supabase.rpc('core_emergency_revoke_user', {
+            p_user_id: account.id,
+            p_reason: reason
+          });
+          if (error) throw error;
+          toast(`Akses ${data?.email || account.email} dicabut (${data?.roles_deactivated || 0} role dinonaktifkan).`, 'success');
+          await Promise.all([loadAllData(), searchRevokeAccounts()]);
+        } catch (err) {
+          toast(err?.message || 'Gagal mencabut akses akun.', 'error');
+        } finally {
+          hideLoading();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. PEMINDAI BASE64 ON-DEMAND (`core_scan_base64_bloat`)
+    // =========================================================================
+    async function runBase64Scan() {
+      const box = document.getElementById('b64-result');
+      showLoading('Memindai 8 kolom foto & logo dari Base64...');
+      try {
+        const { data, error } = await state.supabase.rpc('core_scan_base64_bloat');
+        if (error) throw error;
+        const findings = Array.isArray(data?.findings) ? data.findings : [];
+        if (!findings.length) {
+          box.className = 'callout ok';
+          box.innerHTML = `${ic('check')}<div><strong>Bersih!</strong> Tidak ditemukan teks gambar Base64 (<code>data:image/...</code>) yang membebani database pada seluruh 8 kolom yang dipindai (dipindai ${fmtDateTime(data?.scanned_at)} WIB).</div>`;
+          toast('Tidak ada bloat foto/logo Base64.', 'success');
+          return;
+        }
+        const totalMb = findings.reduce((s, f) => s + Number(f.est_mb || 0), 0);
+        box.className = 'callout err';
+        box.innerHTML = `${ic('alert')}<div style="width:100%;">
+          <strong>Ditemukan Base64 (~${fmtMb(totalMb)} MB):</strong> Pastikan rem <code>block_base64_upload</code> aktif di ActivityLog, lalu ganti berkas terkait menggunakan URL Google Drive / link eksternal.<br/>
+          <ul style="margin:6px 0 0 18px;padding:0;font-size:11.3px;">
+            ${findings.map((f) => `<li><code>${esc(f.table_name)}.${esc(f.column_name)}</code> — <strong>${fmtNum(f.base64_rows)}</strong> baris (~${fmtMb(f.est_mb)} MB)</li>`).join('')}
+          </ul>
+        </div>`;
+        toast(`Terdeteksi ${findings.length} kolom berisi Base64.`, 'warning');
+      } catch (err) {
+        box.className = 'callout err';
+        box.innerHTML = `${ic('alert')}<div>Gagal memindai: ${esc(err?.message || err)}</div>`;
+      } finally {
+        hideLoading();
+      }
+    }
+
+    // =========================================================================
+    // 9. ARSIP CSV -> DRY RUN -> PURGE (11 TARGET LENGKAP, PRESISI KOLOM SQL)
+    // =========================================================================
+    function getPurgeKey() {
+      const target = document.getElementById('purge-target').value;
+      const beforeDate = document.getElementById('purge-before-date').value;
+      return { target, beforeDate, key: `${target}|${beforeDate}` };
+    }
+
+    function initPurgeDefaults() {
+      const dateEl = document.getElementById('purge-before-date');
+      dateEl.max = isoDaysAgo(31);
+      applyTargetDefaultDate();
+    }
+
+    function applyTargetDefaultDate() {
+      const target = document.getElementById('purge-target').value;
+      const meta = PURGE_META[target];
+      const dateEl = document.getElementById('purge-before-date');
+      dateEl.disabled = Boolean(meta.isExpiredOnly);
+      dateEl.value = meta.isExpiredOnly ? isoDaysAgo(0) : isoDaysAgo(meta.defaultDaysAgo || 180);
+      document.getElementById('chk-skip-cooldown-export').checked = false;
+      document.getElementById('skip-export-wrap').classList.toggle('hidden', !meta.allowSkipExport);
+      document.getElementById('purge-target-note').innerHTML = `${ic('info')}<div>${meta.note || ''}</div>`;
+      state.purge = { exportedKey: null, exportedRows: 0, dryRunKey: null, dryRunCount: null };
+      syncPurgeUi();
+    }
+
+    function syncPurgeUi() {
+      const { target, beforeDate, key } = getPurgeKey();
+      const meta = PURGE_META[target];
+      const skipOk = meta.allowSkipExport && document.getElementById('chk-skip-cooldown-export').checked;
+      const step1Done = state.purge.exportedKey === key || skipOk;
+      const step2Done = state.purge.dryRunKey === key && state.purge.dryRunCount !== null;
+
+      document.getElementById('step-1-box').classList.toggle('done', step1Done);
+      document.getElementById('step-2-box').classList.toggle('done', step2Done);
+
+      document.getElementById('step-1-status').textContent = state.purge.exportedKey === key
+        ? `Arsip CSV terunduh (${fmtNum(state.purge.exportedRows)} baris). Simpan file ke Google Drive.`
+        : (skipOk ? 'Dilewati (data cache sementara).' : 'Belum diunduh untuk target & tanggal ini.');
+
+      document.getElementById('step-2-status').textContent = step2Done
+        ? (meta.isExpiredOnly
+          ? `Hasil simulasi: ${fmtNum(state.purge.dryRunCount)} kunci perangkat kadaluarsa siap dibersihkan.`
+          : `Hasil simulasi: ${fmtNum(state.purge.dryRunCount)} baris akan dihapus (sebelum ${beforeDate}).`)
+        : 'Belum dicek. Aman dan tidak menghapus data.';
+
+      const purgeBtn = document.getElementById('btn-step-purge');
+      const canPurge = step1Done && step2Done && Number(state.purge.dryRunCount) > 0;
+      purgeBtn.disabled = !canPurge;
+      document.getElementById('step-3-status').textContent = canPurge
+        ? `Siap menghapus ${fmtNum(state.purge.dryRunCount)} baris. Konfirmasi ketik HAPUS akan diminta.`
+        : (step2Done && Number(state.purge.dryRunCount) === 0
+          ? 'Tidak ada data untuk dihapus pada rentang ini.'
+          : 'Selesaikan Langkah 1 & 2 terlebih dahulu.');
+    }
+
+    async function exportArchiveCsv() {
+      const { target, beforeDate, key } = getPurgeKey();
+      const meta = PURGE_META[target];
+      if (!meta.isExpiredOnly) {
+        if (!beforeDate) { toast('Pilih batas tanggal terlebih dahulu.', 'warning'); return; }
+        if (beforeDate >= isoDaysAgo(30)) {
+          toast('Batas tanggal terlalu dekat. Minimal 31 hari sebelum hari ini.', 'warning');
+          return;
+        }
+      }
+
+      const cutoffVal = meta.isExpiredOnly
+        ? new Date().toISOString()
+        : (meta.isTimestamptz ? `${beforeDate}T00:00:00+07:00` : beforeDate);
+      const pageSize = 1000;
+      let offset = 0;
+      let allRows = [];
+
+      showLoading(`Menarik arsip ${meta.label}...`);
+      try {
+        while (true) {
+          let q = state.supabase.from(meta.table).select('*');
+          if (meta.isExpiredOnly) {
+            q = q.lte(meta.dateCol, cutoffVal);
+          } else if (meta.isTimestamptz) {
+            q = q.lt(meta.dateCol, cutoffVal);
+          } else {
+            // Kolom teks YYYY-MM-DD: abaikan string kosong/'-' lalu cocokkan batas < beforeDate
+            q = q.gte(meta.dateCol, '1900-01-01').lt(meta.dateCol, cutoffVal);
+          }
+
+          const { data, error } = await q
+            .order(meta.dateCol, { ascending: true })
+            .order(meta.tieCol, { ascending: true })
+            .range(offset, offset + pageSize - 1);
+          if (error) throw error;
+
+          const chunk = data || [];
+          const matchedChunk = chunk.filter((row) => {
+            if (meta.isTextDate) {
+              const head = String(row[meta.dateCol] ?? '').slice(0, 10);
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(head) || head >= beforeDate) return false;
+            }
+            if (typeof meta.statusFilter === 'function' && !meta.statusFilter(row)) return false;
+            return true;
+          });
+
+          allRows = allRows.concat(matchedChunk);
+          document.getElementById('loading-text').textContent = `Menarik arsip ${meta.table}: ${fmtNum(allRows.length)} baris...`;
+          if (chunk.length < pageSize) break;
+          offset += pageSize;
+          if (offset >= 50000) {
+            toast('Dibatasi 50.000 baris pemindaian per unduhan agar browser tetap stabil. Majukan tanggal untuk batch berikutnya.', 'warning');
+            break;
+          }
+        }
+
+        if (!allRows.length) {
+          state.purge.exportedKey = key;
+          state.purge.exportedRows = 0;
+          toast(`Tidak ada baris di ${meta.label} pada rentang ini.`, 'info');
+        } else {
+          const headers = Object.keys(allRows[0]);
+          const filename = `arsip_${target}_${meta.isExpiredOnly ? 'kadaluarsa_' + isoDaysAgo(0) : 'sebelum_' + beforeDate}.csv`;
+          downloadCsvFile(filename, headers, allRows);
+          state.purge.exportedKey = key;
+          state.purge.exportedRows = allRows.length;
+          toast(`CSV ${filename} (${fmtNum(allRows.length)} baris) berhasil diunduh.`, 'success');
+        }
+        syncPurgeUi();
+      } catch (err) {
+        toast(err?.message || 'Gagal mengunduh arsip CSV.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function runDryRunPurge() {
+      const { target, beforeDate, key } = getPurgeKey();
+      const meta = PURGE_META[target];
+      if (!meta.isExpiredOnly) {
+        if (!beforeDate) { toast('Pilih batas tanggal terlebih dahulu.', 'warning'); return; }
+        if (beforeDate >= isoDaysAgo(30)) {
+          toast('Batas tanggal terlalu dekat. Minimal 31 hari sebelum hari ini.', 'warning');
+          return;
+        }
+      }
+      showLoading('Menjalankan simulasi hitung (dry run)...');
+      try {
+        const { data, error } = await state.supabase.rpc('core_purge_operational_logs', {
+          p_target: target,
+          p_before_date: meta.isExpiredOnly ? isoDaysAgo(31) : beforeDate,
+          p_dry_run: true
+        });
+        if (error) throw error;
+        state.purge.dryRunKey = key;
+        state.purge.dryRunCount = Number(data?.affected_rows || 0);
+        syncPurgeUi();
+        toast(`Simulasi selesai: ${fmtNum(state.purge.dryRunCount)} baris cocok.`, 'info');
+      } catch (err) {
+        toast(err?.message || 'Simulasi hitung gagal.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function openConfirmPurgeModal() {
+      const { target, beforeDate } = getPurgeKey();
+      const meta = PURGE_META[target];
+      const count = Number(state.purge.dryRunCount || 0);
+      const scopeDesc = meta.isExpiredOnly
+        ? 'yang sudah kadaluarsa (<code>expires_at &lt;= now()</code>)'
+        : `dengan tanggal sebelum <strong>${esc(beforeDate)}</strong>`;
+
+      openModal(
+        'Konfirmasi Hapus Data Arsip',
+        `<div class="callout err">${ic('alert')}<div>Anda akan menghapus permanen <strong>${fmtNum(count)} baris</strong> dari tabel <code>${esc(meta.table)}</code> ${scopeDesc}. Tindakan ini tidak dapat dibatalkan.</div></div>
+         <div class="field-group">
+           <label class="field-label" for="confirm-hapus-input">Ketik <code>HAPUS</code> untuk melanjutkan</label>
+           <input id="confirm-hapus-input" class="input" autocomplete="off" placeholder="HAPUS" />
+         </div>`,
+        `<button type="button" class="btn" data-close-modal>Batal</button>
+         <button type="button" class="btn btn-red" id="btn-exec-purge" disabled>${ic('trash')} Hapus Permanen</button>`,
+        true
+      );
+
+      const inp = document.getElementById('confirm-hapus-input');
+      const btn = document.getElementById('btn-exec-purge');
+      inp.addEventListener('input', () => { btn.disabled = inp.value.trim() !== 'HAPUS'; });
+      btn.addEventListener('click', async () => {
+        closeModal();
+        showLoading(`Menghapus ${fmtNum(count)} baris dari ${meta.table}...`);
+        try {
+          const { data, error } = await state.supabase.rpc('core_purge_operational_logs', {
+            p_target: target,
+            p_before_date: meta.isExpiredOnly ? isoDaysAgo(31) : beforeDate,
+            p_dry_run: false
+          });
+          if (error) throw error;
+          const deleted = Number(data?.affected_rows || 0);
+          toast(`Berhasil menghapus ${fmtNum(deleted)} baris dari ${meta.table}.`, 'success');
+          state.purge = { exportedKey: null, exportedRows: 0, dryRunKey: null, dryRunCount: null };
+          await loadAllData();
+        } catch (err) {
+          toast(err?.message || 'Gagal menghapus data arsip.', 'error');
+        } finally {
+          hideLoading();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS GLOBAL
+    // =========================================================================
+    document.querySelectorAll('[data-icon]').forEach((el) => { el.innerHTML = ic(el.dataset.icon); });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close-modal]') || e.target.id === 'modal-root') {
+        closeModal();
+        return;
+      }
+
+      const revokeBtn = e.target.closest('[data-revoke-uid]');
+      if (revokeBtn) {
+        const acc = state.revokeAccounts.find((a) => a.id === revokeBtn.dataset.revokeUid);
+        if (acc) openRevokeConfirmModal(acc);
+        return;
+      }
+
+      if (e.target.closest('.no-collapse') && !e.target.closest('.chevron-btn')) return;
+      const head = e.target.closest('.card-header.collapsible');
+      if (head && head.dataset.toggle) {
+        const body = document.getElementById(head.dataset.toggle);
+        const btn = head.querySelector('.chevron-btn');
+        if (body) {
+          const closed = body.classList.toggle('collapsed');
+          if (btn) btn.classList.toggle('closed', closed);
+        }
+      }
+    });
+
+    document.addEventListener('submit', async (e) => {
+      const form = e.target.closest('[data-ctrl-form]');
+      if (!form) return;
+      e.preventDefault();
+      const appCode = form.dataset.ctrlForm;
+      const fd = new FormData(form);
+      const mode = String(fd.get('mode') || 'normal');
+      const disabledFeatures = Array.from(form.querySelectorAll('input[name="flag"]:checked')).map((el) => el.value);
+      const bannerMessage = String(fd.get('banner_message') || '').trim();
+      await saveControl(appCode, mode, disabledFeatures, bannerMessage);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('modal-root').classList.contains('hidden')) closeModal();
+    });
+
+    document.getElementById('btn-refresh').addEventListener('click', loadAllData);
+    document.getElementById('btn-conn').addEventListener('click', openConnectionModal);
+    document.getElementById('btn-back-portal').addEventListener('click', (e) => navigateToPortal(e));
+    document.getElementById('quota-input').addEventListener('change', (e) => {
+      const val = Math.max(50, Number(e.target.value || 500));
+      e.target.value = String(val);
+      state.quotaMb = val;
+      safeStorage.set(LS_QUOTA, String(val));
+      loadAllData();
+    });
+
+    document.getElementById('btn-global-maint').addEventListener('click', () => {
+      openModal(
+        'Aktifkan Maintenance Global?',
+        `<div class="callout err">${ic('alert')}<div>Seluruh pengguna non-Super Admin di <strong>4 aplikasi</strong> akan ditahan di server (<em>RESTRICTIVE RLS</em>) dan cron WA otomatis dihentikan hingga Anda memulihkannya.</div></div>
+         <div class="field-group">
+           <label class="field-label" for="maint-msg">Pesan di layar pemeliharaan</label>
+           <input id="maint-msg" class="input" value="Sistem sedang dalam pemeliharaan keamanan &amp; database oleh Admin. Silakan coba beberapa saat lagi." />
+         </div>`,
+        `<button type="button" class="btn" data-close-modal>Batal</button>
+         <button type="button" class="btn btn-red" id="btn-do-global-maint">Aktifkan Maintenance</button>`,
+        true
+      );
+      document.getElementById('btn-do-global-maint').addEventListener('click', async () => {
+        const msg = document.getElementById('maint-msg').value.trim();
+        closeModal();
+        const prevFlags = state.controls.global?.disabled_features || [];
+        await saveControl('global', 'maintenance', prevFlags, msg, 'Aktivasi cepat Maintenance Global');
+      });
+    });
+
+    document.getElementById('btn-reset-all-normal').addEventListener('click', () => {
+      openModal(
+        'Pulihkan Semua Aplikasi ke Normal?',
+        `<p style="margin:0;line-height:1.55;color:#334155;">Mode seluruh kontrol (Global, Portal, SIPENA9, Smart School Card, ActivityLog, e-Kesiswaan) akan dikembalikan ke <strong>normal</strong> dan banner dikosongkan. Pengaman <code>block_base64_upload</code> pada ActivityLog tetap aktif.</p>`,
+        `<button type="button" class="btn" data-close-modal>Batal</button>
+         <button type="button" class="btn btn-green" id="btn-do-reset-normal">${ic('check')} Pulihkan Sekarang</button>`
+      );
+      document.getElementById('btn-do-reset-normal').addEventListener('click', async () => {
+        closeModal();
+        await setAllNormal();
+      });
+    });
+
+    document.getElementById('btn-revoke-search').addEventListener('click', searchRevokeAccounts);
+    document.getElementById('revoke-search-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); searchRevokeAccounts(); }
+    });
+
+    document.getElementById('btn-scan-b64').addEventListener('click', runBase64Scan);
+    document.getElementById('purge-target').addEventListener('change', applyTargetDefaultDate);
+    document.getElementById('purge-before-date').addEventListener('change', () => {
+      state.purge = { exportedKey: null, exportedRows: 0, dryRunKey: null, dryRunCount: null };
+      syncPurgeUi();
+    });
+    document.getElementById('chk-skip-cooldown-export').addEventListener('change', syncPurgeUi);
+    document.getElementById('btn-step-export').addEventListener('click', exportArchiveCsv);
+    document.getElementById('btn-step-dryrun').addEventListener('click', runDryRunPurge);
+    document.getElementById('btn-step-purge').addEventListener('click', openConfirmPurgeModal);
+
+    init();
+  })();
+  </script>
+</body>
+</html>
