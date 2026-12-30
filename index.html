@@ -2578,7 +2578,7 @@
           <div class="form-grid-2">
             <div class="field"><label for="cfgAppEkes">Path e-Kesiswaan</label><input id="cfgAppEkes" class="input" placeholder="../e-kesiswaan/" /></div>
             <div class="field"><label for="cfgAppSipena">Path SIPENA9</label><input id="cfgAppSipena" class="input" placeholder="../sipena9/" /></div>
-            <div class="field"><label for="cfgAppSsc">Path Smart School Card</label><input id="cfgAppSsc" class="input" placeholder="../smartschoolcard/" /></div>
+            <div class="field"><label for="cfgAppSsc">Path Smart School Card</label><input id="cfgAppSsc" class="input" placeholder="../smart-school-card/" /></div>
             <div class="field"><label for="cfgAppAl">Path ActivityLog</label><input id="cfgAppAl" class="input" placeholder="../activitylog/" /></div>
           </div>
           <div class="modal-footer" style="justify-content:space-between;">
@@ -3137,7 +3137,7 @@
       apps: {
         ekes: '../e-kesiswaan/',
         sipena: '../sipena9/',
-        ssc: '../smartschoolcard/',
+        ssc: '../smart-school-card/',
         al: '../activitylog/'
       }
     };
@@ -5621,7 +5621,7 @@
       document.getElementById('cfgLogoUrl').value = state.config.logoUrl || DEFAULT_CONFIG.logoUrl;
       document.getElementById('cfgAppEkes').value = state.config.apps.ekes || '../e-kesiswaan/';
       document.getElementById('cfgAppSipena').value = state.config.apps.sipena || '../sipena9/';
-      document.getElementById('cfgAppSsc').value = state.config.apps.ssc || '../smartschoolcard/';
+      document.getElementById('cfgAppSsc').value = state.config.apps.ssc || '../smart-school-card/';
       document.getElementById('cfgAppAl').value = state.config.apps.al || '../activitylog/';
       openModal('configModal');
     }
@@ -5639,7 +5639,7 @@
         apps: {
           ekes: document.getElementById('cfgAppEkes').value.trim() || '../e-kesiswaan/',
           sipena: document.getElementById('cfgAppSipena').value.trim() || '../sipena9/',
-          ssc: document.getElementById('cfgAppSsc').value.trim() || '../smartschoolcard/',
+          ssc: document.getElementById('cfgAppSsc').value.trim() || '../smart-school-card/',
           al: document.getElementById('cfgAppAl').value.trim() || '../activitylog/'
         }
       };
